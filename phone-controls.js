@@ -22,7 +22,7 @@
   var phone = window.matchMedia('(max-width:900px)');
   var $ = function(i){ return document.getElementById(i); };
   var T = function(s, v){ return window.NMS_T ? window.NMS_T(s, v) : s; };
-  var HUB_URL = 'https://nomansskyhub.app/#discoveries';
+  var HUB_URL = 'https://nomansskyhub.app/#trending';
   var ro = null, active = false, home = [], root = null, panel = null, moreBtn = null, ask = null, tourStep = null;
 
   var css = document.createElement('style');
