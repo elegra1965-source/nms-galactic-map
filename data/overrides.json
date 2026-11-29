@@ -86856,17 +86856,261 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "9:141900EB834B": {
+      "galaxy": 9,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "Susiere-Amq II",
+        "race": "Gek",
+        "region": "Wedavgu",
+        "starClass": "Y8p",
+        "stars": [
+          "purple",
+          "blue"
+        ],
+        "water": true,
+        "dissonant": true,
+        "giant": true,
+        "econName": "Engineering",
+        "sell": "73.6",
+        "buy": "-11.5",
+        "econDesc": "Opulent",
+        "conflict": "Trivial",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": true,
+        "outlaw": false,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "Giant Paradise Planet with Ruins. Oceans with glowing flora. Large caves and caverns with underground lakes.",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-141900EB834B-mx1iohe1-w3xgzf.jpg",
+        "hasStation": true,
+        "stationName": "Austere-Amq II Hub",
+        "allianceName": "The Gray Council",
+        "stationPhoto": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-141900EB834B-station-mx1ioihy-wm93jj.jpg",
+        "signals": [],
+        "editorName": "OldSaltySak",
+        "editorFriendCode": "H0ZJ-YBTF-C5TRR",
+        "genVersion": "1.9.0",
+        "bodies": [
+          {
+            "name": "",
+            "moon": false,
+            "orbits": 0,
+            "biome": "The Reliquary",
+            "subtype": "Paradise",
+            "descriptor": "Temperate",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Magnetised Ferrite"
+            ],
+            "flora": [
+              "Abundant"
+            ],
+            "fauna": [
+              "Frequent"
+            ],
+            "minerals": [
+              "Star Bulb",
+              "Paraffinium",
+              "Quartzite"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Sparse",
+            "autophage": false,
+            "reliquary": true,
+            "ruins": true,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "",
+            "moon": true,
+            "orbits": 1,
+            "biome": "Lush",
+            "subtype": "Flourishing",
+            "descriptor": "Intense Heatbursts",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Salt"
+            ],
+            "flora": [
+              "Full"
+            ],
+            "fauna": [
+              "Frequent"
+            ],
+            "minerals": [
+              "Star Bulb",
+              "Paraffinium",
+              "Activated Quartzite"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Minimal",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "",
+            "moon": true,
+            "orbits": 1,
+            "biome": "Lush",
+            "subtype": "Verdant",
+            "descriptor": "Mostly Calm",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Sodium"
+            ],
+            "flora": [
+              "Full"
+            ],
+            "fauna": [
+              "Copious"
+            ],
+            "minerals": [
+              "Paraffinium",
+              "Quartzite"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Spread Thin",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "",
+            "moon": true,
+            "orbits": 1,
+            "biome": "Toxic",
+            "subtype": "Rotting",
+            "descriptor": "Acidic Deluges",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Magnetised Ferrite"
+            ],
+            "flora": [
+              "Abundant"
+            ],
+            "fauna": [
+              "Generous"
+            ],
+            "minerals": [
+              "Ammonia",
+              "Activated Quartzite"
+            ],
+            "salvage": [
+              "Salvageable scrap"
+            ],
+            "fossils": [],
+            "sentinel": "Limited",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "",
+            "moon": true,
+            "orbits": 1,
+            "biome": "Lush",
+            "subtype": "Flourishing",
+            "descriptor": "Blistering Damp",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Silver"
+            ],
+            "flora": [
+              "Sporadic"
+            ],
+            "fauna": [
+              "Bountiful"
+            ],
+            "minerals": [
+              "Star Bulb",
+              "Paraffinium",
+              "Quartzite"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Remote",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "",
+            "moon": true,
+            "orbits": 1,
+            "biome": "Frozen",
+            "subtype": "Frozen",
+            "descriptor": "Ice Storms",
+            "water": false,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Sodium"
+            ],
+            "flora": [
+              "Frequent"
+            ],
+            "fauna": [
+              "Rich"
+            ],
+            "minerals": [
+              "Frost Crystal",
+              "Dioxite",
+              "Quartzite"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Minimal",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          }
+        ]
+      },
+      "editedAt": "2026-11-29T07:27:48.059Z",
+      "editedByIp": "ip_0c20a223280ca1fa",
+      "history": [
+        {
+          "at": "2026-11-29T07:27:48.059Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
   "ipLog": {
-    "ip_3cf66fdeac6b9fec": [
-      1795708814828,
-      1795708826366,
-      1795708838017,
-      1795708849337,
-      1795708860927,
-      1795708872169
+    "ip_0c20a223280ca1fa": [
+      1795937268059
     ]
   },
   "flagLog": {},
@@ -87138,7 +87382,8 @@
       "Red Mist",
       "Ashen Winds",
       "Perfectly Clear",
-      "Frozen Clouds"
+      "Frozen Clouds",
+      "Intense Heatbursts"
     ],
     "biome": [
       "Radioactive",
@@ -87156,7 +87401,8 @@
       "Exotic",
       "Marsh",
       "Mega Exotic",
-      "Water World"
+      "Water World",
+      "The Reliquary"
     ],
     "subtype": [
       "Viridescent",
@@ -87219,7 +87465,8 @@
       "Overgrown Giant",
       "Lost Red",
       "Spined",
-      "Abandoned Paradise"
+      "Abandoned Paradise",
+      "Frozen"
     ],
     "signalName": [
       "MS Jiokaz XIV",
@@ -87278,6 +87525,13 @@
       "badgeUrl": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/1-1415FCDD1977-alliance-mvogatx0-34gidg.jpg",
       "updatedAt": 1792970428237,
       "editorName": "",
+      "fieldVotes": []
+    },
+    "the gray council": {
+      "name": "The Gray Council",
+      "badgeUrl": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-141900EB834B-alliance-mx1iojj5-mryga4.jpg",
+      "updatedAt": 1795937268059,
+      "editorName": "OldSaltySak",
       "fieldVotes": []
     }
   },
