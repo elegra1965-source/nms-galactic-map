@@ -86862,7 +86862,7 @@
       "flaggedFields": [],
       "disputedFields": [],
       "data": {
-        "name": "Susiere-Amq II",
+        "name": "[TGC] Susiere-Amq II",
         "race": "Gek",
         "region": "Wedavgu",
         "starClass": "Y8p",
@@ -87097,11 +87097,15 @@
           }
         ]
       },
-      "editedAt": "2026-11-29T07:27:48.059Z",
+      "editedAt": "2026-11-29T07:30:45.534Z",
       "editedByIp": "ip_0c20a223280ca1fa",
       "history": [
         {
           "at": "2026-11-29T07:27:48.059Z",
+          "text": "edited by a traveller"
+        },
+        {
+          "at": "2026-11-29T07:30:45.534Z",
           "text": "edited by a traveller"
         }
       ]
@@ -87110,7 +87114,8 @@
   "reports": [],
   "ipLog": {
     "ip_0c20a223280ca1fa": [
-      1795937268059
+      1795937268059,
+      1795937445534
     ]
   },
   "flagLog": {},
