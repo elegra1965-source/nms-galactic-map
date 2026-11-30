@@ -312,6 +312,8 @@ is shared unless you press Save in Edit system. In the system panel, under **Por
 
 ![Portal glyph keypad](screenshots/06-glyph-keypad.png)
 
+**Scan screenshots.** The **Scan** button beside Glyphs opens the portal glyph reader: drop one or more screenshots, read the addresses on your device, and tap Dial it to jump straight to one on the map.
+
 **Search & Scan.** No reverse index exists across the whole procedural
 galaxy -- names are generated *from* the address, not the other way round --
 so the Search popup covers this two ways, split across a **By Name** and a
