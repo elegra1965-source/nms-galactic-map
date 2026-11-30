@@ -1,7 +1,7 @@
 /* Scan a portal screenshot on the Galactic Map. Lazy-loads the shared glyph reader (same files as the Hub and Translator). */
 (function(){
   var anchor=document.getElementById("bKeys"); if(!anchor||document.getElementById("bScan")) return;
-  var V="?v=20261130", loaded=false, ov=null;
+  var V="?v=20261130b", loaded=false, ov=null;
   function T(s){ return (window.NMS_T?window.NMS_T(s):s); }
   var btn=document.createElement("button");
   btn.className="btn beveled"; btn.id="bScan"; btn.type="button"; btn.textContent="Scan";
