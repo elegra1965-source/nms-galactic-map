@@ -87109,13 +87109,128 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "9:112008556D2F": {
+      "galaxy": 9,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "[HUB26-120] Elphia",
+        "race": "Gek",
+        "region": "The Arm of Esneyr",
+        "starClass": "F2f",
+        "stars": [
+          "yellow"
+        ],
+        "water": false,
+        "dissonant": false,
+        "giant": false,
+        "econName": "Prospecting",
+        "sell": "51.8",
+        "buy": "-12.2",
+        "econDesc": "Adequate",
+        "conflict": "Testy",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": false,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-112008556D2F-mx2k8tg3-ew3kpp.jpg",
+        "hasStation": true,
+        "stationName": "[HUB26-120] Elphia",
+        "allianceName": "Galactic Hub",
+        "stationPhoto": "",
+        "signals": [],
+        "editorName": "OldSaltySak",
+        "editorFriendCode": "H0ZJ-YBTF-C5TRR",
+        "genVersion": "1.9.0",
+        "bodies": [
+          {
+            "name": "",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Lush",
+            "subtype": "Infested Paradise",
+            "descriptor": "Refreshing Breeze",
+            "water": false,
+            "ring": "tan",
+            "ringSet": false,
+            "resources": [
+              "Cobalt",
+              "Copper"
+            ],
+            "flora": [
+              "Rich"
+            ],
+            "fauna": [
+              "Fair"
+            ],
+            "minerals": [
+              "Star Bulb",
+              "Paraffinium"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Irregular Patrols",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Lush",
+            "subtype": "Tropical",
+            "descriptor": "Torrential Heat",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Salt"
+            ],
+            "flora": [
+              "Bountiful"
+            ],
+            "fauna": [
+              "Abundant"
+            ],
+            "minerals": [
+              "Star Bulb",
+              "Paraffinium",
+              "Activated Copper"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Few",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          }
+        ]
+      },
+      "editedAt": "2026-11-30T00:59:22.617Z",
+      "editedByIp": "ip_0c20a223280ca1fa",
+      "history": [
+        {
+          "at": "2026-11-30T00:59:22.617Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
   "ipLog": {
     "ip_0c20a223280ca1fa": [
-      1795937268059,
-      1795937445534
+      1796000362617
     ]
   },
   "flagLog": {},
@@ -87471,7 +87586,8 @@
       "Lost Red",
       "Spined",
       "Abandoned Paradise",
-      "Frozen"
+      "Frozen",
+      "Infested Paradise"
     ],
     "signalName": [
       "MS Jiokaz XIV",
@@ -87536,6 +87652,13 @@
       "name": "The Gray Council",
       "badgeUrl": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-141900EB834B-alliance-mx1iojj5-mryga4.jpg",
       "updatedAt": 1795937268059,
+      "editorName": "OldSaltySak",
+      "fieldVotes": []
+    },
+    "galactic hub": {
+      "name": "Galactic Hub",
+      "badgeUrl": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-112008556D2F-alliance-mx2k8ugc-t6c3gs.jpg",
+      "updatedAt": 1796000362617,
       "editorName": "OldSaltySak",
       "fieldVotes": []
     }
