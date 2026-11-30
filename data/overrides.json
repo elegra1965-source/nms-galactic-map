@@ -87225,12 +87225,260 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "9:11C9918EF861": {
+      "galaxy": 9,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "Rudoin",
+        "race": "Gek",
+        "region": "Ijandaba Void",
+        "starClass": "F8pf",
+        "stars": [
+          "yellow"
+        ],
+        "water": false,
+        "dissonant": true,
+        "giant": false,
+        "econName": "Power Generation",
+        "sell": "72.7",
+        "buy": "-25.8",
+        "econDesc": "Prosperous",
+        "conflict": "Low",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": false,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-11C9918EF861-mx2qnft7-9vx49o.jpg",
+        "hasStation": true,
+        "stationName": "[TGC] Rudoin Stellar Observer",
+        "allianceName": "The Gray Council",
+        "stationPhoto": "",
+        "signals": [],
+        "editorName": "OldSaltySak",
+        "editorFriendCode": "H0ZJ-YBTF-C5TRR",
+        "genVersion": "1.9.0",
+        "bodies": [
+          {
+            "name": "",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Marsh",
+            "subtype": "Reeking",
+            "descriptor": "Corrosive Rainstorms",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Magnetised Ferrite"
+            ],
+            "flora": [
+              "High"
+            ],
+            "fauna": [
+              "Generous"
+            ],
+            "minerals": [
+              "Faecium",
+              "Activated Copper"
+            ],
+            "salvage": [],
+            "fossils": [
+              "Vile Brood"
+            ],
+            "sentinel": "Irregular Patrols",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "",
+            "moon": true,
+            "orbits": 1,
+            "biome": "Exotic",
+            "subtype": "Plated",
+            "descriptor": "Winds of Glass",
+            "water": false,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Magnetised Ferrite",
+              "Gold",
+              "Copper"
+            ],
+            "flora": [
+              "Uprooted"
+            ],
+            "fauna": [
+              "uprooted"
+            ],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Minimal",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "",
+            "moon": true,
+            "orbits": 2,
+            "biome": "Lush",
+            "subtype": "Humid",
+            "descriptor": "Dangerously Hot Fog",
+            "water": false,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Cobalt",
+              "Copper"
+            ],
+            "flora": [
+              "Frequent"
+            ],
+            "fauna": [
+              "Rich"
+            ],
+            "minerals": [
+              "Star Bulb"
+            ],
+            "salvage": [
+              "Salvageable scrap"
+            ],
+            "fossils": [],
+            "sentinel": "Low Security",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Axtedtiptel Oran",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Lush",
+            "subtype": "Paradise",
+            "descriptor": "Beautiful",
+            "water": false,
+            "ring": "tan",
+            "ringSet": true,
+            "resources": [
+              "Silver",
+              "Copper"
+            ],
+            "flora": [
+              "High"
+            ],
+            "fauna": [
+              "Common"
+            ],
+            "minerals": [
+              "Paraffinium",
+              "Star Bulb"
+            ],
+            "salvage": [
+              "Salvageable scrap"
+            ],
+            "fossils": [],
+            "sentinel": "Low",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "",
+            "moon": true,
+            "orbits": 4,
+            "biome": "Frozen",
+            "subtype": "Glacial",
+            "descriptor": "Roaring Ice Storms",
+            "water": false,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Salt",
+              "Activated Copper"
+            ],
+            "flora": [
+              "Generous"
+            ],
+            "fauna": [
+              "Generous"
+            ],
+            "minerals": [
+              "Dioxite",
+              "Frost Crystal"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Irregular Patrols",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Exotic",
+            "subtype": "Metallurgic",
+            "descriptor": "Thirsty Clouds",
+            "water": false,
+            "ring": false,
+            "ringSet": true,
+            "resources": [
+              "Salt",
+              "Gold",
+              "Copper"
+            ],
+            "flora": [
+              "Between Worlds"
+            ],
+            "fauna": [
+              "uprooted"
+            ],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Minimal",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          }
+        ]
+      },
+      "editedAt": "2026-11-30T03:58:42.460Z",
+      "editedByIp": "ip_0c20a223280ca1fa",
+      "history": [
+        {
+          "at": "2026-11-30T03:58:42.460Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
   "ipLog": {
     "ip_0c20a223280ca1fa": [
-      1796000362617
+      1796011122460
     ]
   },
   "flagLog": {},
@@ -87319,7 +87567,8 @@
       "uprooted",
       "moderate",
       "high",
-      "Displaced"
+      "Displaced",
+      "Common"
     ],
     "minerals": [
       "Magnatised Ferrite",
@@ -87503,7 +87752,10 @@
       "Ashen Winds",
       "Perfectly Clear",
       "Frozen Clouds",
-      "Intense Heatbursts"
+      "Intense Heatbursts",
+      "Corrosive Rainstorms",
+      "Winds of Glass",
+      "Roaring Ice Storms"
     ],
     "biome": [
       "Radioactive",
@@ -87587,7 +87839,10 @@
       "Spined",
       "Abandoned Paradise",
       "Frozen",
-      "Infested Paradise"
+      "Infested Paradise",
+      "Reeking",
+      "Plated",
+      "Metallurgic"
     ],
     "signalName": [
       "MS Jiokaz XIV",
