@@ -87648,12 +87648,212 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "21:13EB40200200": {
+      "galaxy": 21,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "Enetuma",
+        "race": "Uninhabited",
+        "region": "Zaybakas",
+        "starClass": "Y8f",
+        "stars": [
+          "purple"
+        ],
+        "water": false,
+        "dissonant": true,
+        "giant": false,
+        "econName": "Material Fusion",
+        "sell": "73.1",
+        "buy": "-19.6",
+        "econDesc": "Fledgling",
+        "conflict": "Not Available",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": false,
+        "abandoned": true,
+        "phantom": "",
+        "notes": "",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "",
+        "hasStation": false,
+        "stationName": "",
+        "allianceName": "",
+        "stationPhoto": "",
+        "signals": [],
+        "editorName": "Peachesm33",
+        "editorFriendCode": "",
+        "genVersion": "1.9.0",
+        "bodies": [
+          {
+            "name": "Robe 80/M7",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Lush",
+            "subtype": "",
+            "descriptor": "Scalding Rainstorms",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Silver"
+            ],
+            "flora": [],
+            "fauna": [],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Ever-present",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Orinaxo A49",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Mega Exotic",
+            "subtype": "",
+            "descriptor": "Flaming Hail",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Cobalt"
+            ],
+            "flora": [],
+            "fauna": [],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Corrupted",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Kowatling Minor",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Scorched",
+            "subtype": "",
+            "descriptor": "Scalding Heat",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Salt"
+            ],
+            "flora": [],
+            "fauna": [],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Observant",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Dudleti III",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Barren",
+            "subtype": "",
+            "descriptor": "Parched Sands",
+            "water": false,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Cobalt"
+            ],
+            "flora": [],
+            "fauna": [],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Enforcing",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Ideneila H48",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Water World",
+            "subtype": "",
+            "descriptor": "Coastal Storms",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Silver"
+            ],
+            "flora": [],
+            "fauna": [],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Low Security",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Anhope Sigma",
+            "moon": true,
+            "orbits": 5,
+            "biome": "Radioactive",
+            "subtype": "",
+            "descriptor": "Reactive Rain",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Silver"
+            ],
+            "flora": [],
+            "fauna": [],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Enforcing",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          }
+        ]
+      },
+      "editedAt": "2026-12-01T23:16:53.254Z",
+      "editedByIp": "ip_481a9e5b84b586dc",
+      "history": [
+        {
+          "at": "2026-12-01T23:16:53.254Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
   "ipLog": {
-    "ip_431c43bd7b566b1a": [
-      1796108850457
+    "ip_481a9e5b84b586dc": [
+      1796167013254
     ]
   },
   "flagLog": {},
@@ -87931,7 +88131,9 @@
       "Corrosive Rainstorms",
       "Winds of Glass",
       "Roaring Ice Storms",
-      "Irradiated Storms"
+      "Irradiated Storms",
+      "Scalding Rainstorms",
+      "Flaming Hail"
     ],
     "biome": [
       "Radioactive",
