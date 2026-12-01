@@ -1,20 +1,20 @@
 {
-  "version": "v43",
-  "date": "2026-11-30",
+  "version": "v44",
+  "date": "2026-12-04",
   "site": "NMS GALACTIC MAP",
   "lastToday": false,
   "items": [
     {
       "tag": "new",
       "text": {
-        "en": "New Scan button next to Glyphs: drop screenshots of portal glyphs, read the addresses and jump straight to one on the map",
-        "es": "Nuevo botón Escanear junto a Glifos: suelta capturas de glifos de portal, lee las direcciones y salta directo a una en el mapa",
-        "de": "Neuer Button „Scannen“ neben Glyphen: Screenshots mit Portalglyphen hineinwerfen, Adressen auslesen und direkt auf der Karte hinspringen",
-        "nl": "Nieuwe knop Scannen naast Glyphs: sleep screenshots van portaalglyphs erin, lees de adressen en spring direct naar een op de kaart",
-        "pl": "Nowy przycisk Skanuj obok Glifów: upuść zrzuty ekranu z glifami portalu, odczytaj adresy i skocz od razu do jednego na mapie",
-        "fr": "Nouveau bouton Scanner à côté de Glyphes : dépose des captures de glyphes de portail, lis les adresses et saute directement vers l'une sur la carte",
-        "pt-BR": "Novo botão Escanear ao lado de Glifos: solte capturas de glifos de portal, leia os endereços e salte direto para um no mapa",
-        "it": "Nuovo pulsante Scansiona accanto a Glifi: trascina screenshot di glifi del portale, leggi gli indirizzi e salta subito a uno sulla mappa"
+        "en": "Scanned an address that belongs to a pet from Xenodex? The card now names the pet and links to its page on Xenodex.",
+        "es": "¿Has escaneado una dirección que pertenece a una mascota de Xenodex? La tarjeta ahora nombra a la mascota y enlaza a su página en Xenodex.",
+        "de": "Hast du eine Adresse gescannt, die zu einem Haustier von Xenodex gehört? Die Karte nennt jetzt das Haustier und verlinkt auf seine Seite bei Xenodex.",
+        "nl": "Een adres gescand dat bij een huisdier van Xenodex hoort? De kaart noemt nu het huisdier en linkt naar de pagina op Xenodex.",
+        "pl": "Zeskanowałeś adres należący do zwierzaka z Xenodex? Karta podaje teraz zwierzaka i linkuje do jego strony w Xenodex.",
+        "fr": "Tu as scanné une adresse qui appartient à un compagnon de Xenodex ? La carte nomme maintenant le compagnon et renvoie vers sa page sur Xenodex.",
+        "pt-BR": "Escaneou um endereço que pertence a um pet do Xenodex? O cartão agora cita o pet e leva direto à página dele no Xenodex.",
+        "it": "Hai scansionato un indirizzo che appartiene a un animale di Xenodex? La scheda ora nomina l'animale e rimanda alla sua pagina su Xenodex."
       }
     }
   ]
