@@ -604,7 +604,7 @@ window.nmsCoreReady = new Promise(function (res) { window.__nmsCoreResolve = res
       <h1 class="title">GALACTIC NAVIGATOR</h1>
       <div class="right">
         <span class="status on" id="dataStatus">&#9679; SAMPLE DATA LOADED</span>
-        <button id="warpFxToggle" class="ambienceToggle on" type="button" title="Toggle the warp-jump animation on I AM HERE -- on by default, same as the live map. Turn off if it gets repetitive on a long route.">&#9889;<span class="ambToggleLabel"> WARP FX</span></button>
+        <button id="warpFxToggle" class="ambienceToggle on" type="button" title="Toggle the warp-jump animation on I AM HERE -- on by default, same as the live map. Turn off if it gets repetitive on a long route."><img src='../crystal/ci-effects.webp' alt='Effects' width='16' height='16' style='vertical-align:-3px;filter:saturate(.8) brightness(.88)'><span class="ambToggleLabel"> WARP FX</span></button>
         <button id="ambienceToggle" class="ambienceToggle on" type="button" title="Toggle the ambient space music -- on by default, turn off if you'd rather have it quiet.">&#9835;<span class="ambToggleLabel"> AMBIENCE ON</span></button>
       </div>
     </header>
@@ -2526,7 +2526,7 @@ window.MOCK_JOURNEYS = [
       var mark = session.bypassed[i] ? "—" : (i < ci ? "✓" : i);
       var tag = j.isBlackHole ? (session.bypassed[i] ? "BYPASSED" : "BLACK HOLE") : (j.detour ? "DETOUR" : (j.isAtlas ? "ATLAS" : (j.economy || "")));
       var overRange = j.distance > warpRangeLY;
-      var distHtml = (overRange ? '<span class="overRange">' + formatLY(j.distance) + " ⚠ MULTI-WARP</span>" : formatLY(j.distance));
+      var distHtml = (overRange ? '<span class="overRange">' + formatLY(j.distance) + " <img src=\"../crystal/ci-alert.webp\" alt=\"Warning\" width=\"16\" height=\"16\" style=\"vertical-align:-3px\"> MULTI-WARP</span>" : formatLY(j.distance));
       var expanded = !!expandedJumps[i];
       // NOTE: the row wrapper is a plain div, not a button element — real
       // buttons (jumpToggle, warpHere) nest inside it below, and browsers
@@ -2655,7 +2655,7 @@ window.MOCK_JOURNEYS = [
         showToast("Black hole bypassed. Continuing on the charted route.");
       };
       if (autoOpenedBH !== ni) { autoOpenedBH = ni; openModal("bhOverlay"); }
-      area.innerHTML = '<button class="bhReopenBtn" id="bhReopen">&#9888; BLACK HOLE AHEAD · VIEW OPTIONS</button>';
+      area.innerHTML = '<button class="bhReopenBtn" id="bhReopen"><img src='../crystal/ci-alert.webp' alt='Warning' width='16' height='16' style='vertical-align:-3px;filter:saturate(.8) brightness(.88)'> BLACK HOLE AHEAD · VIEW OPTIONS</button>';
       $("bhReopen").onclick = function () { openModal("bhOverlay"); };
       return;
     }
@@ -3093,7 +3093,7 @@ window.MOCK_JOURNEYS = [
     if (!b) return;
     b.classList.toggle("on", warpFxOn);
     // Same preserve-the-span reasoning as setAmbienceLabel() above.
-    b.innerHTML = warpFxOn ? "&#9889;<span class=\"ambToggleLabel\"> WARP FX</span>" : "&#9889;<span class=\"ambToggleLabel\"> WARP FX OFF</span>";
+    b.innerHTML = warpFxOn ? "<img src='../crystal/ci-effects.webp' alt='Effects' width='16' height='16' style='vertical-align:-3px;filter:saturate(.8) brightness(.88)'><span class=\"ambToggleLabel\"> WARP FX</span>" : "<img src='../crystal/ci-effects.webp' alt='Effects' width='16' height='16' style='vertical-align:-3px;filter:saturate(.8) brightness(.88)'><span class=\"ambToggleLabel\"> WARP FX OFF</span>";
   }
   $("warpFxToggle").onclick = function () {
     warpFxOn = !warpFxOn;

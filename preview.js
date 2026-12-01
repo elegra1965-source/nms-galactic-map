@@ -1447,7 +1447,7 @@ function syncPrivUI(){
   if(h){ h.disabled=p.checked; h.parentNode.style.opacity=p.checked?".45":""; }
   if(b){
     if(!b.dataset.pubLabel) b.dataset.pubLabel=b.innerHTML;
-    b.innerHTML=p.checked?"&#128274; Save privately":b.dataset.pubLabel;
+    b.innerHTML=p.checked?"<img src='crystal/ci-lock.webp' alt='Lock' width='16' height='16' style='vertical-align:-3px;filter:saturate(.8) brightness(.88)'> Save privately":b.dataset.pubLabel;
   }
   renderPrivBox();
 }
@@ -11055,7 +11055,7 @@ document.getElementById("discFull").addEventListener("click",function(){ documen
     var icon=document.createElement('span');
     icon.className='rd-ic';
     icon.setAttribute('aria-hidden','true');
-    icon.innerHTML='&#128266;';
+    icon.innerHTML="<img src='crystal/ci-sound.webp' alt='Sound' width='16' height='16' style='vertical-align:-3px;filter:saturate(.8) brightness(.88)'>";
     lb.appendChild(icon);
 
     var divs=section.querySelectorAll(':scope > div');

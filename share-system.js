@@ -130,14 +130,14 @@
   function canCopyImg() { return !!(navigator.clipboard && navigator.clipboard.write && window.ClipboardItem); }
   function T(k, v) { try { return (window.NMS_T ? NMS_T(k, v) : k.replace(/\{(\w+)\}/g, function (m, n) { return v && v[n] != null ? v[n] : m; })); } catch (e) { return k; } }
   var OPTS = [
-    ["native", "📱 Share to an app", "Opens your device's share menu with the picture and the fly-there link."],
-    ["copyimg", "📋 Copy picture", "Copies the picture. Paste it (Ctrl+V or long-press) into Discord, Reddit, WhatsApp or anywhere. The portal glyphs and hex are on the picture."],
+    ["native", "Share to an app", "Opens your device's share menu with the picture and the fly-there link."],
+    ["copyimg", "Copy picture", "Copies the picture. Paste it (Ctrl+V or long-press) into Discord, Reddit, WhatsApp or anywhere. The portal glyphs and hex are on the picture."],
     ["discord", "Discord", "Copies the picture and opens Discord: paste it in any server or DM. If your browser can't copy pictures, it saves it and copies the message instead."],
     ["reddit", "Reddit", "Saves the picture and opens a new Reddit post with the title and link filled in. Add the picture to the post."],
     ["x", "X", "Saves the picture and opens a new post on X with the text and link. Add the picture to the post."],
     ["whatsapp", "WhatsApp", "Opens WhatsApp with the message and link. On a phone, use Share… to send the picture too."],
     ["save", "⬇ Save picture", "Saves the picture to your device and copies the fly-there link."],
-    ["link", "🔗 Copy link only", "Copies the fly-there link, no picture."]
+    ["link", "Copy link only", "Copies the fly-there link, no picture."]
   ];
   function css() {
     if (document.getElementById("shSysCss")) return;
