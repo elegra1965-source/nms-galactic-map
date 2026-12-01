@@ -413,7 +413,7 @@ button:hover,button:focus-visible{border-color:var(--cyan);outline:none}
       if(r.matches && r.matches.length){
         var cp = el("button", null, "Copy reply");
         cp.addEventListener("click", function(){
-          var txt = "Hi! Your No Man's Sky Hub private code is " + r.matches.join(" / ") + ". On the Galactic Map, open any system, tap \uD83D\uDD12 Private code and enter it under \"Have a code from another device?\" to load your private systems. Keep it somewhere safe!";
+          var txt = "Hi! Your No Man's Sky Hub private code is " + r.matches.join(" / ") + ". On the Galactic Map, open any system, tap Private code and enter it under \"Have a code from another device?\" to load your private systems. Keep it somewhere safe!";
           (navigator.clipboard ? navigator.clipboard.writeText(txt) : Promise.reject()).then(function(){ cp.textContent = "Copied"; }, function(){ prompt("Copy this reply:", txt); });
         });
         acts.appendChild(cp);

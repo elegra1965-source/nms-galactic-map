@@ -92,6 +92,7 @@
       return state(app).then(function (st) {
         btn.classList.toggle('on', st === 'on'); btn.setAttribute('aria-pressed', st === 'on');
         btn.textContent = T(st === 'on' ? o.onLabel : o.label); btn.dataset.state = st;
+        if(o.icon){ var im = new Image(); im.src = o.icon; im.alt = ''; im.width = im.height = 16; im.style.cssText = 'vertical-align:-3px;margin-right:6px;filter:saturate(.8) brightness(.88)'; btn.insertBefore(im, btn.firstChild); }
       });
     }
     btn.addEventListener('click', function (e) {

@@ -3189,7 +3189,7 @@ loadLetterMap('./nms-core/letter-map').then(function(lm){
 /* 2026-10-23 (Tony): an alert when a system you charted makes this week's top 10 (and each better top-3 place).
    Matched on your Traveller ID name, the same one trending.js uses for "You're #1". */
 if (window.NMS_PUSH) NMS_PUSH.wire(document.getElementById("trendAlertBtn"), "map", {
-  label: "\uD83D\uDD14 TELL ME WHEN MY SYSTEM TRENDS", onLabel: "\uD83D\uDD14 TREND ALERTS ON",
+  label: "TELL ME WHEN MY SYSTEM TRENDS", onLabel: "TREND ALERTS ON", icon: "crystal/ci-bell.webp",
   okMsg: "Trend alerts on. You\u2019ll hear when a system you charted makes this week\u2019s top 10.",
   extra: function(){
     var n = ""; try { n = typeof loadTravellerId === "function" ? String(loadTravellerId().name || "").trim() : ""; } catch(e){}

@@ -338,12 +338,12 @@ button:hover,button:focus-visible{border-color:var(--cyan);outline:none}
       var m = /addr=([0-9A-F]{12})&galaxy=(\d+)/.exec(go.getAttribute("href") || ""); if(!m) continue;
       var r = rank[m[2] + ":" + m[1]]; if(!r || r > 3) continue;
       var b = document.createElement("span"); b.className = "trMedal";
-      b.textContent = MEDAL[r - 1] + " #" + r + (mode === "last" ? " LAST WEEK" : " MOST VIEWED");
+      b.textContent = "#" + r + (mode === "last" ? " LAST WEEK" : " MOST VIEWED");
       b.style.cssText = "display:inline-block;margin-left:8px;padding:2px 7px;border:1px solid rgba(240,165,0,.55);border-radius:999px;font-size:10px;letter-spacing:.1em;color:#f0a500;vertical-align:3px;font-weight:600";
       cn.appendChild(b);
       // 2026-10-19 (Tony): one-tap medal picture link, for pasting where pictures can't go (Reddit messages)
       var cp = document.createElement("button"); cp.type = "button"; cp.className = "go trCopyC";
-      cp.textContent = "\uD83D\uDD17 Copy medal picture link";
+      cp.textContent = "Copy medal picture link";
       cp.style.cssText = "background:transparent;border-color:rgba(240,165,0,.6);color:#f0a500;cursor:pointer";
       var gname = (GAL[+m[2]] || m[2]).replace(/[^A-Za-z0-9]/g, "");
       cp.setAttribute("data-link", "https://map.nomansskyhub.app/?rankcard=" + m[1] + "&galaxy=" + gname);

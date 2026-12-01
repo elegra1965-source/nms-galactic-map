@@ -6208,7 +6208,7 @@ function updatePanel(s){
   if(store.waypoints[skey(s)]) tags.push(["wp","Waypoint"]);
   if(store.visited[skey(s)]) tags.push(["","Visited"]);
   if(s.override&&!s.privateOnly) tags.push(["hot","Community edited"]);
-  if(s.privateEdit) tags.push(["wp","\uD83D\uDD12 Private \u00B7 hidden from others"]);
+  if(s.privateEdit) tags.push(["wp","Private \u00B7 hidden from others"]);
   var html="",i;
   for(i=0;i<tags.length;i++){
     var extraCls=tags[i][0], cat=tags[i][2], tip=tags[i][3];
