@@ -87848,12 +87848,212 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "21:13F940200200": {
+      "galaxy": 21,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "Iongcohu",
+        "race": "Gek",
+        "region": "Zaybakas",
+        "starClass": "Y0pf",
+        "stars": [
+          "purple"
+        ],
+        "water": false,
+        "dissonant": false,
+        "giant": true,
+        "econName": "Minerals",
+        "sell": "42.7",
+        "buy": "-24.5",
+        "econDesc": "Promising",
+        "conflict": "Sporadic",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": false,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "",
+        "hasStation": false,
+        "stationName": "",
+        "allianceName": "",
+        "stationPhoto": "",
+        "signals": [],
+        "editorName": "Peachesm33",
+        "editorFriendCode": "",
+        "genVersion": "1.9.0",
+        "bodies": [
+          {
+            "name": "New Yomout",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Gas Giant",
+            "subtype": "",
+            "descriptor": "Eternal Cyclones",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Sodium"
+            ],
+            "flora": [],
+            "fauna": [],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Sparse",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Haseaumen",
+            "moon": true,
+            "orbits": 1,
+            "biome": "Barren",
+            "subtype": "",
+            "descriptor": "Unclouded Skies",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Gold"
+            ],
+            "flora": [],
+            "fauna": [],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Dissonant",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Bung 67/M7",
+            "moon": true,
+            "orbits": 1,
+            "biome": "Barren",
+            "subtype": "",
+            "descriptor": "Icy Nights",
+            "water": false,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Silver"
+            ],
+            "flora": [],
+            "fauna": [],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "High Security",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Edaltenh X",
+            "moon": true,
+            "orbits": 1,
+            "biome": "Radioactive",
+            "subtype": "",
+            "descriptor": "Irradiated Winds",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Silver"
+            ],
+            "flora": [],
+            "fauna": [],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Minimal",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Kedag 36/K5",
+            "moon": true,
+            "orbits": 1,
+            "biome": "Mega Exotic",
+            "subtype": "",
+            "descriptor": "Rain of Atlas",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Sodium"
+            ],
+            "flora": [],
+            "fauna": [],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Minimal",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Inusc XV",
+            "moon": true,
+            "orbits": 1,
+            "biome": "Dead",
+            "subtype": "",
+            "descriptor": "Absent",
+            "water": false,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Magnetised Ferrite"
+            ],
+            "flora": [],
+            "fauna": [],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Require Obedience",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          }
+        ]
+      },
+      "editedAt": "2026-12-02T01:45:13.081Z",
+      "editedByIp": "ip_481a9e5b84b586dc",
+      "history": [
+        {
+          "at": "2026-12-02T01:45:13.081Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
   "ipLog": {
     "ip_481a9e5b84b586dc": [
-      1796167013254
+      1796175913081
     ]
   },
   "flagLog": {},
@@ -88133,7 +88333,10 @@
       "Roaring Ice Storms",
       "Irradiated Storms",
       "Scalding Rainstorms",
-      "Flaming Hail"
+      "Flaming Hail",
+      "Unclouded Skies",
+      "Icy Nights",
+      "Rain of Atlas"
     ],
     "biome": [
       "Radioactive",
@@ -88152,7 +88355,8 @@
       "Marsh",
       "Mega Exotic",
       "Water World",
-      "The Reliquary"
+      "The Reliquary",
+      "Gas Giant"
     ],
     "subtype": [
       "Viridescent",
