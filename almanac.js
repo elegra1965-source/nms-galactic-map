@@ -160,6 +160,10 @@
   }
   function pct(v){ return v == null ? null : (v > 0 ? "+" : "") + v + "%"; }
 
+  // rare pets (Xenodex list, static file nms-pets.json on this site): a line under a planet whose exact portal address has listed pets
+  var PETD = null, PETP = null;
+  function petsLoad(){ return PETP || (PETP = fetch("nms-pets.json").then(function(r){ return r.json(); }).then(function(j){ PETD = j; return j; }).catch(function(){ PETP = null; return null; })); }
+  function petsAt(g, portal){ if(!PETD || !portal) return []; var h = String(portal).toUpperCase(); return PETD.p.filter(function(p){ return Number(p[3]) === Number(g) && String(p[4]).toUpperCase() === h; }); }
   function render(body, s, d){
     body.textContent = "";
     if(!d || !d.ok){
@@ -197,6 +201,17 @@
       if(weather){ l2.appendChild(document.createTextNode(" · ")); l2.appendChild(el("span", weather, a.extreme ? "color:#ff5a4a" : "")); }
       t.appendChild(l2);
       if(sent) t.appendChild(el("div", "Sentinels: " + sent));
+      var pets = petsAt(s.galaxy, a.portal);
+      if(pets.length){
+        var pr = el("div", null, "margin-top:2px"); pr.appendChild(document.createTextNode("Rare pets: "));
+        pets.slice(0, 3).forEach(function(p, i){
+          if(i) pr.appendChild(document.createTextNode(", "));
+          var pa = el("a", p[1] || (PETD.t[p[2]] + " #" + p[0]), "color:var(--cyan)"); pa.href = "https://xenodexnomanssky.fun/?tab=pets&id=" + p[0]; pa.target = "_blank"; pa.rel = "noopener";
+          pa.addEventListener("click", function(e){ e.stopPropagation(); }); pr.appendChild(pa);
+        });
+        if(pets.length > 3) pr.appendChild(document.createTextNode(" +" + (pets.length - 3)));
+        pr.appendChild(document.createTextNode(" · Xenodex")); t.appendChild(pr);
+      }
       var more = el("div", null, "display:none;color:var(--text-faint);margin-top:3px");
       more.appendChild(el("div", "Fauna " + (a.fauna != null ? a.fauna : "?") + (a.faunaW ? " (" + a.faunaW + ")" : "") + " · Flora " + (a.flora != null ? a.flora : "?") + (a.floraW ? " (" + a.floraW + ")" : "")));
       if(a.resources && a.resources.length) more.appendChild(el("div", a.resources.join(", ")));
@@ -226,7 +241,7 @@
     if(!s || !body || body.style.display === "none") return;
     var k = key(s); if(almFor === k) return; almFor = k;
     body.textContent = "Checking NMS Almanac…";
-    get(s).then(function(d){
+    get(s).then(function(d){ return petsLoad().then(function(){ return d; }); }).then(function(d){
       if(selected && key(selected) === k){ if(apply(s, d)) {} render(body, s, d); }
     });
   }
