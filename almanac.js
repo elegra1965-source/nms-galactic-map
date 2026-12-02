@@ -207,16 +207,21 @@
       wrap.addEventListener("click", function(){ more.style.display = more.style.display === "none" ? "" : "none"; });
       body.appendChild(wrap);
     });
-    var foot = el("div", null, "margin-top:8px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:10px;color:var(--text-faint)");
+    var foot = el("div", null, "margin-top:8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;font-size:10px;color:var(--text-faint)");
     var c = el("span"); c.appendChild(document.createTextNode("Data: "));
     var a = el("a", "NMS Almanac", "color:var(--cyan)"); a.href = "https://nmsalmanac.com"; a.target = "_blank"; a.rel = "noopener";
     c.appendChild(a);
     c.appendChild(document.createTextNode(" · "));
     var sl = el("a", "System page ↗", "color:var(--cyan)"); sl.href = sysUrl(s.galaxy, s.address); sl.target = "_blank"; sl.rel = "noopener";
     c.appendChild(sl); foot.appendChild(c);
-    var fb = el("button", "Fill blanks in Edit system"); fb.type = "button"; fb.className = "btn beveled"; fb.style.cssText = "font-size:10px;padding:5px 8px";
+    // 2026-12-02: only when the system has a station, both links open the Almanac system page (station 3D view + Interior row), link only, Borjomi OK 20 Nov
+    if(y.station){ var st3 = el("div", null, "white-space:nowrap"); var s3 = el("a", "Station in 3D ↗", "color:var(--cyan)"); s3.href = sysUrl(s.galaxy, s.address); s3.target = "_blank"; s3.rel = "noopener";
+      var si = el("a", "Interior colours ↗", "color:var(--cyan)"); si.href = sysUrl(s.galaxy, s.address); si.target = "_blank"; si.rel = "noopener";
+      st3.appendChild(s3); st3.appendChild(document.createTextNode(" · ")); st3.appendChild(si); foot.appendChild(st3); }
+    var fb = el("button", "Copy Almanac data into Edit system"); fb.type = "button"; fb.className = "btn beveled"; fb.style.cssText = "font-size:10px;padding:5px 8px";
     fb.addEventListener("click", function(){ fillBlanks(s, d); });
     foot.appendChild(fb);
+    foot.appendChild(el("span", "Links open in a new tab."));
     body.appendChild(foot);
   }
 
