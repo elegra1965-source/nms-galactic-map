@@ -87122,7 +87122,7 @@
         "stars": [
           "yellow"
         ],
-        "water": false,
+        "water": true,
         "dissonant": false,
         "giant": false,
         "econName": "Prospecting",
@@ -87136,7 +87136,7 @@
         "outlaw": false,
         "abandoned": false,
         "phantom": "",
-        "notes": "",
+        "notes": "Cross-referenced from the Galactic Hub community wiki (",
         "colliding": false,
         "collidingSet": [],
         "screenshot": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-112008556D2F-mx2k8tg3-ew3kpp.jpg",
@@ -87145,7 +87145,7 @@
         "allianceName": "Galactic Hub",
         "stationPhoto": "",
         "signals": [],
-        "editorName": "OldSaltySak",
+        "editorName": "Galactic Hub Wiki (import)",
         "editorFriendCode": "H0ZJ-YBTF-C5TRR",
         "genVersion": "1.9.0",
         "bodies": [
@@ -87217,11 +87217,15 @@
           }
         ]
       },
-      "editedAt": "2026-11-30T00:59:22.617Z",
-      "editedByIp": "ip_0c20a223280ca1fa",
+      "editedAt": "2026-12-03T18:00:30.532Z",
+      "editedByIp": "ip_3cf66fdeac6b9fec",
       "history": [
         {
           "at": "2026-11-30T00:59:22.617Z",
+          "text": "edited by a traveller"
+        },
+        {
+          "at": "2026-12-03T18:00:30.532Z",
           "text": "edited by a traveller"
         }
       ]
@@ -88398,7 +88402,8 @@
   "ipLog": {
     "ip_3cf66fdeac6b9fec": [
       1796320807998,
-      1796320819056
+      1796320819056,
+      1796320830532
     ]
   },
   "flagLog": {},
