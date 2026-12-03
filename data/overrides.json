@@ -88294,12 +88294,61 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "9:11140A556D31": {
+      "galaxy": 9,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "HUB13-114 Liypson",
+        "race": "",
+        "region": "Ruomiam Nebula",
+        "starClass": "F3f",
+        "stars": [
+          "yellow"
+        ],
+        "water": true,
+        "dissonant": false,
+        "giant": false,
+        "econName": "Mercantile",
+        "sell": "52.4",
+        "buy": "-18.0",
+        "econDesc": "💀 (Black Market)",
+        "conflict": "Pirate Controlled",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": false,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "Cross-referenced from the Galactic Hub community wiki (",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "",
+        "hasStation": false,
+        "stationName": "",
+        "allianceName": "",
+        "stationPhoto": "",
+        "signals": [],
+        "editorName": "Galactic Hub Wiki (import)",
+        "editorFriendCode": "",
+        "genVersion": "",
+        "bodies": []
+      },
+      "editedAt": "2026-12-03T18:00:07.998Z",
+      "editedByIp": "ip_3cf66fdeac6b9fec",
+      "history": [
+        {
+          "at": "2026-12-03T18:00:07.998Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
   "ipLog": {
-    "ip_b07a2fa2aa0b2940": [
-      1796311018239
+    "ip_3cf66fdeac6b9fec": [
+      1796320807998
     ]
   },
   "flagLog": {},
