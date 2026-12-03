@@ -88048,12 +88048,258 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "0:10A90266E1B9": {
+      "galaxy": 0,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "Conica",
+        "race": "Korvax",
+        "region": "Gihback Anomaly",
+        "starClass": "K4",
+        "stars": [
+          "red",
+          "blue"
+        ],
+        "water": true,
+        "dissonant": false,
+        "giant": false,
+        "econName": "Manufacturing",
+        "sell": "59.2",
+        "buy": "-28.7",
+        "econDesc": "Struggling",
+        "conflict": "High",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": false,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "",
+        "hasStation": false,
+        "stationName": "",
+        "allianceName": "",
+        "stationPhoto": "",
+        "signals": [],
+        "editorName": "SawdustSawyer_",
+        "editorFriendCode": "",
+        "genVersion": "1.9.0",
+        "bodies": [
+          {
+            "name": "Ellipsis",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Frozen",
+            "subtype": "Icy",
+            "descriptor": "Supercooled Storms",
+            "water": false,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Frost Crystal",
+              "Cobalt"
+            ],
+            "flora": [
+              "Bountiful"
+            ],
+            "fauna": [
+              "Abundant"
+            ],
+            "minerals": [
+              "Activated Cadmium",
+              "Dioxite"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Unwavering",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Parabola",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Mega Exotic",
+            "subtype": "Vermillion Globe",
+            "descriptor": "Burning Crimson",
+            "water": true,
+            "ring": "gold",
+            "ringSet": true,
+            "resources": [
+              "Sodium"
+            ],
+            "flora": [
+              "Generous"
+            ],
+            "fauna": [
+              "Copious"
+            ],
+            "minerals": [
+              "Phosphorus",
+              "Cadmium"
+            ],
+            "salvage": [
+              "Salvageable scrap"
+            ],
+            "fossils": [],
+            "sentinel": "Inescapable",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Hyperbola",
+            "moon": true,
+            "orbits": 2,
+            "biome": "Irradiated",
+            "subtype": "High Energy",
+            "descriptor": "Irradiated Downpours",
+            "water": false,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Gamma Root",
+              "Magnetised Ferrite",
+              "Cadmium"
+            ],
+            "flora": [
+              "Frequent"
+            ],
+            "fauna": [
+              "Bountiful"
+            ],
+            "minerals": [
+              "Uranium"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Irregular Patrols",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Cyclus",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Exotic",
+            "subtype": "Fungal",
+            "descriptor": "Crimson Heat",
+            "water": false,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Sodium",
+              "Gold",
+              "Cadmium"
+            ],
+            "flora": [
+              "Lost"
+            ],
+            "fauna": [
+              "Between Worlds"
+            ],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "High Security",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Helix",
+            "moon": true,
+            "orbits": 4,
+            "biome": "Lush",
+            "subtype": "Grassy",
+            "descriptor": "Mostly Calm",
+            "water": false,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Star Bulb",
+              "Magnetised Ferrite",
+              "Paraffinium",
+              "Cadmium"
+            ],
+            "flora": [
+              "Generous"
+            ],
+            "fauna": [
+              "high"
+            ],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Enforcing",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Orbis",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Mega Exotic",
+            "subtype": "Planetary Anomaly",
+            "descriptor": "Carmine Winds",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Sodium",
+              "Cadmium"
+            ],
+            "flora": [
+              "Frequent"
+            ],
+            "fauna": [
+              "Ample"
+            ],
+            "minerals": [
+              "Phosphorus"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Spread Thin",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          }
+        ]
+      },
+      "editedAt": "2026-12-03T15:16:58.239Z",
+      "editedByIp": "ip_b07a2fa2aa0b2940",
+      "history": [
+        {
+          "at": "2026-12-03T15:16:58.239Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
   "ipLog": {
-    "ip_481a9e5b84b586dc": [
-      1796175913081
+    "ip_b07a2fa2aa0b2940": [
+      1796311018239
     ]
   },
   "flagLog": {},
@@ -88077,7 +88323,8 @@
       "Gamma Root",
       "Sulphurine",
       "Paraffinium",
-      "Cactus Flesh"
+      "Cactus Flesh",
+      "Cadmium"
     ],
     "flora": [
       "Sporadic",
@@ -88180,7 +88427,8 @@
       "Emeril",
       "Runaway Mould",
       "Faecium",
-      "Qu"
+      "Qu",
+      "Cadmium"
     ],
     "salvage": [
       "Salvageable scrap",
@@ -88336,7 +88584,12 @@
       "Flaming Hail",
       "Unclouded Skies",
       "Icy Nights",
-      "Rain of Atlas"
+      "Rain of Atlas",
+      "Supercooled Storms",
+      "Burning Crimson",
+      "Irradiated Downpours",
+      "Crimson Heat",
+      "Carmine Winds"
     ],
     "biome": [
       "Radioactive",
@@ -88424,7 +88677,12 @@
       "Infested Paradise",
       "Reeking",
       "Plated",
-      "Metallurgic"
+      "Metallurgic",
+      "Icy",
+      "Vermillion Globe",
+      "High Energy",
+      "Fungal",
+      "Planetary Anomaly"
     ],
     "signalName": [
       "MS Jiokaz XIV",
