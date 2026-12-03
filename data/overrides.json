@@ -88343,12 +88343,62 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "9:110A0A557D30": {
+      "galaxy": 9,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "HUB15-10A Timplin",
+        "race": "Vy'keen",
+        "region": "Eiense",
+        "starClass": "G5",
+        "stars": [
+          "yellow"
+        ],
+        "water": true,
+        "dissonant": false,
+        "giant": false,
+        "econName": "Power Generation",
+        "sell": "62.4",
+        "buy": "-12.2",
+        "econDesc": "★★★ (Opulent)",
+        "conflict": "3 (Formidable)",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": false,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "Cross-referenced from the Galactic Hub community wiki (",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "",
+        "hasStation": false,
+        "stationName": "",
+        "allianceName": "",
+        "stationPhoto": "",
+        "signals": [],
+        "editorName": "Galactic Hub Wiki (import)",
+        "editorFriendCode": "",
+        "genVersion": "",
+        "bodies": []
+      },
+      "editedAt": "2026-12-03T18:00:19.056Z",
+      "editedByIp": "ip_3cf66fdeac6b9fec",
+      "history": [
+        {
+          "at": "2026-12-03T18:00:19.056Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
   "ipLog": {
     "ip_3cf66fdeac6b9fec": [
-      1796320807998
+      1796320807998,
+      1796320819056
     ]
   },
   "flagLog": {},
