@@ -46,6 +46,7 @@ const CORE_FILES = [
   // reason preview.html itself is -- so the offline app shell has it too.
   '/preview.js',
   '/almanac.js',
+  '/rarepets.js',
   '/manifest.json',
   '/favicon/icon-192.png',
   '/favicon/icon-512.png',

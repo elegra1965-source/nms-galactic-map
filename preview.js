@@ -6301,6 +6301,7 @@ function updatePanel(s){
     : "Plot a route from where you are to this system. Draws a line on the map and works out distance, bearing and how many hyperdrive jumps it takes -- solid if it's a single jump, dashed if it needs multiple hops, red-dashed if your current drive can't reach that star's colour at all.";
   setKeypad(s.address);
   updateRings();
+  if(window.NMSRarePets) NMSRarePets.panel(s,null);
 }
 function showBody(b,s){
   if(HLP&&!(b&&b.almanac&&b.almanac.p===HLP.p)) HLP=null; // 2026-11-28: another planet picked, arrival highlight ends
@@ -6316,6 +6317,7 @@ function showBody(b,s){
     (b.moon?("MOON OF "+(pbod?pbod.name:("INDEX "+b.parent))):(s.giant?"GIANT":"PLANET"))+" · INDEX "+b.index;
   document.getElementById("pCls").textContent=s.name+" // "+s.spectral;
   document.getElementById("pCore").textContent=commas(s.coreLY)+" LY from galaxy centre";
+  if(window.NMSRarePets) NMSRarePets.panel(s,b.moon?-1:b.index); // 2026-12-04 Xenodex pet on this planet
   document.getElementById("icBio").innerHTML=svg(IC_BIOME,biomePal(b.biome).base);
   // 2026-09-08 (Tony/goodguyfree): shows "Unknown" rather than the
   // procedural guess until a real traveller submission exists for this
@@ -6929,7 +6931,8 @@ function almHoverCard(pop,ud,cx,cy){
   }
   pop.className="hoverpop acard almcard";
   pop.innerHTML='<img src="'+acEsc(card)+'" alt="'+acEsc(((b?b.name:(ud.name||sy.name))||"Planet")+" - NMS Almanac card")+'" width="1200" height="630">'+
-    '<div class="almcardCred">Data: NMS Almanac</div>';
+    '<div class="almcardCred">Data: NMS Almanac</div>'+
+    (function(){var t=(window.NMSRarePets&&b&&!b.moon)?NMSRarePets.strip(sy,b.index):"";return t?'<div class="almcardCred" translate="no">'+acEsc(t)+'</div>':"";})();
   placeHoverPop(pop,cx,cy);
   hoverPopVisible=true;
   return true;
