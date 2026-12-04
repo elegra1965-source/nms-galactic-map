@@ -16,7 +16,7 @@
       return m[2] && m[3] === s.galaxy && String(m[2]).slice(1).toUpperCase() === rest && (idx == null || parseInt(String(m[2]).charAt(0), 16) === idx);
     });
   }
-  function label(m){ return (m[1] || "Pet") + " #" + m[0]; }
+  function label(m){ return (m[1] || "Pet") + " (Xenodex #" + m[0] + ")"; }
   function strip(s, idx){
     var h = hits(s, idx); if(!h.length) return "";
     return "Pet: " + h.slice(0, 3).map(label).join(" · ") + (h.length > 3 ? " +" + (h.length - 3) : "") + " · Pet data: Xenodex";
@@ -31,12 +31,13 @@
       h.slice(0, 3).forEach(function(m, n){
         if(n) el.appendChild(document.createTextNode(" · "));
         var a = document.createElement("a"); a.textContent = label(m); a.href = XEN + "?tab=pets&id=" + m[0];
-        a.target = "_blank"; a.rel = "noopener"; a.setAttribute("translate", "no"); a.style.color = "var(--cyan)"; el.appendChild(a);
+        a.target = "_blank"; a.rel = "noopener"; a.setAttribute("translate", "no"); a.style.cssText = "color:var(--cyan);display:inline-block;padding:8px 4px;margin:-6px -2px;text-decoration:underline"; el.appendChild(a);
       });
       if(h.length > 3) el.appendChild(document.createTextNode(" +" + (h.length - 3)));
       el.appendChild(document.createTextNode(" · ")); el.appendChild(document.createTextNode("Pet data: "));
       var x = document.createElement("a"); x.textContent = "Xenodex"; x.href = XEN + "?tab=pets"; x.target = "_blank"; x.rel = "noopener";
-      x.setAttribute("translate", "no"); x.style.color = "var(--cyan)"; el.appendChild(x);
+      x.setAttribute("translate", "no"); x.style.cssText = "color:var(--cyan);display:inline-block;padding:8px 4px;margin:-6px -2px;text-decoration:underline"; el.appendChild(x);
+      el.appendChild(document.createTextNode(" · ")); var np = document.createElement("span"); np.textContent = "Opens in a new page"; np.style.cssText = "font-size:10px;opacity:.75"; el.appendChild(np);
       el.hidden = false;
     });
   }
