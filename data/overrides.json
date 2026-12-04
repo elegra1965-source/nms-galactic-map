@@ -88445,6 +88445,88 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "0:1022FE118910": {
+      "galaxy": 0,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "",
+        "race": "",
+        "region": "",
+        "starClass": "",
+        "stars": [],
+        "water": false,
+        "dissonant": false,
+        "giant": false,
+        "econName": "",
+        "sell": "",
+        "buy": "",
+        "econDesc": "",
+        "conflict": "",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": false,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "Real base from a traveller's save: Jaeger Outpost 1",
+        "colliding": false,
+        "collidingSet": [],
+        "editorName": "DerBlutJager",
+        "editorFriendCode": "",
+        "genVersion": "1.9.0",
+        "bodies": []
+      },
+      "editedAt": "2026-12-04T17:23:11.772Z",
+      "editedByIp": "ip_cc9bfc2fd2018ff0",
+      "history": [
+        {
+          "at": "2026-12-04T17:23:11.772Z",
+          "text": "Imported from a traveller's real save file (base name/address/discovery data)"
+        }
+      ]
+    },
+    "0:105FFE118910": {
+      "galaxy": 0,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "",
+        "race": "",
+        "region": "",
+        "starClass": "",
+        "stars": [],
+        "water": false,
+        "dissonant": false,
+        "giant": false,
+        "econName": "",
+        "sell": "",
+        "buy": "",
+        "econDesc": "",
+        "conflict": "",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": false,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "Real base from a traveller's save: Jaeger Outpost 2",
+        "colliding": false,
+        "collidingSet": [],
+        "editorName": "DerBlutJager",
+        "editorFriendCode": "",
+        "genVersion": "1.9.0",
+        "bodies": []
+      },
+      "editedAt": "2026-12-04T17:23:11.772Z",
+      "editedByIp": "ip_cc9bfc2fd2018ff0",
+      "history": [
+        {
+          "at": "2026-12-04T17:23:11.772Z",
+          "text": "Imported from a traveller's real save file (base name/address/discovery data)"
+        }
+      ]
     }
   },
   "reports": [],
@@ -88915,6 +88997,9 @@
   "bulkImportLog": {
     "ip_11d5b9bff02f646f": [
       1792438151476
+    ],
+    "ip_cc9bfc2fd2018ff0": [
+      1796404991772
     ]
   }
 }
