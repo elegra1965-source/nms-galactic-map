@@ -88527,15 +88527,127 @@
           "text": "Imported from a traveller's real save file (base name/address/discovery data)"
         }
       ]
+    },
+    "0:10FC0266E1B9": {
+      "galaxy": 0,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "Optica",
+        "race": "Korvax",
+        "region": "Gihback Anomaly",
+        "starClass": "F2",
+        "stars": [
+          "yellow"
+        ],
+        "water": true,
+        "dissonant": false,
+        "giant": false,
+        "econName": "Mercantile",
+        "sell": "68.8",
+        "buy": "-25.0",
+        "econDesc": "High Supply",
+        "conflict": "Pirate Controlled",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": true,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/0-10FC0266E1B9-mx9huz6p-l7nish.jpg",
+        "hasStation": true,
+        "stationName": "",
+        "allianceName": "",
+        "stationPhoto": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/0-10FC0266E1B9-station-mx9hv082-j2thr5.jpg",
+        "signals": [],
+        "editorName": "SawdustSawyer_",
+        "editorFriendCode": "",
+        "genVersion": "1.9.0",
+        "bodies": [
+          {
+            "name": "",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Scorched",
+            "subtype": "Incandescent",
+            "descriptor": "Atmospheric Heat Instabilities",
+            "water": true,
+            "ring": "gold",
+            "ringSet": false,
+            "resources": [
+              "Magnetised Ferrite",
+              "Copper",
+              "Solanium"
+            ],
+            "flora": [
+              "Bountiful"
+            ],
+            "fauna": [
+              "Full"
+            ],
+            "minerals": [
+              "Phosphorus"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Unwavering",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Lush",
+            "subtype": "Overgrown",
+            "descriptor": "Dangerously Hot Fog",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Silver",
+              "Paraffinium",
+              "Star Bulb",
+              "Copper"
+            ],
+            "flora": [
+              "Sparse"
+            ],
+            "fauna": [
+              "High"
+            ],
+            "minerals": [],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "High Security",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          }
+        ]
+      },
+      "editedAt": "2026-12-04T21:27:00.816Z",
+      "editedByIp": "ip_0d79ccf9ebeaf4e1",
+      "history": [
+        {
+          "at": "2026-12-04T21:27:00.816Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
   "ipLog": {
-    "ip_3cf66fdeac6b9fec": [
-      1796320807998,
-      1796320819056,
-      1796320830532,
-      1796320842390
+    "ip_0d79ccf9ebeaf4e1": [
+      1796419620816
     ]
   },
   "flagLog": {},
