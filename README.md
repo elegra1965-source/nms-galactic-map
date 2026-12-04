@@ -314,6 +314,8 @@ is shared unless you press Save in Edit system. In the system panel, under **Por
 
 <img src="screenshots/41-scan-overlay.jpg" alt="The Scan it overlay on the Galactic Map on a phone: the portal glyph reader with Choose a screenshot, Scan with camera, the 12 glyph boxes, hex and galaxy fields" width="300"> <img src="screenshots/40-scan-in-more-panel.jpg" alt="The More panel on the Galactic Map on a phone with the new Scan button next to Favourites" width="300">
 
+<img src="screenshots/42-pet-line-card.jpg" alt="A planet card on the Galactic Map on a phone: the planet picture, glyphs and, under the NMS Almanac credit, the line Pet: Bug #88 with Pet data: Xenodex" width="300">
+
 **Scan screenshots.** The **Scan** button beside Glyphs opens the portal glyph reader: drop one or more screenshots, read the addresses on your device, and tap Dial it to jump straight to one on the map.
 
 **Search & Scan.** No reverse index exists across the whole procedural
