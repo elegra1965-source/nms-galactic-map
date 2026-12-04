@@ -166,7 +166,7 @@
     var disc = mk('button', { type:'button', 'class':'btn beveled', id:'b7Disc', title:'nomansskyhub.app' }, '<img class="ci" src="crystal/ci-compass.webp?v=20261112" alt="Traveller discoveries" width="20" height="20"> Traveller discoveries &#8599;');
     disc.addEventListener('click', openHubAsk);
     var g1 = group('Navigation', ['bFav', 'bScan', 'bWarpToggle', disc], ['b7Disc']);
-    group('Map display', ['bLbl', 'bGrid', 'cOrb', 'cFly', 'bAtlas']);
+    group('Map display', ['bLbl', 'bGrid', 'cOrb', 'cFly', 'bAtlas', 'bRefresh']);
     var atl = $('bAtlas'); if(atl && atl.firstChild && /^\s*Atlas\s*$/.test(atl.textContent)) atl.textContent = 'Galactic Atlas';
     var fb = $('bFeedback');
     if(fb && !fb.querySelector('.b7fbl')){ fb.appendChild(mk('span', { 'class':'b7fbl' }, 'Reviews &amp; feedback')); }

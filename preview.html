@@ -618,6 +618,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:none;border-ra
   color:#bff6ff;font:12px/1.35 Rajdhani,Chakra Petch,system-ui,sans-serif;letter-spacing:.04em;box-shadow:0 0 14px rgba(0,229,255,.18)}
 #chartNote.show{display:flex;animation:cnIn .35s ease-out}
 #chartNote{transition:opacity .6s ease}#chartNote.fade{opacity:0}
+/* 2026-12-04: Refresh pill, installed app only, lives in the More panel (Map display) */
+#bRefresh{display:none!important}html.nmsInst #b7p #bRefresh{display:flex!important}
 /* 2026-10-27: ⟳ refresh (installed app only, from nms-update.js) sits on the Hide controls row */
 #nmsRefresh{background:rgba(6,14,22,.6)!important;border:1px solid rgba(0,229,255,.45)!important;color:var(--cyan)!important;border-radius:4px!important;padding:0 8px!important;min-height:26px!important;min-width:32px!important;font-size:15px!important;line-height:24px!important;align-self:center}
 #toggleRow #nmsRefresh{order:2}
@@ -1921,6 +1923,7 @@ nearby procedural space within a radius.">Search</button>
   <button class="btn beveled on" id="bLbl" style="animation-delay:-1s" title="Show names on the nearest stars, or on planets and moons inside a system. Shortcut: H">Labels</button>
   <button class="btn beveled on" id="bGrid" style="animation-delay:-1.5s" title="Show the region grid in Local view. Each cube is one region, roughly 400 light years across. Shortcut: G">Grid</button>
   <button class="btn beveled" id="bAtlas" style="animation-delay:-2s" title="Show community points of interest from Hello Games' own Galactic Atlas (galacticatlas.nomanssky.com), Euclid galaxy only, as clickable diamond markers. Click one to open its real Atlas page in a new tab.">Atlas</button>
+  <button class="btn beveled" id="bRefresh" style="animation-delay:-2.2s" title="Check for a new version and reload the app. Your saved data stays."><img class="ci" src="crystal/ci-refresh.webp?v=20261112" alt="" width="20" height="20"> Refresh</button>
   <div class="sep" id="sepD"></div>
   <button class="btn beveled on" id="cOrb" style="animation-delay:-2.5s" title="Orbit camera: drag to swing around the centre point, wheel or pinch to zoom in and out.">Orbit</button>
   <button class="btn beveled" id="cFly" style="animation-delay:-3s" title="Free flight: WASD or arrows to move, Shift to boost, Space/Q up, E down, drag to look. On touch, drag the left third as a thumbstick.">Camera</button>
@@ -2282,7 +2285,7 @@ nearby procedural space within a radius.">Search</button>
       <button class="btn" id="fdTabTrait" type="button" style="flex:1" title="Search by star colour, race, economy and other traits -- same fields as Filters.">By traits</button>
     </div>
     <div id="fdNameBody">
-      <input type="text" id="inSearch" placeholder="SYSTEM NAME (leave blank to browse nearby)" spellcheck="false">
+      <input type="text" id="inSearch" placeholder="Name (blank = nearby)" aria-label="SYSTEM NAME (leave blank to browse nearby)" spellcheck="false">
       <div id="searchResults"></div>
     </div>
     <div id="fdTraitBody" style="display:none">
@@ -3186,7 +3189,8 @@ loadLetterMap('./nms-core/letter-map').then(function(lm){
 <script src="map-scan.js?v=20261130"></script>
 <script src="share-system.js?v=20261031"></script>
 <script src="charted.js?v=20261201a"></script>
-<script src="phone-controls.js?v=20261130a"></script>
+<script>/* Refresh pill: installed app only (same test as nms-update.js) */(function(){try{var i=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches;if(!i)return;document.documentElement.classList.add('nmsInst');var b=document.getElementById('bRefresh');if(b)b.addEventListener('click',function(){if(window.NMS_UPDATE&&window.NMS_UPDATE.refresh)window.NMS_UPDATE.refresh();else location.reload();});}catch(e){}})();</script>
+<script src="phone-controls.js?v=20261204a"></script>
 <script src="savecard.js?v=20261113b"></script>
 <script>/* medals + streaks (nms-medals.js, same file as the Hub) */window.NMSMedals_CONFIG={glyph:function(ch){return "glyphs/glyph-mask-"+ch+".png";},mapUrl:"https://map.nomansskyhub.app",countUrl:"/.netlify/functions/medal-count",counts:true};</script>
 <script src="/nms-medals.js?v=20261113"></script>
