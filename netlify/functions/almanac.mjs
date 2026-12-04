@@ -74,8 +74,6 @@ function phrase(w, group, key, n){
   try { var v = w[group].phrases[key][n]; if(typeof v === "string") return v; } catch(e){}
   return pretty(key);
 }
-// 2026-12-04: player-given names can hold the section sign, which players use for "SSS" (e.g. "Zenuscar IX ¤ § Class Pet"): show it as SSS everywhere
-function givenFix(t){ return String(t).replace(/\u00a7/g, "SSS"); }
 function word(w, group, code){
   if(code == null) return null;
   try {
@@ -100,7 +98,7 @@ function mapPlanet(p, w){
     portal: p.portal,
     moonOf: p.body && p.body.moon_of ? p.body.moon_of : null,
     // 2026-10-26: the Almanac now also sends the name a player gave the planet (names.given) -- that is the name the game shows
-    name: p.names && (p.names.given || p.names.game) ? givenFix(String(p.names.given || p.names.game)).slice(0, 80) : null,
+    name: p.names && (p.names.given || p.names.game) ? String(p.names.given || p.names.game).slice(0, 80) : null,
     gameName: p.names && p.names.game ? String(p.names.game).slice(0, 80) : null,
     desc: d,
     biome: p.biome || null,
@@ -156,7 +154,7 @@ function mapSystem(s, w, st){
   }
   return {
     portal: s.portal,
-    name: s.names && (s.names.given || s.names.game) ? givenFix(String(s.names.given || s.names.game)).slice(0, 80) : null,
+    name: s.names && (s.names.given || s.names.game) ? String(s.names.given || s.names.game).slice(0, 80) : null,
     gameName: s.names && s.names.game ? String(s.names.game).slice(0, 80) : null,
     region: s.region || null,
     star: word(w, "star", s.star),
@@ -230,7 +228,7 @@ async function existsCached(store, addr, g){
   var ec = await store.get(ek, { type: "json" }).catch(function(){ return null; });
   if(ec && ec.until > Date.now() && ec.body) return { found: !!ec.body.found, cost: 0 };
   var es = await aGet("systems/" + addr + "?galaxy=" + (g + 1));
-  var eb = { ok:true, found: !!es, name: es && es.names ? givenFix(String(es.names.given || es.names.game || "")).slice(0, 80) || null : null };
+  var eb = { ok:true, found: !!es, name: es && es.names ? String(es.names.given || es.names.game || "").slice(0, 80) || null : null };
   await store.setJSON(ek, { until: Date.now() + (eb.found ? TTL_HIT_MS : TTL_MISS_MS), body: eb }).catch(function(){});
   return { found: eb.found, cost: 1 };
 }
@@ -271,7 +269,7 @@ export default async (req, context) => {
     await store.setJSON(rlE.k, rlE.n + 1).catch(function(){});
     try {
       var es = await aGet("systems/" + addr + "?galaxy=" + (g + 1));
-      var eb = { ok:true, found: !!es, name: es && es.names ? givenFix(String(es.names.given || es.names.game || "")).slice(0, 80) || null : null };
+      var eb = { ok:true, found: !!es, name: es && es.names ? String(es.names.given || es.names.game || "").slice(0, 80) || null : null };
       await store.setJSON(ek, { until: Date.now() + (eb.found ? TTL_HIT_MS : TTL_MISS_MS), body: eb }).catch(function(){});
       return json(200, eb, { "Cache-Control": "public, max-age=3600" });
     } catch(e){
