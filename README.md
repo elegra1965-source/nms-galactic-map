@@ -743,8 +743,8 @@ site (`calm.js`): on the map it stops the title and glow animations and skips
 the warp animation, for anyone who finds it busy.
 
 **Your language.** The 🌐 button in the toolbar switches the map between
-English, Español, Deutsch, Nederlands, Polski, Français, Português (Brasil)
-and Italiano, and so does the Traveller Discoveries page. The choice is shared
+English, Español, Deutsch, Nederlands, Polski, Français, Português (Brasil),
+Italiano, Русский, Українська, 简体中文, 日本語 and 한국어, and so does the Traveller Discoveries page. The choice is shared
 by the whole No Man's Sky Hub family: pick it once and every site follows (a
 small cookie on `.nomansskyhub.app`). When you pick a language, an anonymous count of which one goes to the site's cookie-free GoatCounter stats, so we can see which languages people use. System, region and galaxy names, glyphs,
 hex addresses and the game's own economy and conflict words stay as they are;
