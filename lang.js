@@ -70,7 +70,7 @@
     ja:['言語','この端末とすべての NMS Hub サイトで言語を記憶します。名前・グリフ・アドレスはそのままです。'],
     ko:['언어','이 기기와 모든 NMS Hub 사이트에서 언어를 기억해요. 이름, 글리프, 주소는 그대로 유지돼요.']
   };
-  var PACK_V = '9';
+  var PACK_V = '10';
   var K = 'nms_lang', host = location.hostname;
   var CODES = LANGS.map(function(l){ return l[0]; });
   var SELF = (document.currentScript && document.currentScript.src) || location.href;
