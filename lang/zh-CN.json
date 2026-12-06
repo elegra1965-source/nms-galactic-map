@@ -910,5 +910,7 @@
 "Rare pet data": "稀有宠物数据",
 "Opens in a new page": "在新页面中打开",
 "Name (blank = nearby)": "名称（留空 = 附近）",
-"Check for a new version and reload the app. Your saved data stays.": "检查新版本并重新加载应用。你保存的数据不会丢失。"
+"Check for a new version and reload the app. Your saved data stays.": "检查新版本并重新加载应用。你保存的数据不会丢失。",
+"Import save": "导入存档",
+"Add your base names and username from a PC save file (.hg). Steam or GOG only. It is read in your browser and never uploaded unless you choose to import.": "从PC存档文件(.hg)添加你的基地名称和用户名。仅限Steam或GOG。文件在浏览器中读取,只有你选择导入时才会上传。"
 }

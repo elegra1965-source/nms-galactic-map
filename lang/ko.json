@@ -908,5 +908,7 @@
 "Rare pet data": "희귀 펫 데이터",
 "Opens in a new page": "새 페이지에서 열려요",
 "Name (blank = nearby)": "이름 (비워두면 근처)",
-"Check for a new version and reload the app. Your saved data stays.": "새 버전을 확인하고 앱을 다시 불러와요. 저장한 데이터는 그대로 남아요."
+"Check for a new version and reload the app. Your saved data stays.": "새 버전을 확인하고 앱을 다시 불러와요. 저장한 데이터는 그대로 남아요.",
+"Import save": "세이브 가져오기",
+"Add your base names and username from a PC save file (.hg). Steam or GOG only. It is read in your browser and never uploaded unless you choose to import.": "PC 세이브 파일(.hg)에서 기지 이름과 사용자 이름을 추가합니다. Steam 또는 GOG만 가능합니다. 브라우저에서 읽으며, 가져오기를 선택하지 않으면 업로드되지 않습니다."
 }

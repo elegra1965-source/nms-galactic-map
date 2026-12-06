@@ -11334,6 +11334,8 @@ var TOUR_STEPS=[
     body:"Filters can limit the star field by colour, race, economy, or special types like black holes and Atlas interfaces -- plus your hyperdrive type and range, which gates what Plotted course and Enter system will actually let you reach."},
   {sel:"#bAtlas",title:"Hello Games' own Atlas",
     body:"In Galaxy view, Atlas overlays the real points of interest from Hello Games' own Galactic Atlas website (Euclid only) as diamond markers -- click one to open its real Atlas page. Nearby ones collapse into a numbered marker until you zoom in close enough to tell them apart, same as the official site does."},
+  {sel:"#bSaveImp",title:"Import your PC save",
+    body:"Playing on PC? Import save reads your .hg save file in your browser and adds your base names and username. Everything else is still entered by hand in Edit system. Console players can skip this one."},
   {sel:"#bAbout",title:"Worth a read",
     body:"About explains exactly what's generated accurately versus a plausible guess -- and what's still an unverified guess, like individual planet names."},
   {sel:"#bFeedback",title:"Reviews & feedback",
@@ -12815,6 +12817,7 @@ function openSaveImportModal(){
   siRemeasureScroll();
 }
 document.getElementById("edOpenSaveImport").addEventListener("click",openSaveImportModal);
+document.getElementById("bSaveImp").addEventListener("click",openSaveImportModal);
 document.getElementById("siWhereDetails").addEventListener("toggle",siRemeasureScroll);
 document.getElementById("siClose").addEventListener("click",closeModal);
 document.getElementById("siManual").addEventListener("click",closeModal);

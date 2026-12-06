@@ -450,7 +450,7 @@ has been filled in.
 
 ![System info panel showing Community notes text and a submitted screenshot as two separate titled sections](screenshots/17-public-screenshot-notes.jpg)
 
-**Import from my save file.** Inside Edit system, an optional button reads a
+**Import from my save file.** From the **Import save** pill in More > Navigation, or inside Edit system, an optional button reads a
 real Steam/GOG `.hg` save file entirely in your own browser -- nothing is
 ever uploaded -- and can auto-fill "Your name" plus offer a one-click
 bulk-import of your real base names/addresses into the shared map. Discovery

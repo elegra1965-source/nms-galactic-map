@@ -1001,5 +1001,7 @@
 "Rare pet data": "Данные о редком питомце",
 "Opens in a new page": "Открывается на новой странице",
 "Name (blank = nearby)": "Название (пусто = рядом)",
-"Check for a new version and reload the app. Your saved data stays.": "Проверьте наличие новой версии и перезагрузите приложение. Сохранённые данные останутся."
+"Check for a new version and reload the app. Your saved data stays.": "Проверьте наличие новой версии и перезагрузите приложение. Сохранённые данные останутся.",
+"Import save": "Импорт сохранения",
+"Add your base names and username from a PC save file (.hg). Steam or GOG only. It is read in your browser and never uploaded unless you choose to import.": "Добавь названия своих баз и имя пользователя из файла сохранения на ПК (.hg). Только Steam или GOG. Файл читается в браузере и отправляется, только если ты выберешь импорт."
 }

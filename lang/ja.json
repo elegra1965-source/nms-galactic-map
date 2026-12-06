@@ -928,5 +928,7 @@
 "Rare pet data": "レアペットデータ",
 "Opens in a new page": "新しいページで開きます",
 "Name (blank = nearby)": "名前(空欄 = 近く)",
-"Check for a new version and reload the app. Your saved data stays.": "新しいバージョンを確認してアプリを再読み込みします。保存したデータは残ります。"
+"Check for a new version and reload the app. Your saved data stays.": "新しいバージョンを確認してアプリを再読み込みします。保存したデータは残ります。",
+"Import save": "セーブを読み込む",
+"Add your base names and username from a PC save file (.hg). Steam or GOG only. It is read in your browser and never uploaded unless you choose to import.": "PC版のセーブファイル(.hg)から、拠点名とユーザー名を追加します。SteamまたはGOGのみ。ブラウザ内で読み込まれ、インポートを選んだ場合のみ送信されます。"
 }

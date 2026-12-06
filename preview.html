@@ -57,7 +57,7 @@
     {
       "@type": "Question",
       "name": "How do I import my No Man's Sky save file?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Open Edit System and choose \"Import from my save file.\" The .hg file is read entirely in your own browser and is never uploaded anywhere. It can pull in your in-game name and any bases you've built, which you can bulk-import to the shared map. Discovery records in a save file only expose base names, not planet names or friend codes, so everything else still needs to be entered by hand." }
+      "acceptedAnswer": { "@type": "Answer", "text": "On PC (Steam or GOG), tap Import save under More > Navigation, or open Edit System and choose \"Import from my save file.\" Pick your .hg file: it is read entirely in your own browser and the file itself is never uploaded. It can pull in your in-game username and the names of any bases you've built, which you can then choose to bulk-import to the shared map. It does not plot your discovered systems: a save file only exposes base names, not planet names, discoveries or friend codes, so everything else still needs to be entered by hand in Edit System. Console saves (PlayStation, Xbox) and the Microsoft Store version are not supported." }
     },
     {
       "@type": "Question",
@@ -1918,6 +1918,7 @@ nearby procedural space within a radius.">Search</button>
   <button class="btn beveled" id="bWarpToggle" style="animation-delay:-3.5s" title="Play a warp-jump animation when entering system view. Same setting as Filters -> Warp animation, just easier to reach. Click to turn on/off."><img class="ci" src="crystal/ci-fx.webp?v=20261112" alt="" width="20" height="20"> Warp FX</button>
   <button class="btn beveled" id="bRoutes" style="animation-delay:0s" title="Save the route you've plotted so you can pick it back up later, share it with a link, or load one someone sent you."><img class="ci" src="crystal/ci-route.webp?v=20261112" alt="" width="20" height="20"> Routes</button>
   <button class="btn beveled" id="bFav" style="animation-delay:-.5s" title="Every system you've bookmarked (the Bookmark button on a system's info panel), in one always-reachable list -- click one to jump straight there."><img class="ci" src="crystal/ci-fav.webp?v=20261112" alt="" width="20" height="20"> Favourites</button>
+  <button class="btn beveled" id="bSaveImp" style="animation-delay:-1s" title="Add your base names and username from a PC save file (.hg). Steam or GOG only. It is read in your browser and never uploaded unless you choose to import."><img class="ci" src="crystal/ci-notebook.webp?v=20261206" alt="Notebook" width="20" height="20"> Import save</button>
   <div class="sep" id="sepC"></div>
   <button class="btn beveled" id="bFiltToggle" style="animation-delay:-.5s" title="Show or hide the system filters.">Filters</button>
   <button class="btn beveled on" id="bLbl" style="animation-delay:-1s" title="Show names on the nearest stars, or on planets and moons inside a system. Shortcut: H">Labels</button>
@@ -3183,7 +3184,7 @@ loadLetterMap('./nms-core/letter-map').then(function(lm){
 });
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="preview.min.js?v=20261204a"></script>
+<script src="preview.min.js?v=20261206a"></script>
 <script src="almanac.js?v=20261204b"></script>
 <script src="rarepets.js?v=20261204b"></script>
 <script src="map-scan.js?v=20261130"></script>
