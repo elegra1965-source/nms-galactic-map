@@ -1,6 +1,6 @@
 {
   "name": "NMS Galactic Map",
-  "short_name": "Galactic Map",
+  "short_name": "NMS Galactic Map",
   "description": "Decode any No Man's Sky portal address into a true 3D galaxy position, fly the galaxy, enter systems, and log real in-game data for others to see.",
   "start_url": "/",
   "scope": "/",
