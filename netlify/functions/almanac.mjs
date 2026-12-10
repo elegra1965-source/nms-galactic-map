@@ -33,7 +33,7 @@ const TTL_MISS_MS = 24 * 3600 * 1000;
 const PER_IP_HOUR = 40;
 const PER_IP_HOUR_EXISTS = 80;   // 2026-10-26: Navigator's "Check route" (1 key lookup each, see exists=1)
 const TIMEOUT_MS = 8000;
-const CACHE_V = 6;   // 2026-10-24 v2: colours/ringed. 2026-10-26 v3: player-given names + station picture. 2026-11-14 v5: discoverer (read from system.discovery); older cached answers are refetched
+const CACHE_V = 7;   // 2026-10-24 v2: colours/ringed. 2026-10-26 v3: player-given names + station picture. 2026-11-14 v5: discoverer (read from system.discovery); older cached answers are refetched
 
 class Busy extends Error { constructor(ra){ super("busy"); this.retryAfter = ra; } }
 
@@ -131,6 +131,13 @@ function mapPlanet(p, w){
    about the station (trade percentages, demand, pictures) lives in GET /systems/{portal}/station.
    This reads BOTH shapes (old answers had economy/wealth/conflict as {type|level, phrase}
    objects and trade/pictures.station on the system), so it works before and after the release. */
+function hexOk(v){ return typeof v === "string" && /^#[0-9a-fA-F]{6}$/.test(v) ? v.toLowerCase() : null; }
+function stationLook(st){
+  var p = st && st.paint; if(!p) return null;
+  var c = [hexOk(p.main), hexOk(p.alt), hexOk(p.col_panels), hexOk(p.stripes && p.stripes.colour)].filter(Boolean);
+  var l = [hexOk(p.lights), hexOk(p.signs)].filter(Boolean);
+  return c.length || l.length ? { colours: c, lights: l } : null;
+}
 function mapSystem(s, w, st){
   var dsc = s.discovery || {};
   var isNew = typeof s.economy === "string";   // 1.3.0 shape (old answers had an object)
@@ -179,7 +186,9 @@ function mapSystem(s, w, st){
     card: s.pictures && s.pictures.card ? BASE + s.pictures.card : null,
     // 2026-10-26: the system's own space station picture (512x512, transparent), absent where it has none
     station: stationPic ? BASE + stationPic : null,
-    stationSmall: stationSmall ? BASE + stationSmall : null
+    stationSmall: stationSmall ? BASE + stationSmall : null,
+    // 2026-12-10 (Almanac 1.3.0 station page): the station's colours and lights, as on the Almanac's own station page
+    look: stationLook(isNew ? st : null)
   };
 }
 

@@ -932,4 +932,4 @@
 "Worth a read": "읽어볼 만해요",
 "About explains exactly what's generated accurately versus a plausible guess -- and what's still an unverified guess, like individual planet names.": "소개에서는 정확하게 생성되는 것과 그럴듯한 추측인 것, 그리고 개별 행성 이름처럼 아직 검증되지 않은 추측인 것을 자세히 설명합니다.",
 "Four font-size presets, a high-contrast mode, and real colour-correction (not just simulation) for protanopia, deuteranopia and tritanopia -- built into the map itself.": "4단계 글꼴 크기 프리셋, 고대비 모드, 그리고 (단순한 시뮬레이션이 아닌) 제1색약, 제2색약, 제3색약을 위한 실제 색 보정 기능이 지도 자체에 내장되어 있습니다."
-,"Terrain":"지형"}
+,"Terrain":"지형","Colours":"색상","Lights":"조명"}

@@ -952,4 +952,4 @@
 "Worth a read": "ぜひ読んでみて",
 "About explains exactly what's generated accurately versus a plausible guess -- and what's still an unverified guess, like individual planet names.": "概要では、正確に生成されているものと、もっともらしい推測にすぎないもの、そして個々の惑星名のようにまだ未検証の推測であるものを、詳しく説明しています。",
 "Four font-size presets, a high-contrast mode, and real colour-correction (not just simulation) for protanopia, deuteranopia and tritanopia -- built into the map itself.": "4段階の文字サイズ、ハイコントラストモード、そして(シミュレーションだけではない)本物の色補正を、1型、2型、3型の色覚特性向けにマップ自体に内蔵しています。"
-,"Terrain":"地形"}
+,"Terrain":"地形","Colours":"カラー","Lights":"ライト"}

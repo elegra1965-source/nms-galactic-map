@@ -6913,6 +6913,7 @@ function acSystemRows(sy){
    b.almanac is set by almanac.js when the system's 3D view is entered. */
 var _almCardOk={},_almCardTry={},_almLast=null;
 function almTerrStrip(b){var a=b&&b.almanac;if(!a||!a.landform)return"";return '<div class="almTerr"><span>Terrain</span><span><span translate="no">'+acEsc(a.landform)+"</span>"+(a.landTier?" · <span>"+acEsc(a.landTier)+"</span>":"")+"</span></div>"}
+function almLookStrip(sy){var k=sy&&sy.almanacLook;if(!k)return"";function g(n,a){return a&&a.length?"<span>"+n+"</span>"+a.map(function(c){return'<i role="img" aria-label="'+n+" "+c+'" title="'+c+'" style="background:'+c+'"></i>'}).join(""):""}return'<div class="almTerr almLook">'+g("Colours",k.colours)+g("Lights",k.lights)+"</div>"}
 function almHoverCard(pop,ud,cx,cy){
   var b=ud.body,sy=ud.sys;
   if(!sy||sy.override) return false;
@@ -6932,7 +6933,7 @@ function almHoverCard(pop,ud,cx,cy){
   }
   pop.className="hoverpop acard almcard";
   pop.innerHTML='<img src="'+acEsc(card)+'" alt="'+acEsc(((b?b.name:(ud.name||sy.name))||"Planet")+" - NMS Almanac card")+'" width="1200" height="630">'+
-    almTerrStrip(b)+
+    almTerrStrip(b)+(b?"":almLookStrip(sy))+
     '<div class="almcardCred">Data: NMS Almanac</div>'+
     (function(){var t=(window.NMSRarePets&&b&&!b.moon)?NMSRarePets.strip(sy,b.index):"";return t?'<div class="almcardCred" translate="no">'+acEsc(t)+'</div>':"";})();
   placeHoverPop(pop,cx,cy);
