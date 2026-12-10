@@ -6,7 +6,7 @@
    - Busy (500/hour key used up) -> "please try again later".
    All Almanac text is set with textContent. */
 (function(){
-  var MEM = {}, LS = "nms-alm-cache7", busyToastAt = 0; // cache5 (2026-11-14: discoverer); cache3 (2026-10-26): player-given names + station picture
+  var MEM = {}, LS = "nms-alm-cache8", busyToastAt = 0; // cache5 (2026-11-14: discoverer); cache3 (2026-10-26): player-given names + station picture
   function lsGet(){ try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch(e){ return {}; } }
   function lsPut(k, v){
     try {
@@ -71,6 +71,7 @@
     if(!s || !d || !d.found) return false;
     var changed = false;
     s.almanacCard = d.system && d.system.card || null; // 2026-10-24: star hover card (preview.js)
+    s.almanacStationCard = d.system && d.system.stationCard || null; // 2026-12-10: station tile picture (preview.js almHoverCard)
     s.almanacLook = d.system && d.system.look || null; // 2026-12-10: station colours + lights (preview.js almLookStrip)
     s.almanacStation = d.system && d.system.station || null; // 2026-10-26: real station picture (preview.js almLook), a traveller's own photo wins
     // 2026-10-26: name a player gave the system in game (else its game name), unless a traveller saved one

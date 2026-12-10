@@ -6918,7 +6918,7 @@ function almHoverCard(pop,ud,cx,cy){
   var b=ud.body,sy=ud.sys;
   if(!sy||sy.override) return false;
   // planet/moon: its own card; star: the system's card (station or star, name, facts, glyphs)
-  var card=b?(b.almanac&&b.almanac.card):((ud.star||ud.stationCard)?sy.almanacCard:null);
+  var card=b?(b.almanac&&b.almanac.card):(ud.stationCard?(sy.almanacStationCard||sy.almanacCard):(ud.star?sy.almanacCard:null));
   if(!card) return false;
   _almLast={ud:ud,cx:cx,cy:cy};
   if(!_almCardOk[card]){
@@ -6933,7 +6933,7 @@ function almHoverCard(pop,ud,cx,cy){
   }
   pop.className="hoverpop acard almcard";
   pop.innerHTML='<img src="'+acEsc(card)+'" alt="'+acEsc(((b?b.name:(ud.name||sy.name))||"Planet")+" - NMS Almanac card")+'" width="1200" height="630">'+
-    almTerrStrip(b)+(b?"":almLookStrip(sy))+
+    almTerrStrip(b)+(!b&&ud.stationCard?almLookStrip(sy):"")+
     '<div class="almcardCred">Data: NMS Almanac</div>'+
     (function(){var t=(window.NMSRarePets&&b&&!b.moon)?NMSRarePets.strip(sy,b.index):"";return t?'<div class="almcardCred" translate="no">'+acEsc(t)+'</div>':"";})();
   placeHoverPop(pop,cx,cy);
