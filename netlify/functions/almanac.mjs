@@ -121,7 +121,7 @@ function mapPlanet(p, w){
     ringed: !!(p.colours && p.colours.rings),
     // 2026-12-10 (Almanac 1.3.5): terrain archetype (landform) and its Prime/Purple tier
     landform: p.terrain && p.terrain.landform ? pretty(p.terrain.landform) : null,
-    landTier: p.terrain && p.terrain.tier && p.terrain.tier !== "normal" ? pretty(p.terrain.tier) : null
+    landTier: p.terrain && /^(prime|purple)$/i.test(String(p.terrain.tier || "")) ? pretty(p.terrain.tier) : null
   };
 }
 
