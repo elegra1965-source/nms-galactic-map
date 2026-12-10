@@ -38,4 +38,5 @@
     ov.classList.add("on"); load(function(){});
   }
   btn.addEventListener("click",open);
+  var ks=document.getElementById("kScan"); if(ks) ks.addEventListener("click",open); // 2026-12-10: Scan button inside the glyph keypad
 })();
