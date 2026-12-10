@@ -33,7 +33,7 @@ const TTL_MISS_MS = 24 * 3600 * 1000;
 const PER_IP_HOUR = 40;
 const PER_IP_HOUR_EXISTS = 80;   // 2026-10-26: Navigator's "Check route" (1 key lookup each, see exists=1)
 const TIMEOUT_MS = 8000;
-const CACHE_V = 5;   // 2026-10-24 v2: colours/ringed. 2026-10-26 v3: player-given names + station picture. 2026-11-14 v5: discoverer (read from system.discovery); older cached answers are refetched
+const CACHE_V = 6;   // 2026-10-24 v2: colours/ringed. 2026-10-26 v3: player-given names + station picture. 2026-11-14 v5: discoverer (read from system.discovery); older cached answers are refetched
 
 class Busy extends Error { constructor(ra){ super("busy"); this.retryAfter = ra; } }
 
@@ -118,7 +118,10 @@ function mapPlanet(p, w){
     // 2026-10-24: real look for the map's 3D planets (terrain/water/sky/ring colours)
     colours: p.colours ? { terrain: p.colours.terrain || null, water: p.colours.water || null,
       sky: p.colours.sky && p.colours.sky.day || null, rings: p.colours.rings || null } : null,
-    ringed: !!(p.colours && p.colours.rings)
+    ringed: !!(p.colours && p.colours.rings),
+    // 2026-12-10 (Almanac 1.3.5): terrain archetype (landform) and its Prime/Purple tier
+    landform: p.terrain && p.terrain.landform ? pretty(p.terrain.landform) : null,
+    landTier: p.terrain && p.terrain.tier && p.terrain.tier !== "normal" ? pretty(p.terrain.tier) : null
   };
 }
 

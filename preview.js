@@ -6329,7 +6329,7 @@ function showBody(b,s){
   // (Nuclear)") when a traveller has reported one -- Conditions/descriptor
   // still appends after, same as before.
   document.getElementById("bBiome").textContent=(b.biomeOverridden?(b.biome+(b.subtype?" ("+b.subtype+")":"")):"Unknown")+(b.descriptor?" · "+b.descriptor:"");
-  document.getElementById("bTerr").textContent=b.terrain+(b.water?" · has water":" · no water");
+  document.getElementById("bTerr").textContent=b.terrain+(b.water?" · has water":" · no water")+(b.landform?" · "+b.landform+(b.landTier?" ("+b.landTier+")":""):"");
   var t=[["",b.moon?"Moon":(s.giant?"Giant":"Planet")]];
   if(!biomePal(b.biome).atmo) t.push(["","No atmosphere"]);
   // Gated on biomeOverridden (2026-09-08) -- "Anomalous" is a direct claim
@@ -13662,7 +13662,7 @@ function readArrivalHandoff(){
     if(!addr||!parseAddress(addr)) return null;
     var g=parseInt(q.get("galaxy"),10);
     if(!(g>=0&&g<GALAXIES.length)) g=0;
-    return {galaxy:g, address:addr, enter:q.get("enter")==="1"};
+    return {galaxy:g, address:addr, enter:q.get("enter")==="1"||String(q.get("addr")).charAt(0).toUpperCase()!=="1"};
   }catch(e){ return null; }
 }
 var ARRIVAL=readArrivalHandoff();

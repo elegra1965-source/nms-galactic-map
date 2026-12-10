@@ -6,7 +6,7 @@
    - Busy (500/hour key used up) -> "please try again later".
    All Almanac text is set with textContent. */
 (function(){
-  var MEM = {}, LS = "nms-alm-cache5", busyToastAt = 0; // cache5 (2026-11-14: discoverer); cache3 (2026-10-26): player-given names + station picture
+  var MEM = {}, LS = "nms-alm-cache6", busyToastAt = 0; // cache5 (2026-11-14: discoverer); cache3 (2026-10-26): player-given names + station picture
   function lsGet(){ try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch(e){ return {}; } }
   function lsPut(k, v){
     try {
@@ -108,6 +108,7 @@
         var wet = !!(a.water && a.water !== "none");
         if(b.water !== wet || !b.bodyOverridden){ b.water = wet; b.bodyOverridden = true; changed = true; }
         if(a.weather && b.descriptor !== a.weather){ b.descriptor = a.weather; changed = true; }
+        if((b.landform || null) !== (a.landform || null) || (b.landTier || null) !== (a.landTier || null)){ b.landform = a.landform || null; b.landTier = a.landTier || null; changed = true; }
         if(a.sentinels && typeof SENTINEL_ALL_WORDS !== "undefined" && SENTINEL_ALL_WORDS.indexOf(a.sentinels) >= 1 && (b.sentinel !== a.sentinels || !b.sentinelOverridden)){ b.sentinel = a.sentinels; b.sentinelOverridden = true; changed = true; }
       }
     });
