@@ -6,7 +6,7 @@
    - Busy (500/hour key used up) -> "please try again later".
    All Almanac text is set with textContent. */
 (function(){
-  var MEM = {}, LS = "nms-alm-cache9", busyToastAt = 0; // cache5 (2026-11-14: discoverer); cache3 (2026-10-26): player-given names + station picture
+  var MEM = {}, LS = "nms-alm-cache10", busyToastAt = 0; // cache5 (2026-11-14: discoverer); cache3 (2026-10-26): player-given names + station picture
   function lsGet(){ try { return JSON.parse(localStorage.getItem(LS) || "{}"); } catch(e){ return {}; } }
   function lsPut(k, v){
     try {
@@ -29,7 +29,7 @@
   function get(s){
     var hit = cached(s); if(hit) return Promise.resolve(hit);
     var k = key(s); if(inflight[k]) return inflight[k];
-    inflight[k] = fetch("/.netlify/functions/almanac?addr=" + encodeURIComponent(s.address) + "&galaxy=" + encodeURIComponent(s.galaxy))
+    inflight[k] = fetch("/.netlify/functions/almanac?addr=" + encodeURIComponent(s.address) + "&galaxy=" + encodeURIComponent(s.galaxy) + "&v=9") // &v=9: busts answers the phone/CDN kept for an hour from before the station name was added
       .then(function(r){ return r.json(); })
       .catch(function(){ return { ok:false }; })
       .then(function(d){

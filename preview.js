@@ -6931,6 +6931,9 @@ function sysCard(s,auto){
   showSystemHoverPop({star:true,name:s.name,sys:s},Math.round(window.innerWidth/2),Math.round(window.innerHeight*0.55));
   if(auto) setTimeout(function(){ if(tok===_sysAutoTok&&hoverPopVisible&&document.querySelector("#hoverPop .sysHint")) hideHoverPop(); },6000);
 }
+document.addEventListener("pointerdown",function(e){ // a tap anywhere (also on the panel) closes the system card; the tap itself still works
+  if(_sysHintOn&&!(e.target&&e.target.closest&&e.target.closest("#pName"))) hideHoverPop();
+},true);
 function autoSysCard(s){
   var n=0,w=0;
   setTimeout(function t(){
@@ -8356,7 +8359,16 @@ function panelFoldKey(e,headId,bodyId){
   if(e.key==="Enter"||e.key===" "){ e.preventDefault(); togglePanelFold(headId,bodyId); }
 }
 (function(){ var pn=document.getElementById("pName"); if(!pn) return;
-  function go(){ if(selected) sysCard(selected,false); }
+  function go(){
+    var s=selected; if(!s) return;
+    if(_sysHintOn&&hoverPopVisible&&document.querySelector("#hoverPop .sysHint")){ hideHoverPop(); return; } // tap the name again to close
+    sysCard(s,false);
+    if(!s.almanacCard&&window.almNames){ // Almanac data not loaded yet (e.g. a random system in Local view): fetch it, then swap in the picture card
+      window.almNames(s);
+      var n=0;
+      (function w(){ if(selected!==s||!hoverPopVisible||!document.querySelector("#hoverPop .sysHint")) return; if(s.almanacCard){ sysCard(s,false); return; } if(n++<10) setTimeout(w,400); })();
+    }
+  }
   pn.addEventListener("click",go);
   pn.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
 })();
