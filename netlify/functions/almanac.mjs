@@ -33,7 +33,7 @@ const TTL_MISS_MS = 24 * 3600 * 1000;
 const PER_IP_HOUR = 40;
 const PER_IP_HOUR_EXISTS = 80;   // 2026-10-26: Navigator's "Check route" (1 key lookup each, see exists=1)
 const TIMEOUT_MS = 8000;
-const CACHE_V = 8;   // 2026-10-24 v2: colours/ringed. 2026-10-26 v3: player-given names + station picture. 2026-11-14 v5: discoverer (read from system.discovery); older cached answers are refetched
+const CACHE_V = 9;   // 2026-10-24 v2: colours/ringed. 2026-10-26 v3: player-given names + station picture. 2026-11-14 v5: discoverer (read from system.discovery); older cached answers are refetched
 
 class Busy extends Error { constructor(ra){ super("busy"); this.retryAfter = ra; } }
 
@@ -190,6 +190,7 @@ function mapSystem(s, w, st){
     // 2026-12-10: the station's own 1200x630 card picture (1.3.0 station page); the system card is the star
     stationCard: isNew && sp.card ? BASE + sp.card : null,
     // 2026-12-10 (Almanac 1.3.0 station page): the station's colours and lights, as on the Almanac's own station page
+    stationName: isNew && st && st.names ? (st.names.almanac || st.names.given || st.names.game || null) : null,
     look: stationLook(isNew ? st : null)
   };
 }

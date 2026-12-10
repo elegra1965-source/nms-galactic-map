@@ -6194,7 +6194,7 @@ function updatePanel(s){
   if(s.blackHole) tags.push(["bh","Black hole","blackHole"]);
   if(s.atlas) tags.push(["hot","Atlas interface","atlas"]);
   if(!s.hasStation&&s.allianceName) tags.push(["hot","Alliance: "+s.allianceName+allianceBadgeTagHtml(s.allianceName),"station"]);
-  if(s.hasStation) tags.push(["hot",(s.stationName?("Station: "+s.stationName):"Space station")+(s.allianceName?(" (Alliance: "+s.allianceName+")"+allianceBadgeTagHtml(s.allianceName)):""),"station"]);
+  if(s.hasStation) tags.push(["hot",((s.stationName||s.almanacStationName)?("Station: "+(s.stationName||s.almanacStationName)):"Space station")+(s.allianceName?(" (Alliance: "+s.allianceName+")"+allianceBadgeTagHtml(s.allianceName)):""),"station"]);
   if(s.signals&&s.signals.length) tags.push(["hot",s.signals.length+(s.signals.length===1?" signal marker":" signal markers"),"signals"]);
   if(!canReachColor(s.type)) tags.push(["noreach",driveNeededMsg(s.type)]);
   if(s.phantom==="phantom") tags.push(["ghost","Phantom Star","phantom",
@@ -6667,7 +6667,7 @@ function tryPick(cx,cy,ptype){
         /* 2026-10-24, Tony: phones have no hover, so a tap on a planet, moon, star or
            station also shows its hover card (NMS Almanac picture when there is one) at the
            tap point. Next touch on the map hides it (canvas pointerdown). */
-        if(ptype&&ptype!=="mouse") showSystemHoverPop(ud,cx,cy);
+        if(ptype&&ptype!=="mouse"){ _sysHintOn=false; showSystemHoverPop(ud,cx,cy); }
       }
     } else {
       hideResourceReport();
@@ -6789,7 +6789,7 @@ function handleHoverRay(e){
       showSystemHoverPop(hitsSys[0].object.userData,e.clientX,e.clientY);
       canvas.style.cursor="pointer";
     } else {
-      hideHoverPop();
+      if(!_sysHintOn) hideHoverPop(); // the auto system card stays until a click or its 6s timer
       /* 2026-09-18, Tony (real-device playtest): resourceMeshes (signal
          markers) are click-only by design -- their own "Starmap Analysis
          Report" card, see tryPick()'s system branch -- and deliberately
@@ -6854,6 +6854,7 @@ function showHoverPop(s,cx,cy){
   hoverPopVisible=true;
 }
 function hideHoverPop(){
+  _sysHintOn=false;
   if(!hoverPopVisible) return;
   document.getElementById("hoverPop").style.display="none";
   hoverPopVisible=false; hoverSys=null;
@@ -6914,6 +6915,32 @@ function acSystemRows(sy){
 var _almCardOk={},_almCardTry={},_almLast=null;
 function almTerrStrip(b){var a=b&&b.almanac;if(!a||!a.landform)return"";return '<div class="almTerr"><span>Terrain</span><span><span translate="no">'+acEsc(a.landform)+"</span>"+(a.landTier?" · <span>"+acEsc(a.landTier)+"</span>":"")+"</span></div>"}
 function almLookStrip(sy){var k=sy&&sy.almanacLook;if(!k)return"";function g(n,a){return a&&a.length?"<span>"+n+"</span>"+a.map(function(c){return'<i role="img" aria-label="'+n+" "+c+'" title="'+c+'" style="background:'+c+'"></i>'}).join(""):""}return'<div class="almTerr almLook">'+g("Colours",k.colours)+g("Lights",k.lights)+"</div>"}
+/* 2026-12-10, Tony: the system card used to open by tapping the station; now that the
+   station has its own card there was no way back to it. It now opens by itself when you
+   enter a system (closes after 6s or on any map tap, with a "Tap to close" line) and the
+   system name in the panel reopens it. _sysHintOn marks "the system card with the hint". */
+var _sysHintOn=false,_sysAutoTok=0;
+function sysHintAdd(pop,ud){
+  if(!_sysHintOn||!ud||!ud.star) return;
+  var d=document.createElement("div"); d.className="almcardCred sysHint"; d.textContent="Tap to close"; pop.appendChild(d);
+}
+function sysCard(s,auto){
+  if(!s) return;
+  var tok=++_sysAutoTok;
+  _sysHintOn=true;
+  showSystemHoverPop({star:true,name:s.name,sys:s},Math.round(window.innerWidth/2),Math.round(window.innerHeight*0.55));
+  if(auto) setTimeout(function(){ if(tok===_sysAutoTok&&hoverPopVisible&&document.querySelector("#hoverPop .sysHint")) hideHoverPop(); },6000);
+}
+function autoSysCard(s){
+  var n=0,w=0;
+  setTimeout(function t(){
+    if(mode!=="system"||selected!==s) return;
+    var wo=document.getElementById("warp-overlay"); // wait for the warp video to finish (max ~16s)
+    if(wo&&getComputedStyle(wo).display!=="none"&&w++<40){ setTimeout(t,400); return; }
+    if(s.almanacCard||n++>=6){ sysCard(s,true); return; }
+    setTimeout(t,400);
+  },700);
+}
 function almHoverCard(pop,ud,cx,cy){
   var b=ud.body,sy=ud.sys;
   if(!sy||sy.override) return false;
@@ -6936,6 +6963,7 @@ function almHoverCard(pop,ud,cx,cy){
     almTerrStrip(b)+(!b&&ud.stationCard?almLookStrip(sy):"")+
     '<div class="almcardCred">Data: NMS Almanac</div>'+
     (function(){var t=(window.NMSRarePets&&b&&!b.moon)?NMSRarePets.strip(sy,b.index):"";return t?'<div class="almcardCred" translate="no">'+acEsc(t)+'</div>':"";})();
+  sysHintAdd(pop,ud);
   placeHoverPop(pop,cx,cy);
   hoverPopVisible=true;
   return true;
@@ -6955,7 +6983,7 @@ function showSystemHoverPop(ud,cx,cy){
   } else if(ud.feature&&ud.stationCard){
     // Space station -- gold card (picture 2).
     var sy=ud.sys||{};
-    var title=sy.stationName?sy.stationName:"Space station";
+    var title=sy.stationName||sy.almanacStationName||"Space station";
     var sub="Space Station"+(sy.allianceName?" · Alliance: "+sy.allianceName:"");
     html=acCard("station",title,sub,acSystemRows(sy));
     /* 2026-10-26, Tony: the station's picture on its card -- a traveller's own
@@ -7001,6 +7029,7 @@ function showSystemHoverPop(ud,cx,cy){
   }
   pop.className="hoverpop acard";
   pop.innerHTML=html;
+  sysHintAdd(pop,ud);
   placeHoverPop(pop,cx,cy);
   hoverPopVisible=true;
 }
@@ -7547,7 +7576,7 @@ function updateSystemLabels(){
         blocks.push({x:cx-hw,y:cy-hh,w:hw*2,h:hh*2});
         cands.push({wp:_w.clone(),r:0,rx:hw,ry:hh,kind:"st",pri:0,
           top:"⛶ Space station"+(!sy.stationName&&sy.race==="Uninhabited"?" (Uninhabited)":""),
-          title:sy.stationName||"Unnamed station",
+          title:sy.stationName||sy.almanacStationName||"Unnamed station",
           sub:sy.allianceName?("Alliance: "+sy.allianceName):""});
       }
     } else {
@@ -8271,6 +8300,7 @@ document.getElementById("bEnter").addEventListener("click",function(){
   if(!window.ARRIVAL_FORCE&&!canReachColor(selected.type)){ toast(driveNeededMsg(selected.type)); return; } // 2026-11-28: an &enter=1 arrival link skips the hyperdrive check (a portal needs no drive), so first-time visitors are not stopped
   buildSystemView(selected); setMode("system"); playWarpTransition("ship");
   if(window.almNames) window.almNames(selected); // 2026-10-23: real planet names from NMS Almanac
+  if(!window.ARRIVAL_FORCE) autoSysCard(selected); // 2026-12-10: system card opens by itself (not on an arrival link that focuses a planet)
   if(selected.editorName||selected.editorFriendCode){
     var who=selected.editorName?("Documented by "+selected.editorName):"Documented by a traveller";
     toast(who+(selected.editorFriendCode?(" \u00b7 Friend code: "+selected.editorFriendCode):""), 3200);
@@ -8325,6 +8355,11 @@ function closePanelFold(headId,bodyId){
 function panelFoldKey(e,headId,bodyId){
   if(e.key==="Enter"||e.key===" "){ e.preventDefault(); togglePanelFold(headId,bodyId); }
 }
+(function(){ var pn=document.getElementById("pName"); if(!pn) return;
+  function go(){ if(selected) sysCard(selected,false); }
+  pn.addEventListener("click",go);
+  pn.addEventListener("keydown",function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(); } });
+})();
 document.getElementById("pSeqHead").addEventListener("click",function(){ togglePanelFold("pSeqHead","pSeqBody"); });
 document.getElementById("pDetHead").addEventListener("click",function(){ togglePanelFold("pDetHead","pDetBody"); });
 document.getElementById("pDetHead").addEventListener("keydown",function(e){ panelFoldKey(e,"pDetHead","pDetBody"); });
