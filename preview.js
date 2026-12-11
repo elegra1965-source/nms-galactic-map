@@ -6667,7 +6667,7 @@ function tryPick(cx,cy,ptype){
         /* 2026-10-24, Tony: phones have no hover, so a tap on a planet, moon, star or
            station also shows its hover card (NMS Almanac picture when there is one) at the
            tap point. Next touch on the map hides it (canvas pointerdown). */
-        if(ptype&&ptype!=="mouse"){ _sysHintOn=false; showSystemHoverPop(ud,cx,cy); }
+        _sysHintOn=false; showSystemHoverPop(ud,cx,cy); _clickCard=true; /* 2026-12-11: also for a mouse click (the canvas pointerdown hid the hover card and nothing showed it again); it stays until the next click on the map */
       }
     } else {
       hideResourceReport();
@@ -6789,7 +6789,7 @@ function handleHoverRay(e){
       showSystemHoverPop(hitsSys[0].object.userData,e.clientX,e.clientY);
       canvas.style.cursor="pointer";
     } else {
-      if(!_sysHintOn) hideHoverPop(); // the auto system card stays until a click or its 6s timer
+      if(!_sysHintOn&&!_clickCard) hideHoverPop(); // the auto system card stays until a click or its 6s timer
       /* 2026-09-18, Tony (real-device playtest): resourceMeshes (signal
          markers) are click-only by design -- their own "Starmap Analysis
          Report" card, see tryPick()'s system branch -- and deliberately
@@ -6853,8 +6853,9 @@ function showHoverPop(s,cx,cy){
   pop.style.display="block";
   hoverPopVisible=true;
 }
+var _clickCard=false;
 function hideHoverPop(){
-  _sysHintOn=false;
+  _sysHintOn=false; _clickCard=false;
   if(!hoverPopVisible) return;
   document.getElementById("hoverPop").style.display="none";
   hoverPopVisible=false; hoverSys=null;
@@ -7168,6 +7169,7 @@ function updatePreviewAnim(dt){
 canvas.addEventListener("pointermove",handleHoverRay);
 canvas.addEventListener("pointerleave",function(e){ galaxyHovered=false;
   if(e&&e.pointerType&&e.pointerType!=="mouse") return; // 2026-10-24: lifting a finger fires pointerleave -- keep the tapped card up
+  if(_clickCard) return;
   hideHoverPop(); clearCoursePreview(); });
 
 /* ============ labels ============ */
