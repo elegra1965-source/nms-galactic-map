@@ -46,26 +46,48 @@
      Works once the card is kept open by a click (the card takes taps then). */
   function stripEl(s, idx){
     var h = hits(s, idx); if(!h.length) return null;
+    var touch = !!(window.matchMedia && matchMedia("(hover:none)").matches);
     var d = document.createElement("div"); d.className = "almcardCred petRow"; d.setAttribute("translate", "no");
-    function link(m){ var a = document.createElement("a"); a.href = XEN + "?tab=pets&id=" + m[0] + "&ref=nmshub-map"; a.target = "_blank"; a.rel = "noopener"; a.textContent = (m[1] || T("Unnamed pet")) + " (#" + m[0] + ")"; return a; }
-    var lab = document.createElement("b"); lab.textContent = T(h.length === 1 ? "Rare pet here" : "Rare pets here"); d.appendChild(lab);
-    if(h.length === 1){ d.appendChild(document.createTextNode(" ")); d.appendChild(link(h[0])); }
-    else {
+    var nm = function(m){ return (m[1] || T("Unnamed pet")) + " (#" + m[0] + ")"; };
+    var href = function(m){ return XEN + "?tab=pets&id=" + m[0] + "&ref=nmshub-map"; };
+    /* 2026-12-11 preview: thumbnail of the first pet on the left, its name beside it; hover (or tap on phones) on another pet swaps both */
+    var th = document.createElement("div"); th.className = "petThumb";
+    var im = document.createElement("img"); im.width = 128; im.height = 88; th.appendChild(im);
+    im.onerror = function(){ th.style.visibility = "hidden"; }; im.onload = function(){ th.style.visibility = "visible"; };
+    var main = document.createElement("div"); main.className = "petMain";
+    var lab = document.createElement("b"); lab.textContent = T(h.length === 1 ? "Rare pet here" : "Rare pets here"); var head = document.createElement("div"); head.className = "petHead"; head.appendChild(lab); main.appendChild(head);
+    var cur = document.createElement("div"); cur.className = "petCur"; var curA = document.createElement("a"); curA.target = "_blank"; curA.rel = "noopener"; cur.appendChild(curA); main.appendChild(cur);
+    var items = []; function show(m){ items.forEach(function(it){ it.r.classList.toggle("on", it.m === m); }); im.alt = nm(m); im.src = "/pets/" + m[0] + ".webp"; curA.textContent = nm(m); curA.href = href(m); }
+    show(h[0]);
+    d.appendChild(th); d.appendChild(main);
+    if(h.length > 1){
       var b = document.createElement("button"); b.type = "button"; b.className = "petTog"; b.setAttribute("aria-expanded", "false");
       var l = document.createElement("div"); l.className = "petList"; l.hidden = true;
-      h.forEach(function(m){ var r = document.createElement("div"); r.appendChild(link(m)); l.appendChild(r); });
-      function lbl(){ b.textContent = T("{n} pets", {n: h.length}) + (l.hidden ? " \u25BE" : " \u25B4"); }
-      lbl();
-      b.addEventListener("click", function(e){ e.stopPropagation(); l.hidden = !l.hidden; b.setAttribute("aria-expanded", l.hidden ? "false" : "true"); lbl();
-        var p = d.closest(".hoverpop"); if(p){ var q = p.getBoundingClientRect(); if(q.bottom > window.innerHeight - 6) p.style.top = (parseFloat(p.style.top) + (window.innerHeight - 6 - q.bottom)) + "px"; } /* keep the opened list on screen */
+      h.forEach(function(m){
+        var r = document.createElement("div"); r.className = "petItem";
+        var a = document.createElement("a"); a.href = href(m); a.target = "_blank"; a.rel = "noopener"; a.textContent = nm(m);
+        r.addEventListener("mouseenter", function(){ if(!touch) show(m); });
+        a.addEventListener("focus", function(){ show(m); });
+        if(touch){
+          a.addEventListener("click", function(e){ e.preventDefault(); show(m); });
+          var x = document.createElement("a"); x.href = href(m); x.target = "_blank"; x.rel = "noopener"; x.className = "petGo"; x.textContent = "↗"; x.setAttribute("aria-label", T("Open on Xenodex")); r.appendChild(a); r.appendChild(x);
+        } else r.appendChild(a);
+        items.push({r: r, m: m}); l.appendChild(r);
       });
-      d.appendChild(document.createTextNode(" ")); d.appendChild(b); d.appendChild(l);
+      show(h[0]);
+      l.addEventListener("mouseleave", function(){ show(h[0]); });
+      function lbl(){ b.textContent = T("{n} pets", {n: h.length}) + (l.hidden ? " ▾" : " ▴"); }
+      lbl();
+      b.addEventListener("click", function(e){ e.stopPropagation(); l.hidden = !l.hidden; cur.hidden = !l.hidden; b.setAttribute("aria-expanded", l.hidden ? "false" : "true"); lbl();
+        var p = d.closest(".hoverpop"); if(p){ var q = p.getBoundingClientRect(); if(q.bottom > window.innerHeight - 6) p.style.top = (parseFloat(p.style.top) + (window.innerHeight - 6 - q.bottom)) + "px"; }
+      });
+      head.appendChild(b); main.appendChild(l);
     }
-    var x = document.createElement("div"); x.className = "petSrc"; x.textContent = T("Pet data: ") + "Xenodex"; d.appendChild(x);
+    var x2 = document.createElement("div"); x2.className = "petSrc"; x2.textContent = T("Pet data: ") + "Xenodex"; main.appendChild(x2);
     return d;
   }
   var css = document.createElement("style");
-  css.textContent = ".hoverpop .petRow{padding:6px 10px 8px;line-height:1.5}.hoverpop .petRow a{color:var(--cyan);text-decoration:underline;display:inline-block;padding:3px 2px}.hoverpop .petTog{background:none;border:1px solid var(--border-soft);color:var(--cyan);font:inherit;padding:3px 9px;border-radius:3px;cursor:pointer;margin-left:2px}.hoverpop .petList{margin-top:3px}.hoverpop .petSrc{opacity:.75}";
+  css.textContent = ".hoverpop .petRow{padding:6px 10px 8px;line-height:1.5}.hoverpop .petRow a{color:var(--cyan);text-decoration:underline;display:inline-block;padding:3px 2px}.hoverpop .petTog{background:none;border:1px solid var(--border-soft);color:var(--cyan);font:inherit;padding:3px 9px;border-radius:3px;cursor:pointer;margin-left:2px}.hoverpop .petList{margin-top:3px}.hoverpop .petSrc{opacity:.75}.hoverpop .petRow{display:flex;gap:10px;align-items:flex-start;text-align:left}.hoverpop .petThumb{flex:none;width:128px;height:88px;border:1px solid var(--border-soft);border-radius:4px;overflow:hidden;background:#0a1620}.hoverpop .petThumb img{width:100%;height:100%;object-fit:cover;display:block}.hoverpop .petMain{flex:1;min-width:0}.hoverpop .petHead{display:flex;justify-content:space-between;align-items:center;gap:8px}.hoverpop .petHead .petTog{margin:0}.hoverpop .petCur a{font-weight:600}.hoverpop .petItem{display:flex;gap:8px;align-items:center}.hoverpop .petItem.on a:not(.petGo){font-weight:700;text-decoration:none;color:#fff}.hoverpop .petItem.on a:not(.petGo):before{content:\"\\25B8 \"}.hoverpop .petGo{text-decoration:none!important;padding:3px 8px!important}";
   document.head.appendChild(css);
   window.NMSRarePets = { load: load, hits: hits, strip: strip, stripEl: stripEl, panel: panel };
   load();
