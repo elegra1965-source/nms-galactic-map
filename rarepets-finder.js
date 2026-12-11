@@ -292,7 +292,7 @@
     });
   }
   function hasPet(b){
-    if(!b || b.moon || typeof selected === "undefined" || !selected) return false;
+    if(!b || typeof selected === "undefined" || !selected) return false;
     return petsAt(selected, b.index).length > 0;
   }
   function fly(i){

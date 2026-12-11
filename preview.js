@@ -6317,7 +6317,7 @@ function showBody(b,s){
     (b.moon?("MOON OF "+(pbod?pbod.name:("INDEX "+b.parent))):(s.giant?"GIANT":"PLANET"))+" · INDEX "+b.index;
   document.getElementById("pCls").textContent=s.name+" // "+s.spectral;
   document.getElementById("pCore").textContent=commas(s.coreLY)+" LY from galaxy centre";
-  if(window.NMSRarePets) NMSRarePets.panel(s,b.moon?-1:b.index); // 2026-12-04 Xenodex pet on this planet
+  if(window.NMSRarePets) NMSRarePets.panel(s,b.index); // 2026-12-04 Xenodex pet on this planet
   document.getElementById("icBio").innerHTML=svg(IC_BIOME,biomePal(b.biome).base);
   // 2026-09-08 (Tony/goodguyfree): shows "Unknown" rather than the
   // procedural guess until a real traveller submission exists for this
@@ -6967,7 +6967,7 @@ function almHoverCard(pop,ud,cx,cy){
     almTerrStrip(b)+(!b&&ud.stationCard?almLookStrip(sy):"")+
     '<div class="almcardCred">Data: NMS Almanac</div>'+
     "";
-  { var pe=(window.NMSRarePets&&NMSRarePets.stripEl&&b&&!b.moon)?NMSRarePets.stripEl(sy,b.index):null; if(pe) pop.appendChild(pe); }
+  { var pe=(window.NMSRarePets&&NMSRarePets.stripEl&&b)?NMSRarePets.stripEl(sy,b.index):null; if(pe) pop.appendChild(pe); }
   sysHintAdd(pop,ud);
   placeHoverPop(pop,cx,cy);
   hoverPopVisible=true;
@@ -7602,7 +7602,7 @@ function updateSystemLabels(){
     rad*=bm.scale.x||1;
     var br=lblScreenR(_w,rad,w,h);
     cands.push({wp:_w.clone(),r:br,kind:b.moon?"mn":"pl",pri:b.moon?4:3,
-      title:b.name,top:b.moon?"↳ Moon":(window.NMSRarePets&&NMSRarePets.hasPet&&NMSRarePets.hasPet(b)?"\u2767 Planet":"Planet"),hl:hlIs(b)});
+      title:b.name,top:(window.NMSRarePets&&NMSRarePets.hasPet&&NMSRarePets.hasPet(b))?(b.moon?"\u2767 Moon":"\u2767 Planet"):(b.moon?"↳ Moon":"Planet"),hl:hlIs(b)});
     /* 2026-10-19 follow-up (Tony's live screenshot): boxes were landing on
        top of planet spheres -- every visible planet/moon disc is now a
        no-go area too, same as the station photo */
