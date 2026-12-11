@@ -11380,6 +11380,8 @@ var TOUR_STEPS=[
     body:"Tap Glyphs to enter the address using the game's own 16 symbols instead of hex -- handy for decoding one off a screenshot."},
   {sel:"#bSearch",title:"Find it by name",
     body:"Type a name to jump straight there -- scoped to systems you or the community have actually documented, bookmarked, waypointed or visited, since the full procedural galaxy has no names to search until someone gives it one."},
+  {sel:"#bRarePets",title:"Rare pets",
+    body:"Find a rare pet by type and galaxy, see its photo and jump straight to its system. Pets and photos from Xenodex."},
   {sel:"#bFiltToggle",title:"Narrow what you see",
     body:"Filters can limit the star field by colour, race, economy, or special types like black holes and Atlas interfaces -- plus your hyperdrive type and range, which gates what Plotted course and Enter system will actually let you reach."},
   {sel:"#bAtlas",title:"Hello Games' own Atlas",
