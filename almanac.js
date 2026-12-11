@@ -60,8 +60,8 @@
   // 2026-10-26, Borjomi's wish: link to the Almanac's own system / planet page wherever we show one.
   // Galaxy = its name in lower case with "-" for spaces and apostrophes; hex = the portal address.
   function galSlug(g){ var n = (typeof GALAXIES !== "undefined" && GALAXIES[g]) || "Euclid"; return String(n).toLowerCase().replace(/[\s'’]+/g, "-"); }
-  function sysUrl(g, addr){ return "https://nmsalmanac.com/system/" + galSlug(g) + "/0" + String(addr).toUpperCase().slice(1); }
-  function planetUrl(g, portal){ return "https://nmsalmanac.com/planet/" + galSlug(g) + "/" + String(portal).toUpperCase(); }
+  function sysUrl(g, addr){ return "https://nmsalmanac.com/system/" + galSlug(g) + "/0" + String(addr).toUpperCase().slice(1) + "?ref=nmshub-map"; }
+  function planetUrl(g, portal){ return "https://nmsalmanac.com/planet/" + galSlug(g) + "/" + String(portal).toUpperCase() + "?ref=nmshub-map"; }
   window.almSysUrl = sysUrl; window.almPlanetUrl = planetUrl;
   var BIOME_W = { lush:"Lush", barren:"Barren", dead:"Dead", exotic:"Exotic", "mega-exotic":"Mega Exotic", scorched:"Scorched", frozen:"Frozen", toxic:"Toxic", irradiated:"Radioactive", swamp:"Marsh", volcanic:"Volcanic", waterworld:"Water World", "gas-giant":"Gas Giant" };
   function byIndex(d, i){ var b = d && d.bodies || []; for(var j=0;j<b.length;j++) if(b[j].p === i) return b[j]; return null; }
@@ -205,17 +205,6 @@
       if(weather){ l2.appendChild(document.createTextNode(" · ")); l2.appendChild(el("span", weather, a.extreme ? "color:#ff5a4a" : "")); }
       t.appendChild(l2);
       if(sent) t.appendChild(el("div", "Sentinels: " + sent));
-      var pets = petsAt(s.galaxy, a.portal);
-      if(pets.length){
-        var pr = el("div", null, "margin-top:2px"); pr.appendChild(document.createTextNode("Rare pets: "));
-        pets.slice(0, 3).forEach(function(p, i){
-          if(i) pr.appendChild(document.createTextNode(", "));
-          var pa = el("a", p[1] || (PETD.t[p[2]] + " #" + p[0]), "color:var(--cyan)"); pa.href = "https://xenodexnomanssky.fun/?tab=pets&id=" + p[0]; pa.target = "_blank"; pa.rel = "noopener";
-          pa.addEventListener("click", function(e){ e.stopPropagation(); }); pr.appendChild(pa);
-        });
-        if(pets.length > 3) pr.appendChild(document.createTextNode(" +" + (pets.length - 3)));
-        pr.appendChild(document.createTextNode(" · Xenodex")); t.appendChild(pr);
-      }
       var more = el("div", null, "display:none;color:var(--text-faint);margin-top:3px");
       more.appendChild(el("div", "Fauna " + (a.fauna != null ? a.fauna : "?") + (a.faunaW ? " (" + a.faunaW + ")" : "") + " · Flora " + (a.flora != null ? a.flora : "?") + (a.floraW ? " (" + a.floraW + ")" : "")));
       if(a.resources && a.resources.length) more.appendChild(el("div", a.resources.join(", ")));
@@ -228,7 +217,7 @@
     });
     var foot = el("div", null, "margin-top:8px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:7px;font-size:10px;color:var(--text-faint)");
     var c = el("span"); c.appendChild(document.createTextNode("Data: "));
-    var a = el("a", "NMS Almanac", "color:var(--cyan)"); a.href = "https://nmsalmanac.com"; a.target = "_blank"; a.rel = "noopener";
+    var a = el("a", "NMS Almanac", "color:var(--cyan)"); a.href = "https://nmsalmanac.com/?ref=nmshub-map"; a.target = "_blank"; a.rel = "noopener";
     c.appendChild(a);
     c.appendChild(document.createTextNode(" · "));
     var sl = el("a", "System page ↗", "color:var(--cyan)"); sl.href = sysUrl(s.galaxy, s.address); sl.target = "_blank"; sl.rel = "noopener";

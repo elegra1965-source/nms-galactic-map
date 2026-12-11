@@ -30,12 +30,12 @@
       el.appendChild(document.createTextNode("Pet: "));
       h.slice(0, 3).forEach(function(m, n){
         if(n) el.appendChild(document.createTextNode(" · "));
-        var a = document.createElement("a"); a.textContent = label(m); a.href = XEN + "?tab=pets&id=" + m[0];
+        var a = document.createElement("a"); a.textContent = label(m); a.href = XEN + "?tab=pets&id=" + m[0] + "&ref=nmshub-map";
         a.target = "_blank"; a.rel = "noopener"; a.setAttribute("translate", "no"); a.style.cssText = "color:var(--cyan);display:inline-block;padding:8px 4px;margin:-6px -2px;text-decoration:underline"; el.appendChild(a);
       });
       if(h.length > 3) el.appendChild(document.createTextNode(" +" + (h.length - 3)));
       el.appendChild(document.createTextNode(" · ")); el.appendChild(document.createTextNode("Pet data: "));
-      var x = document.createElement("a"); x.textContent = "Xenodex"; x.href = XEN + "?tab=pets"; x.target = "_blank"; x.rel = "noopener";
+      var x = document.createElement("a"); x.textContent = "Xenodex"; x.href = XEN + "?tab=pets&ref=nmshub-map"; x.target = "_blank"; x.rel = "noopener";
       x.setAttribute("translate", "no"); x.style.cssText = "color:var(--cyan);display:inline-block;padding:8px 4px;margin:-6px -2px;text-decoration:underline"; el.appendChild(x);
       el.appendChild(document.createTextNode(" · ")); var np = document.createElement("span"); np.textContent = "Opens in a new page"; np.style.cssText = "font-size:10px;opacity:.75"; el.appendChild(np);
       el.hidden = false;

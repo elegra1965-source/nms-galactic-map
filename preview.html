@@ -1923,6 +1923,7 @@ Bookmarked/visited/documented systems
 always show up. Scan also searches
 nearby procedural space within a radius.">Search</button>
   <button class="btn beveled" id="bWarpToggle" style="animation-delay:-3.5s" title="Play a warp-jump animation when entering system view. Same setting as Filters -> Warp animation, just easier to reach. Click to turn on/off."><img class="ci" src="crystal/ci-fx.webp?v=20261112" alt="" width="20" height="20"> Warp FX</button>
+  <button class="btn beveled" id="bRarePets" style="animation-delay:-4s" title="Find rare pets by type and galaxy, with photos. Pet list and photos from Xenodex."><img class="ci" src="crystal/ci-pet.webp?v=20261211" alt="Paw icon" width="20" height="20"> Rare pets</button>
   <button class="btn beveled" id="bRoutes" style="animation-delay:0s" title="Save the route you've plotted so you can pick it back up later, share it with a link, or load one someone sent you."><img class="ci" src="crystal/ci-route.webp?v=20261112" alt="" width="20" height="20"> Routes</button>
   <button class="btn beveled" id="bFav" style="animation-delay:-.5s" title="Every system you've bookmarked (the Bookmark button on a system's info panel), in one always-reachable list -- click one to jump straight there."><img class="ci" src="crystal/ci-fav.webp?v=20261112" alt="" width="20" height="20"> Favourites</button>
   <button class="btn beveled" id="bSaveImp" style="animation-delay:-1s" title="Add your base names and username from a PC save file (.hg). Steam or GOG only. It is read in your browser and never uploaded unless you choose to import."><img class="ci" src="crystal/ci-notebook.webp?v=20261206" alt="Notebook" width="20" height="20"> Import save</button>
@@ -2939,7 +2940,7 @@ nearby procedural space within a radius.">Search</button>
     </div>
     <div class="mfld">
       <div class="lb">Rare pet data</div>
-      <div style="font-size:12px;color:var(--text-dim);line-height:1.55" translate="no"><a href="https://xenodexnomanssky.fun" target="_blank" rel="noopener">Xenodex</a> · NMS Coordinate Exchange community</div>
+      <div style="font-size:12px;color:var(--text-dim);line-height:1.55" translate="no"><a href="https://xenodexnomanssky.fun/?ref=nmshub-map" target="_blank" rel="noopener">Xenodex</a> · NMS Coordinate Exchange community</div>
     </div>
     <div class="mfld">
       <div class="lb">Privacy</div>
@@ -3024,7 +3025,7 @@ nearby procedural space within a radius.">Search</button>
       <div class="lb">Say hi in-game</div>
       <div style="font-size:12px;color:var(--text-dim);line-height:1.55">Traveller T672B774 &middot; Friend code MGD8-C6PP-XKFGT</div>
     </div>
-    <div style="font-size:11px;color:var(--text-dim);line-height:1.6;text-align:center">Real planet data and 3D stations<br><a href="https://nmsalmanac.com" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">NMS Almanac &#8599;</a> by Borjomi<br><span style="font-size:10px;color:var(--text-faint)">Opens in a new tab.</span></div>
+    <div style="font-size:11px;color:var(--text-dim);line-height:1.6;text-align:center">Real planet data and 3D stations<br><a href="https://nmsalmanac.com/?ref=nmshub-map" target="_blank" rel="noopener" style="color:var(--cyan);text-decoration:none">NMS Almanac &#8599;</a> by Borjomi<br><span style="font-size:10px;color:var(--text-faint)">Opens in a new tab.</span></div>
     <div style="margin-top:2px;font-size:9px;letter-spacing:.1em;color:var(--text-faint);text-align:center">BUILT BY ELEGRA1965</div>
     <!-- 2026-10-31 (Tony): pyramid 1-2-3, every row the same width: Got it / Tour + Share this map / X, Reddit, Discord -->
     <div class="modalBtns" style="flex-direction:column">
@@ -3192,14 +3193,15 @@ loadLetterMap('./nms-core/letter-map').then(function(lm){
 });
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="preview.min.js?v=20261210f"></script>
-<script src="almanac.js?v=20261210f"></script>
+<script src="preview.min.js?v=20261211a"></script>
+<script src="almanac.js?v=20261211a"></script>
 <script src="rarepets.js?v=20261204b"></script>
 <script src="map-scan.js?v=20261210f"></script>
 <script src="share-system.js?v=20261031"></script>
 <script src="charted.js?v=20261201a"></script>
 <script>/* Refresh pill: installed app only (same test as nms-update.js) */(function(){try{var i=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches;if(!i)return;document.documentElement.classList.add('nmsInst');var b=document.getElementById('bRefresh');if(b)b.addEventListener('click',function(){if(window.NMS_UPDATE&&window.NMS_UPDATE.refresh)window.NMS_UPDATE.refresh();else location.reload();});}catch(e){}})();</script>
-<script src="phone-controls.js?v=20261204a"></script>
+<script src="phone-controls.js?v=20261211a"></script>
+<script src="rarepets-finder.js?v=20261211a"></script>
 <script src="savecard.js?v=20261113b"></script>
 <script>/* medals + streaks (nms-medals.js, same file as the Hub) */window.NMSMedals_CONFIG={glyph:function(ch){return "glyphs/glyph-mask-"+ch+".png";},mapUrl:"https://map.nomansskyhub.app",countUrl:"/.netlify/functions/medal-count",counts:true};</script>
 <script src="/nms-medals.js?v=20261113"></script>

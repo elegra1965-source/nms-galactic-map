@@ -7542,9 +7542,9 @@ function stIcon(){ var i=document.createElement("img"); i.className="ci stIc"; i
 function fillLblBox(el,key,kind,title,sub,top,hl){
   if(el._key===key) return;
   el._key=key; el._bx=true;
-  el.className="lbl bx bx-"+kind+(hl?" hl":"");
+  el.className="lbl bx bx-"+kind+(hl?" hl":"")+(top&&top.indexOf("\u2767 ")===0?" pet":"");
   el.textContent="";
-  if(top){ var t=document.createElement("small"); if(top.indexOf("\u26f6 ")===0){ t.appendChild(stIcon()); t.appendChild(document.createTextNode(top.slice(2))); } else t.textContent=top; el.appendChild(t); }
+  if(top){ var t=document.createElement("small"); if(top.indexOf("\u26f6 ")===0){ t.appendChild(stIcon()); t.appendChild(document.createTextNode(top.slice(2))); } else if(top.indexOf("\u2767 ")===0&&window.NMSRarePets&&NMSRarePets.icon){ t.appendChild(NMSRarePets.icon()); t.appendChild(document.createTextNode(top.slice(2))); } else t.textContent=top; el.appendChild(t); }
   var n=document.createElement("span"); n.textContent=title; el.appendChild(n);
   if(sub){ var u=document.createElement("small"); u.textContent=sub; el.appendChild(u); }
   el.style.display="block";
@@ -7594,7 +7594,7 @@ function updateSystemLabels(){
     rad*=bm.scale.x||1;
     var br=lblScreenR(_w,rad,w,h);
     cands.push({wp:_w.clone(),r:br,kind:b.moon?"mn":"pl",pri:b.moon?4:3,
-      title:b.name,top:b.moon?"↳ Moon":"Planet",hl:hlIs(b)});
+      title:b.name,top:b.moon?"↳ Moon":(window.NMSRarePets&&NMSRarePets.hasPet&&NMSRarePets.hasPet(b)?"\u2767 Planet":"Planet"),hl:hlIs(b)});
     /* 2026-10-19 follow-up (Tony's live screenshot): boxes were landing on
        top of planet spheres -- every visible planet/moon disc is now a
        no-go area too, same as the station photo */

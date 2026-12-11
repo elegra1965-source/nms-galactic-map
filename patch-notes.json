@@ -1,20 +1,61 @@
 {
-  "version": "v44",
-  "date": "2026-12-04",
+  "version": "v45",
+  "date": "2026-12-11",
   "site": "NMS GALACTIC MAP",
   "lastToday": false,
   "items": [
     {
       "tag": "new",
       "text": {
-        "en": "Scanned an address that belongs to a pet from Xenodex? The card now names the pet and links to its page on Xenodex.",
-        "es": "¿Has escaneado una dirección que pertenece a una mascota de Xenodex? La tarjeta ahora nombra a la mascota y enlaza a su página en Xenodex.",
-        "de": "Hast du eine Adresse gescannt, die zu einem Haustier von Xenodex gehört? Die Karte nennt jetzt das Haustier und verlinkt auf seine Seite bei Xenodex.",
-        "nl": "Een adres gescand dat bij een huisdier van Xenodex hoort? De kaart noemt nu het huisdier en linkt naar de pagina op Xenodex.",
-        "pl": "Zeskanowałeś adres należący do zwierzaka z Xenodex? Karta podaje teraz zwierzaka i linkuje do jego strony w Xenodex.",
-        "fr": "Tu as scanné une adresse qui appartient à un compagnon de Xenodex ? La carte nomme maintenant le compagnon et renvoie vers sa page sur Xenodex.",
-        "pt-BR": "Escaneou um endereço que pertence a um pet do Xenodex? O cartão agora cita o pet e leva direto à página dele no Xenodex.",
-        "it": "Hai scansionato un indirizzo che appartiene a un animale di Xenodex? La scheda ora nomina l'animale e rimanda alla sua pagina su Xenodex."
+        "en": "New: Rare pets. Open More, then Rare pets, to find a pet by type and galaxy, see its photo and jump straight to its system. Pets and photos from Xenodex.",
+        "es": "Nuevo: Mascotas raras. Abre Más y luego Mascotas raras para encontrar una mascota por tipo y galaxia, ver su foto e ir directo a su sistema. Mascotas y fotos de Xenodex.",
+        "de": "Neu: Seltene Haustiere. Öffne Mehr und dann Seltene Haustiere, um ein Haustier nach Typ und Galaxie zu finden, sein Foto zu sehen und direkt zu seinem System zu springen. Haustiere und Fotos von Xenodex.",
+        "nl": "Nieuw: Zeldzame huisdieren. Open Meer en dan Zeldzame huisdieren om een huisdier te vinden op type en sterrenstelsel, de foto te zien en direct naar het systeem te springen. Huisdieren en foto's van Xenodex.",
+        "pl": "Nowość: Rzadkie zwierzaki. Otwórz Więcej, potem Rzadkie zwierzaki, aby znaleźć zwierzaka według typu i galaktyki, zobaczyć jego zdjęcie i od razu przejść do jego systemu. Zwierzaki i zdjęcia z Xenodex.",
+        "fr": "Nouveau : Familiers rares. Ouvrez Plus, puis Familiers rares, pour trouver un familier par type et galaxie, voir sa photo et aller directement à son système. Familiers et photos de Xenodex.",
+        "pt-BR": "Novo: Pets raros. Abra Mais e depois Pets raros para encontrar um pet por tipo e galáxia, ver a foto e ir direto ao sistema dele. Pets e fotos do Xenodex.",
+        "it": "Novità: Animali rari. Apri Altro, poi Animali rari, per trovare un animale per tipo e galassia, vedere la sua foto e andare subito al suo sistema. Animali e foto da Xenodex.",
+        "ru": "Новое: редкие питомцы. Откройте «Ещё», затем «Редкие питомцы», чтобы найти питомца по типу и галактике, посмотреть фото и сразу перейти в его систему. Питомцы и фото с Xenodex.",
+        "uk": "Нове: рідкісні улюбленці. Відкрийте «Ще», потім «Рідкісні улюбленці», щоб знайти улюбленця за типом і галактикою, побачити фото та одразу перейти до його системи. Улюбленці та фото з Xenodex.",
+        "zh-CN": "新功能:稀有宠物。打开“更多”,再点“稀有宠物”,即可按类型和星系查找宠物,查看照片并直接跳转到它所在的星系。宠物和照片来自 Xenodex。",
+        "ja": "新機能:レアペット。「その他」から「レアペット」を開くと、タイプと銀河でペットを探し、写真を見て、そのシステムへ直接ジャンプできます。ペットと写真はXenodex提供。",
+        "ko": "신규: 희귀 펫. 더 보기에서 희귀 펫을 열면 타입과 은하로 펫을 찾고, 사진을 보고, 해당 시스템으로 바로 이동할 수 있습니다. 펫과 사진은 Xenodex 제공."
+      }
+    },
+    {
+      "tag": "new",
+      "text": {
+        "en": "Rare pets now also show on the planet card, with a paw icon on the planet's name in the system view. Tap a pet photo to see it bigger.",
+        "es": "Las mascotas raras ahora también aparecen en la tarjeta del planeta, con una huella junto al nombre del planeta en la vista del sistema. Toca la foto de una mascota para verla más grande.",
+        "de": "Seltene Haustiere erscheinen jetzt auch auf der Planetenkarte, mit einem Pfotensymbol am Planetennamen in der Systemansicht. Tippe auf ein Haustierfoto, um es größer zu sehen.",
+        "nl": "Zeldzame huisdieren staan nu ook op de planeetkaart, met een pootafdruk bij de planeetnaam in de systeemweergave. Tik op een huisdierfoto om hem groter te zien.",
+        "pl": "Rzadkie zwierzaki pojawiają się teraz także na karcie planety, z ikoną łapy przy nazwie planety w widoku systemu. Dotknij zdjęcia zwierzaka, aby zobaczyć je większe.",
+        "fr": "Les familiers rares s'affichent maintenant aussi sur la carte de la planète, avec une patte à côté du nom de la planète dans la vue du système. Touche la photo d'un familier pour l'agrandir.",
+        "pt-BR": "Os pets raros agora também aparecem no cartão do planeta, com uma pata ao lado do nome do planeta na visão do sistema. Toque na foto de um pet para ampliá-la.",
+        "it": "Gli animali rari ora compaiono anche sulla scheda del pianeta, con una zampa accanto al nome del pianeta nella vista del sistema. Tocca la foto di un animale per ingrandirla.",
+        "ru": "Редкие питомцы теперь показываются и на карточке планеты, а в виде системы рядом с названием планеты стоит значок лапки. Коснитесь фото питомца, чтобы увеличить.",
+        "uk": "Рідкісні улюбленці тепер показуються і на картці планети, а у вигляді системи поруч із назвою планети стоїть значок лапки. Торкніться фото улюбленця, щоб збільшити.",
+        "zh-CN": "稀有宠物现在也会显示在行星卡片上,系统视图中的行星名称旁会有爪印图标。点按宠物照片可放大查看。",
+        "ja": "レアペットが惑星カードにも表示されるようになり、システムビューでは惑星名の横に肉球アイコンが付きます。ペットの写真をタップすると拡大できます。",
+        "ko": "희귀 펫이 이제 행성 카드에도 표시되고, 시스템 보기에서는 행성 이름 옆에 발바닥 아이콘이 붙습니다. 펫 사진을 탭하면 크게 볼 수 있습니다."
+      }
+    },
+    {
+      "tag": "new",
+      "text": {
+        "en": "The Map now also shows in Russian, Ukrainian, Chinese, Japanese and Korean. Change it from the language button.",
+        "es": "El mapa ahora también está en ruso, ucraniano, chino, japonés y coreano. Cámbialo desde el botón de idioma.",
+        "de": "Die Karte gibt es jetzt auch auf Russisch, Ukrainisch, Chinesisch, Japanisch und Koreanisch. Wechsle sie über die Sprachtaste.",
+        "nl": "De kaart is nu ook beschikbaar in het Russisch, Oekraïens, Chinees, Japans en Koreaans. Wissel via de taalknop.",
+        "pl": "Mapa jest teraz także po rosyjsku, ukraińsku, chińsku, japońsku i koreańsku. Zmień język przyciskiem języka.",
+        "fr": "La carte existe maintenant aussi en russe, ukrainien, chinois, japonais et coréen. Change la langue avec le bouton de langue.",
+        "pt-BR": "O mapa agora também está em russo, ucraniano, chinês, japonês e coreano. Troque pelo botão de idioma.",
+        "it": "La mappa ora è disponibile anche in russo, ucraino, cinese, giapponese e coreano. Cambia lingua dal pulsante della lingua.",
+        "ru": "Теперь карта доступна и на русском, украинском, китайском, японском и корейском. Язык меняется кнопкой языка.",
+        "uk": "Тепер мапа доступна також українською, російською, китайською, японською та корейською. Мову можна змінити кнопкою мови.",
+        "zh-CN": "地图现在也支持俄语、乌克兰语、中文、日语和韩语。可通过语言按钮切换。",
+        "ja": "マップがロシア語、ウクライナ語、中国語、日本語、韓国語にも対応しました。言語ボタンから切り替えられます。",
+        "ko": "이제 지도가 러시아어, 우크라이나어, 중국어, 일본어, 한국어로도 표시됩니다. 언어 버튼에서 바꿀 수 있습니다."
       }
     }
   ]

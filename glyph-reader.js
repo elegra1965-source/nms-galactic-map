@@ -772,7 +772,7 @@
         var c = pEl("div", null, "gr-planet-c");
         if (sysName) c.appendChild(document.createTextNode("in " + sysName + " · "));
         c.appendChild(document.createTextNode("Data: "));
-        var al = pEl("a", "NMS Almanac"); al.href = "https://nmsalmanac.com"; al.target = "_blank"; al.rel = "noopener";
+        var al = pEl("a", "NMS Almanac"); al.href = "https://nmsalmanac.com/?ref=nmshub-map"; al.target = "_blank"; al.rel = "noopener";
         c.appendChild(al); t.appendChild(c);
         // 2026-12-01 (Tony, agreed with Belchior): a pet at this address (or on a planet of this name, for pets
         // Xenodex has no address for) gets Xenodex's credit and a link to its card. Pet pictures are theirs.
@@ -784,12 +784,12 @@
           petEl.appendChild(document.createTextNode("Pet: "));
           hits.slice(0, 3).forEach(function (m, n) {
             if (n) petEl.appendChild(document.createTextNode(" · "));
-            var pa = pEl("a", (m[1] || "Pet") + " #" + m[0]); pa.href = XEN + "?tab=pets&id=" + m[0]; pa.target = "_blank"; pa.rel = "noopener"; pa.setAttribute("translate", "no");
+            var pa = pEl("a", (m[1] || "Pet") + " #" + m[0]); pa.href = XEN + "?tab=pets&id=" + m[0] + "&ref=nmshub-map"; pa.target = "_blank"; pa.rel = "noopener"; pa.setAttribute("translate", "no");
             petEl.appendChild(pa);
           });
           if (hits.length > 3) petEl.appendChild(document.createTextNode(" +" + (hits.length - 3)));
           petEl.appendChild(document.createTextNode(" · ")); petEl.appendChild(document.createTextNode("Data: "));
-          var xa = pEl("a", "Xenodex"); xa.href = XEN + "?tab=pets"; xa.target = "_blank"; xa.rel = "noopener"; xa.setAttribute("translate", "no");
+          var xa = pEl("a", "Xenodex"); xa.href = XEN + "?tab=pets&ref=nmshub-map"; xa.target = "_blank"; xa.rel = "noopener"; xa.setAttribute("translate", "no");
           petEl.appendChild(xa); petEl.hidden = false;
         });
         planetEl.appendChild(t);
@@ -934,7 +934,7 @@
           else if (row.planet === "none") m.appendChild(pEl("div", "No planet in the Almanac at this address.", "gr-bsub"));
           if (row.pets && row.pets.length) {
             var pl2 = pEl("div", "Pet: ", "gr-bsub gr-bpet");
-            row.pets.slice(0, 2).forEach(function (pt, n) { if (n) pl2.appendChild(document.createTextNode(" · ")); var pa = pEl("a", (pt[1] || "Pet") + " #" + pt[0]); pa.href = XEN + "?tab=pets&id=" + pt[0]; pa.target = "_blank"; pa.rel = "noopener"; pa.setAttribute("translate", "no"); pl2.appendChild(pa); });
+            row.pets.slice(0, 2).forEach(function (pt, n) { if (n) pl2.appendChild(document.createTextNode(" · ")); var pa = pEl("a", (pt[1] || "Pet") + " #" + pt[0]); pa.href = XEN + "?tab=pets&id=" + pt[0] + "&ref=nmshub-map"; pa.target = "_blank"; pa.rel = "noopener"; pa.setAttribute("translate", "no"); pl2.appendChild(pa); });
             m.appendChild(pl2);
           }
         } else if (row.st !== "reading") m.appendChild(pEl("div", "Tap Check, then drag a box round the 12 glyphs.", "gr-bsub gr-bwarn"));
@@ -950,9 +950,9 @@
         }
         batchEl.appendChild(d);
       });
-      var cr = pEl("div", "Planet data: ", "gr-bcredit"); var al = pEl("a", "NMS Almanac"); al.href = "https://nmsalmanac.com"; al.target = "_blank"; al.rel = "noopener"; cr.appendChild(al);
+      var cr = pEl("div", "Planet data: ", "gr-bcredit"); var al = pEl("a", "NMS Almanac"); al.href = "https://nmsalmanac.com/?ref=nmshub-map"; al.target = "_blank"; al.rel = "noopener"; cr.appendChild(al);
       if (rows.some(function (r) { return r.pets && r.pets.length; })) {
-        cr.appendChild(document.createTextNode(" · ")); cr.appendChild(document.createTextNode("Pet data: ")); var xa = pEl("a", "Xenodex"); xa.href = XEN + "?tab=pets"; xa.target = "_blank"; xa.rel = "noopener"; xa.setAttribute("translate", "no"); cr.appendChild(xa);
+        cr.appendChild(document.createTextNode(" · ")); cr.appendChild(document.createTextNode("Pet data: ")); var xa = pEl("a", "Xenodex"); xa.href = XEN + "?tab=pets&ref=nmshub-map"; xa.target = "_blank"; xa.rel = "noopener"; xa.setAttribute("translate", "no"); cr.appendChild(xa);
       }
       batchEl.appendChild(cr);
     }
