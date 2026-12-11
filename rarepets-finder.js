@@ -281,13 +281,41 @@
     el.innerHTML = html; el.hidden = false;
   }
 
+
+  /* 2026-12-11: "Rare pets · Xenodex" fold at the bottom of the system panel, same style as the Almanac / Haven folds, so Xenodex is credited on every system (not only ones with pets) */
+  var HEADK = "Rare pets · Xenodex", EMPTYK = "No rare pets listed in this system yet.";
+  function foldInit(){
+    if(document.getElementById("pPetHead")) return;
+    var after = document.getElementById("pHavenBody"); if(!after || !after.parentNode) return;
+    var head = document.createElement("div"); head.className = "lb panelFoldHead"; head.id = "pPetHead"; head.setAttribute("role", "button"); head.tabIndex = 0;
+    head.setAttribute("aria-expanded", "false"); head.setAttribute("aria-controls", "pPetBody"); head.textContent = "▸ " + T(HEADK);
+    var body = document.createElement("div"); body.id = "pPetBody"; body.style.cssText = "display:none;font-size:11px;line-height:1.5;color:var(--text-dim)";
+    after.parentNode.insertBefore(head, after.nextSibling); after.parentNode.insertBefore(body, head.nextSibling);
+    head.addEventListener("click", function(){ if(typeof togglePanelFold === "function") togglePanelFold("pPetHead", "pPetBody"); });
+    head.addEventListener("keydown", function(e){ if(typeof panelFoldKey === "function") panelFoldKey(e, "pPetHead", "pPetBody"); });
+  }
+  function foldFill(s){
+    var head = document.getElementById("pPetHead"), body = document.getElementById("pPetBody"); if(!head || !body) return;
+    head.textContent = head.textContent.slice(0, 2) + T(HEADK);
+    var pets = petsAt(s, null), lk = "display:inline-block;padding:6px 2px;color:var(--cyan);text-decoration:underline", html = "";
+    if(pets.length){
+      html = pets.map(function(p){
+        var i = parseInt(String(p.h).charAt(0), 16), b = typeof bodyByIndex === "function" ? bodyByIndex(s, i) : null, pn = (b && b.name) || T("Planet {n}", {n: i});
+        return '<div><span translate="no">' + esc(pn) + '</span> · <a translate="no" style="' + lk + '" href="' + XEN + "?tab=pets&id=" + p.id + '&ref=nmshub-map" target="_blank" rel="noopener">' + esc((p.n || T("Unnamed pet")) + " (#" + p.id + ")") + "</a></div>";
+      }).join("");
+    } else html = "<div>" + esc(T(EMPTYK)) + "</div>";
+    html += '<div style="opacity:.75;margin-top:4px">' + esc(T(CRED)) + '</div><a style="' + lk + '" href="' + XEN + '?tab=pets&ref=nmshub-map" target="_blank" rel="noopener">' + esc(T("Open on Xenodex")) + "</a>";
+    body.innerHTML = html;
+  }
   function panel(s, idx){
     var el = document.getElementById("pPet"); if(!el) return;
     CUR = {s: s, idx: idx}; el.hidden = true; el.textContent = "";
+    if(idx == null){ foldInit(); if(typeof closePanelFold === "function" && document.getElementById("pPetHead")) closePanelFold("pPetHead", "pPetBody"); }
     if(typeof window.NMSPetLoad !== "function") return;
     window.NMSPetLoad().then(function(){
       if(typeof selected === "undefined" || !selected || selected.address !== s.address || selected.galaxy !== s.galaxy) return;
       if(!CUR || CUR.s !== s || CUR.idx !== idx) return;
+      if(idx == null) foldFill(s);
       render();
     });
   }
@@ -327,7 +355,7 @@
     var m = t.closest(".rppMiniHead"); if(m){ var mk = m.getAttribute("data-m"); OPEN[mk] = !OPEN[mk]; render(); return; }
     var c = t.closest(".rppChip"); if(c){ fly(+c.getAttribute("data-i")); }
   }, true);
-  document.addEventListener("nms-lang", function(){ render(); });
+  document.addEventListener("nms-lang", function(){ render(); if(CUR && CUR.idx == null && document.getElementById("pPetHead")) foldFill(CUR.s); });
 
   var api = window.NMSRarePets = window.NMSRarePets || {};
   api.panel = panel; api.hasPet = hasPet; api.icon = icon;
