@@ -88740,13 +88740,160 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "9:10E408556D2F": {
+      "galaxy": 9,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "[HUB26-E4] Shford",
+        "race": "Korvax",
+        "region": "The Arm of Esneyr",
+        "starClass": "F5p",
+        "stars": [
+          "yellow"
+        ],
+        "water": true,
+        "dissonant": false,
+        "giant": false,
+        "econName": "Construction",
+        "sell": "62.0",
+        "buy": "-17.1",
+        "econDesc": "Satisfactory",
+        "conflict": "Unruly",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": false,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-10E408556D2F-mxjkjz25-daofw4.jpg",
+        "hasStation": true,
+        "stationName": "HUB26-E4 Shford Rendezvous",
+        "allianceName": "Galactic Hub",
+        "stationPhoto": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-10E408556D2F-station-mxjkk0b7-9aw24a.jpg",
+        "signals": [],
+        "editorName": "OldSaltySak",
+        "editorFriendCode": "H0ZJ-YBTF-C5TRR",
+        "genVersion": "1.9.0",
+        "bodies": [
+          {
+            "name": "",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Lush",
+            "subtype": "Paradise",
+            "descriptor": "Refreshing Breeze",
+            "water": false,
+            "ring": "tan",
+            "ringSet": false,
+            "resources": [
+              "Copper"
+            ],
+            "flora": [
+              "Full"
+            ],
+            "fauna": [
+              "Regular"
+            ],
+            "minerals": [
+              "Star Bulb",
+              "Paraffinium"
+            ],
+            "salvage": [
+              "Salvageable scrap"
+            ],
+            "fossils": [],
+            "sentinel": "Infrequent",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Marsh",
+            "subtype": "Quagmire",
+            "descriptor": "Painful Mist",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Copper",
+              "Magnetised Ferrite"
+            ],
+            "flora": [
+              "Copious"
+            ],
+            "fauna": [
+              "Hiigh"
+            ],
+            "minerals": [
+              "Faecium"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Infrequent",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Frozen",
+            "subtype": "Icy",
+            "descriptor": "Crisp",
+            "water": false,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Cobalt"
+            ],
+            "flora": [
+              "Frequent"
+            ],
+            "fauna": [
+              "Few"
+            ],
+            "minerals": [
+              "Frost Crystal",
+              "Dioxite"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Spread Thin",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          }
+        ]
+      },
+      "editedAt": "2026-12-11T22:40:07.987Z",
+      "editedByIp": "ip_bc7acda621dd3fcf",
+      "history": [
+        {
+          "at": "2026-12-11T22:40:07.987Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
   "ipLog": {
-    "ip_3cf66fdeac6b9fec": [
-      1796932805851,
-      1796932817895
+    "ip_bc7acda621dd3fcf": [
+      1797028807987
     ]
   },
   "flagLog": {},
@@ -88837,7 +88984,8 @@
       "moderate",
       "high",
       "Displaced",
-      "Common"
+      "Common",
+      "Few"
     ],
     "minerals": [
       "Magnatised Ferrite",
@@ -89036,7 +89184,9 @@
       "Burning Crimson",
       "Irradiated Downpours",
       "Crimson Heat",
-      "Carmine Winds"
+      "Carmine Winds",
+      "Painful Mist",
+      "Crisp"
     ],
     "biome": [
       "Radioactive",
@@ -89129,7 +89279,8 @@
       "Vermillion Globe",
       "High Energy",
       "Fungal",
-      "Planetary Anomaly"
+      "Planetary Anomaly",
+      "Quagmire"
     ],
     "signalName": [
       "MS Jiokaz XIV",
