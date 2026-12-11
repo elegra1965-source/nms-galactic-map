@@ -18,6 +18,7 @@
   css.textContent =
     "#rpPop{position:fixed;z-index:36;width:310px;padding:11px 13px;top:calc(var(--top-h,60px) + 8px);right:10px;display:none;max-height:70vh;overflow-y:auto;overflow-x:hidden;zoom:var(--ui-zoom,1)}" +
     "#rpPop.show{display:block}" +
+    "#rpPop>div:first-child{cursor:grab;touch-action:none}" +
     "#rpPop.docked{left:8px!important;right:8px!important;width:auto!important;top:calc(var(--top-h,60px) + 8px)!important;bottom:auto!important;max-height:calc(100dvh - var(--top-h,60px) - 16px)!important}" +
     "#rpPop .rpf{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
     "#rpPop .rpf label{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin-bottom:3px}" +
@@ -83,6 +84,8 @@
       '<div id="rpBody"></div>';
     document.body.appendChild(pop);
     body = pop.querySelector("#rpBody");
+    /* draggable by its header like every other box (shared makeDraggable); a plain tap or the X still work */
+    if(typeof makeDraggable === "function") makeDraggable(pop, pop.firstElementChild);
     pop.querySelector("#rpClose").addEventListener("click", function(e){ e.stopPropagation(); close(); });
     pop.addEventListener("click", onClick);
     pop.addEventListener("change", function(e){ if(e.target.closest(".rpf")){ shown = 3; render(); } });
@@ -152,7 +155,7 @@
   /* phones (More panel layout, button hidden once More closes): dock full width under the top block */
   function placePop(){
     if(window.innerWidth <= 700 || !btn.offsetWidth){ pop.classList.add("docked"); if(window.autoHideControls) window.autoHideControls(false); pop.style.removeProperty("left"); pop.style.removeProperty("top"); }
-    else { pop.classList.remove("docked"); position(); }
+    else { pop.classList.remove("docked"); if(pop.dataset.userMoved !== "1") position(); }
   }
   function openPop(){
     if(!pop) build();
