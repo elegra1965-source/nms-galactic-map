@@ -1089,8 +1089,8 @@ textarea{width:100%;background:#04070c;border:1px solid var(--border);color:var(
 .hoverpop .acDisc{float:right;width:56px;height:56px;margin:0 0 4px 8px}
 .hoverpop .acStIc{width:72px;height:72px;margin-top:-4px}
 .hoverpop .acStPhoto{display:block;width:100%;height:auto;max-height:150px;object-fit:cover;border-bottom:1px solid rgba(255,255,255,.12)}
-#pName[role=button]{cursor:pointer}
-#pName[role=button]::after{content:"";display:inline-block;width:16px;height:16px;margin-left:8px;vertical-align:-1px;background:url(crystal/ci-about.webp?v=20261112) center/contain no-repeat;filter:saturate(.8) brightness(.88)}
+#pName[role=button]{cursor:pointer;display:inline-flex;align-items:center;gap:8px;max-width:100%}
+#pName[role=button]::after{content:"";display:inline-block;flex:none;width:16px;height:16px;background:url(crystal/ci-about.webp?v=20261112) center/contain no-repeat;filter:saturate(.8) brightness(.88)}
 #pName[role=button]:focus-visible{outline:1px solid var(--gold,#c98a2e);outline-offset:2px}
 .hoverpop .sysHint{text-align:center;font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px}
 .hoverpop .almTerr{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:6px 10px;border-top:1px solid #c98a2e;background:#0b1218;font-size:12px;color:var(--text-primary,#eee)}.hoverpop .almTerr>span:first-child{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint,#8aa)}.hoverpop .almLook{justify-content:flex-start;flex-wrap:wrap;gap:6px 8px}.hoverpop .almLook>span{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--text-faint,#8aa)}.hoverpop .almLook>span:not(:first-child){margin-left:10px}.hoverpop .almLook i{display:inline-block;width:20px;height:12px;border-radius:2px;border:1px solid rgba(255,255,255,.25);align-self:center}.hoverpop .almcardCred{padding:3px 8px;font-size:10px;letter-spacing:.04em;color:var(--text-faint,#8aa);text-align:right}
@@ -3193,9 +3193,9 @@ loadLetterMap('./nms-core/letter-map').then(function(lm){
 });
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="preview.min.js?v=20261211c"></script>
+<script src="preview.min.js?v=20261211d"></script>
 <script src="almanac.js?v=20261211a"></script>
-<script src="rarepets.js?v=20261204b"></script>
+<script src="rarepets.js?v=20261211a"></script>
 <script src="map-scan.js?v=20261210f"></script>
 <script src="share-system.js?v=20261031"></script>
 <script src="charted.js?v=20261201a"></script>

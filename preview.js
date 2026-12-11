@@ -6667,7 +6667,7 @@ function tryPick(cx,cy,ptype){
         /* 2026-10-24, Tony: phones have no hover, so a tap on a planet, moon, star or
            station also shows its hover card (NMS Almanac picture when there is one) at the
            tap point. Next touch on the map hides it (canvas pointerdown). */
-        _sysHintOn=false; showSystemHoverPop(ud,cx,cy); _clickCard=true; /* 2026-12-11: also for a mouse click (the canvas pointerdown hid the hover card and nothing showed it again); it stays until the next click on the map */
+        _sysHintOn=false; showSystemHoverPop(ud,cx,cy); _clickCard=true; document.getElementById("hoverPop").style.pointerEvents="auto"; /* links inside the kept card work */ /* 2026-12-11: also for a mouse click (the canvas pointerdown hid the hover card and nothing showed it again); it stays until the next click on the map */
       }
     } else {
       hideResourceReport();
@@ -6855,7 +6855,7 @@ function showHoverPop(s,cx,cy){
 }
 var _clickCard=false;
 function hideHoverPop(){
-  _sysHintOn=false; _clickCard=false;
+  _sysHintOn=false; _clickCard=false; document.getElementById("hoverPop").style.pointerEvents="";
   if(!hoverPopVisible) return;
   document.getElementById("hoverPop").style.display="none";
   hoverPopVisible=false; hoverSys=null;
@@ -6949,7 +6949,7 @@ function almHoverCard(pop,ud,cx,cy){
   var b=ud.body,sy=ud.sys;
   if(!sy||sy.override) return false;
   // planet/moon: its own card; star: the system's card (station or star, name, facts, glyphs)
-  var card=b?(b.almanac&&b.almanac.card):(ud.stationCard?(sy.almanacStationCard||sy.almanacCard):(ud.star?sy.almanacCard:null));
+  var card=b?(b.almanac&&b.almanac.card):(ud.stationCard?sy.almanacStationCard:(ud.star?sy.almanacCard:null)); /* 2026-12-11: a station the Almanac has no card for gets our own station card, not the system card */
   if(!card) return false;
   _almLast={ud:ud,cx:cx,cy:cy};
   if(!_almCardOk[card]){
@@ -6966,7 +6966,8 @@ function almHoverCard(pop,ud,cx,cy){
   pop.innerHTML='<img src="'+acEsc(card)+'" alt="'+acEsc(((b?b.name:(ud.name||sy.name))||"Planet")+" - NMS Almanac card")+'" width="1200" height="630">'+
     almTerrStrip(b)+(!b&&ud.stationCard?almLookStrip(sy):"")+
     '<div class="almcardCred">Data: NMS Almanac</div>'+
-    (function(){var t=(window.NMSRarePets&&b&&!b.moon)?NMSRarePets.strip(sy,b.index):"";return t?'<div class="almcardCred" translate="no">'+acEsc(t)+'</div>':"";})();
+    "";
+  { var pe=(window.NMSRarePets&&NMSRarePets.stripEl&&b&&!b.moon)?NMSRarePets.stripEl(sy,b.index):null; if(pe) pop.appendChild(pe); }
   sysHintAdd(pop,ud);
   placeHoverPop(pop,cx,cy);
   hoverPopVisible=true;
@@ -7050,6 +7051,11 @@ function placeHoverPop(pop,cx,cy){
   var dx=0;
   if(r.left<6) dx=6-r.left; else if(r.right>window.innerWidth-6) dx=(window.innerWidth-6)-r.right;
   if(dx) pop.style.left=(cx+dx)+"px";
+  /* 2026-12-11: also keep the card inside the bottom edge (it was cut off low on the screen); never up into the toolbar */
+  r=pop.getBoundingClientRect();
+  var dy=0; if(r.bottom>window.innerHeight-6) dy=(window.innerHeight-6)-r.bottom;
+  if(r.top+dy<topLim+4) dy=(topLim+4)-r.top;
+  if(dy) pop.style.top=(cy+dy)+"px";
 }
 /* Corrected 2026-08-17 after Tony's live feedback: his original "only
    during Set course" answer was interpreted as "only once a panel is
@@ -8605,7 +8611,7 @@ function makeDraggable(boxEl,handleEl){
   var sx=0,sy=0,ox=0,oy=0,ow=0,oh=0,zf=1,dragging=false,moved=0,ptrId=null,wasDrag=false;
   draggedBoxes.push(boxEl);
   handleEl.addEventListener("pointerdown",function(e){
-    if(e.target.closest("button")) return;
+    if(e.target.closest("button,[role=button]")) return; /* 2026-12-11: pointer capture sent the click to the header, so the (i) system name never opened its card */
     var r=boxEl.getBoundingClientRect();
     ox=r.left; oy=r.top; ow=r.width; oh=r.height; zf=0; sx=e.clientX; sy=e.clientY;
     dragging=true; moved=0; ptrId=e.pointerId;
