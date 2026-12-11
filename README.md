@@ -316,6 +316,10 @@ is shared unless you press Save in Edit system. In the system panel, under **Por
 
 <img src="screenshots/42-pet-line-card.jpg" alt="A planet card on the Galactic Map on a phone: the planet picture, glyphs and, under the NMS Almanac credit, the line Pet: Bug #88 with Pet data: Xenodex" width="300">
 
+**Rare pets.** More, then **Rare pets**, finds a rare pet by type and galaxy, with its photo, class and the system it lives in. **Show on map** flies you there, and a planet that has pets gets a paw icon on its name in the system view and a **Rare pets here** row on its planet card. Tap a pet photo to see it bigger. Pet list and photos come from [Xenodex](https://xenodexnomanssky.fun/?ref=nmshub-map).
+
+<img src="screenshots/43-rare-pets-finder.jpg" alt="The Rare pets finder on the Galactic Map on a phone: type and galaxy filters, then pet cards with photo, class SSS, type, Show on map and Open on Xenodex" width="300"> <img src="screenshots/44-rare-pets-planet-card.jpg" alt="A planet card on the Galactic Map on a phone with a paw icon on the planet name and a Rare pets here row saying 4 on this planet" width="300"> <img src="screenshots/45-rare-pets-planet-list.jpg" alt="The Rare pets here row expanded on a planet card, listing pets with small photos and their type" width="300">
+
 **Scan screenshots.** The **Scan** button beside Glyphs opens the portal glyph reader: drop one or more screenshots, read the addresses on your device, and tap Dial it to jump straight to one on the map.
 
 **Search & Scan.** No reverse index exists across the whole procedural
