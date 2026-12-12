@@ -89048,7 +89048,7 @@
       "flaggedFields": [],
       "disputedFields": [],
       "data": {
-        "name": "Avyiysi I",
+        "name": "[TGC] Avyiysi I",
         "race": "Gek",
         "region": "Deurei Cluster",
         "starClass": "X3pf",
@@ -89222,11 +89222,15 @@
           }
         ]
       },
-      "editedAt": "2026-12-12T10:28:36.733Z",
+      "editedAt": "2026-12-12T10:29:44.384Z",
       "editedByIp": "ip_d6941ee3b1999f00",
       "history": [
         {
           "at": "2026-12-12T10:28:36.733Z",
+          "text": "edited by a traveller"
+        },
+        {
+          "at": "2026-12-12T10:29:44.384Z",
           "text": "edited by a traveller"
         }
       ]
@@ -89235,7 +89239,8 @@
   "reports": [],
   "ipLog": {
     "ip_d6941ee3b1999f00": [
-      1797071316733
+      1797071316733,
+      1797071384384
     ]
   },
   "flagLog": {},
