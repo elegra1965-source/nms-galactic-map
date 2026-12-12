@@ -88888,12 +88888,166 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "9:110808556D2F": {
+      "galaxy": 9,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "[HUB26-108] Lobridgew",
+        "race": "Vy'keen",
+        "region": "The Arm of Esneyr",
+        "starClass": "F7pf",
+        "stars": [
+          "yellow",
+          "blue"
+        ],
+        "water": false,
+        "dissonant": true,
+        "giant": false,
+        "econName": "High Voltage",
+        "sell": "68.3",
+        "buy": "-11.6",
+        "econDesc": "Adequate",
+        "conflict": "Trivial",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": false,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "Ancient bones found on Ziniusau U7\nSalvageable Scrap found on Tinastb V",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-110808556D2F-mxk4nym0-yzg6qs.jpg",
+        "hasStation": true,
+        "stationName": "[HUB26-108] Lobridgew Rendezvous",
+        "allianceName": "Galactic Hub",
+        "stationPhoto": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-110808556D2F-station-mxk4nzo7-e16mst.jpg",
+        "signals": [],
+        "editorName": "OldSaltySak",
+        "editorFriendCode": "H0ZJ-YBTF-C5TRR",
+        "genVersion": "1.9.0",
+        "bodies": [
+          {
+            "name": "Numead Major",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Lush",
+            "subtype": "Paradise",
+            "descriptor": "Beautiful",
+            "water": false,
+            "ring": "tan",
+            "ringSet": true,
+            "resources": [
+              "Copper",
+              "Sodium"
+            ],
+            "flora": [
+              "Frequent"
+            ],
+            "fauna": [
+              "Common"
+            ],
+            "minerals": [
+              "Star Bulb",
+              "Paraffinium"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Spread Thin",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Tinastb V",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Frozen",
+            "subtype": "Hyperborean",
+            "descriptor": "Infrequent Blizzards",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Silver",
+              "Copper"
+            ],
+            "flora": [
+              "High"
+            ],
+            "fauna": [
+              "Low"
+            ],
+            "minerals": [
+              "Frost Crystal",
+              "Dioxite"
+            ],
+            "salvage": [
+              "Salvageable scrap"
+            ],
+            "fossils": [],
+            "sentinel": "Irregular Patrols",
+            "autophage": true,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Ziniusau U7",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Lush",
+            "subtype": "Verdant",
+            "descriptor": "Boiling Monsoons",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Sodium",
+              "Activated Copper"
+            ],
+            "flora": [
+              "Abundant"
+            ],
+            "fauna": [
+              "Rare"
+            ],
+            "minerals": [
+              "Star Bulb",
+              "Paraffinium"
+            ],
+            "salvage": [],
+            "fossils": [
+              "Ancient Bones"
+            ],
+            "sentinel": "Intermittent",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          }
+        ]
+      },
+      "editedAt": "2026-12-12T08:03:06.406Z",
+      "editedByIp": "ip_d6941ee3b1999f00",
+      "history": [
+        {
+          "at": "2026-12-12T08:03:06.406Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
   "ipLog": {
-    "ip_bc7acda621dd3fcf": [
-      1797028807987
+    "ip_d6941ee3b1999f00": [
+      1797062586406
     ]
   },
   "flagLog": {},
@@ -88985,7 +89139,8 @@
       "high",
       "Displaced",
       "Common",
-      "Few"
+      "Few",
+      "Low"
     ],
     "minerals": [
       "Magnatised Ferrite",
