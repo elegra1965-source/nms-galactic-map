@@ -89042,12 +89042,200 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "9:1410557B9BFC": {
+      "galaxy": 9,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "Avyiysi I",
+        "race": "Gek",
+        "region": "Deurei Cluster",
+        "starClass": "X3pf",
+        "stars": [
+          "purple",
+          "green"
+        ],
+        "water": true,
+        "dissonant": true,
+        "giant": true,
+        "econName": "Mercantile",
+        "sell": "54.2",
+        "buy": "-19.8",
+        "econDesc": "Booming",
+        "conflict": "Gentle",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": false,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-1410557B9BFC-mxk9v2xz-si5rv7.jpg",
+        "hasStation": true,
+        "stationName": "[TGC] Avyiysi I Orbital",
+        "allianceName": "The Gray Council",
+        "stationPhoto": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-1410557B9BFC-station-mxk9v425-tc8ti9.jpg",
+        "signals": [],
+        "editorName": "OldSaltySak",
+        "editorFriendCode": "H0ZJ-YBTF-C5TRR",
+        "genVersion": "1.9.0",
+        "bodies": [
+          {
+            "name": "Succubus",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Barren",
+            "subtype": "Abandoned Paradise",
+            "descriptor": "Boiling Puddles",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Silver"
+            ],
+            "flora": [
+              "Frequent"
+            ],
+            "fauna": [
+              "Full"
+            ],
+            "minerals": [
+              "Star Bulb",
+              "Quartzite",
+              "Paraffinium"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Spread Thin",
+            "autophage": false,
+            "reliquary": true,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Ruquel Omega",
+            "moon": true,
+            "orbits": 1,
+            "biome": "Barren",
+            "subtype": "Parched",
+            "descriptor": "",
+            "water": false,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Magnetised Ferrite"
+            ],
+            "flora": [
+              "Abundant"
+            ],
+            "fauna": [
+              "Generous"
+            ],
+            "minerals": [
+              "Cactus Flesh",
+              "Quartzite",
+              "Pyrite"
+            ],
+            "salvage": [],
+            "fossils": [
+              "Dissonance Detected"
+            ],
+            "sentinel": "Infrequent",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Lipp Sigma",
+            "moon": true,
+            "orbits": 1,
+            "biome": "Cerulean",
+            "subtype": "Cerulean",
+            "descriptor": "Azure Storms",
+            "water": false,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Magnetised Ferrite"
+            ],
+            "flora": [
+              "Rich"
+            ],
+            "fauna": [
+              "Rich"
+            ],
+            "minerals": [
+              "Dioxite",
+              "Activated Quartzite"
+            ],
+            "salvage": [],
+            "fossils": [
+              "Ancient Bones"
+            ],
+            "sentinel": "Remote",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Shorusa Prime",
+            "moon": true,
+            "orbits": 1,
+            "biome": "Lush",
+            "subtype": "Overgrown",
+            "descriptor": "Lethal Humidity Outbreaks",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Salt"
+            ],
+            "flora": [
+              "Bountiful"
+            ],
+            "fauna": [
+              "Copious"
+            ],
+            "minerals": [
+              "Star Bulb",
+              "Paraffinium",
+              "Quartzite"
+            ],
+            "salvage": [
+              "Salvageable scrap"
+            ],
+            "fossils": [],
+            "sentinel": "Sparse",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          }
+        ]
+      },
+      "editedAt": "2026-12-12T10:28:36.733Z",
+      "editedByIp": "ip_d6941ee3b1999f00",
+      "history": [
+        {
+          "at": "2026-12-12T10:28:36.733Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
   "ipLog": {
     "ip_d6941ee3b1999f00": [
-      1797062586406
+      1797071316733
     ]
   },
   "flagLog": {},
@@ -89341,7 +89529,8 @@
       "Crimson Heat",
       "Carmine Winds",
       "Painful Mist",
-      "Crisp"
+      "Crisp",
+      "Azure Storms"
     ],
     "biome": [
       "Radioactive",
@@ -89361,7 +89550,8 @@
       "Mega Exotic",
       "Water World",
       "The Reliquary",
-      "Gas Giant"
+      "Gas Giant",
+      "Cerulean"
     ],
     "subtype": [
       "Viridescent",
@@ -89435,7 +89625,8 @@
       "High Energy",
       "Fungal",
       "Planetary Anomaly",
-      "Quagmire"
+      "Quagmire",
+      "Cerulean"
     ],
     "signalName": [
       "MS Jiokaz XIV",
