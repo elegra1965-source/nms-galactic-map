@@ -117,11 +117,11 @@
       var photo = p0.ph ? '<div class="rpph"><button type="button" data-pid="' + p0.id + '" aria-label="' + esc(T("Enlarge photo of {name}", {name: nm0})) + '"><img loading="lazy" src="/pets/' + p0.id + '.webp" alt="' + esc(nm0 + ", " + T(p0.t)) + '" onerror="this.closest(\'.rpcard\').classList.add(\'np\');this.closest(\'.rpph\').remove()"></button><div>' + esc(T("Photo: Xenodex")) + " · " + esc(T("Tap to enlarge")) + "</div></div>" : "";
       var more = pets.length > 1 ? pets.map(function(p){
         var nm = p.n || T("Unnamed pet");
-        return '<div class="rppet"><span>' + (p.ph ? '<img loading="lazy" src="/pets/' + p.id + '.webp" alt="' + esc(nm + ", " + T(p.t)) + '">' : "") + '<i translate="no" style="font-style:normal">' + esc(nm) + '</i> <small style="margin-left:6px;color:var(--text-dim)">' + esc(T(p.t)) + '</small></span><a href="' + xl + p.id + '" target="_blank" rel="noopener">' + esc(T("Xenodex")) + "</a></div>";
+        return '<div class="rppet"><span>' + (p.ph ? '<img loading="lazy" src="/pets/' + p.id + '.webp" alt="' + esc(nm + ", " + T(p.t)) + '">' : "") + '<i translate="no" style="font-style:normal">' + esc(nm) + '</i> <small style="margin-left:6px;color:var(--text-dim)">' + esc(T(p.t)) + '</small></span><a data-ev="xenodex/pet" href="' + xl + p.id + '" target="_blank" rel="noopener">' + esc(T("Xenodex")) + "</a></div>";
       }).join("") : "";
       return '<div class="rpres"><div class="rppn" translate="no">' + esc(name) + '</div><div class="rpmeta"><span translate="no">' + esc(galName(x.g)) + "</span> · <span>SSS</span> · <span>" + esc(n === 1 ? T("1 pet here") : T("{n} pets here", {n: n})) + "</span></div>" +
         '<div class="rpcard' + (p0.ph ? "" : " np") + '"><div><h3 translate="no">' + esc(nm0) + '</h3><div class="rpkv"><span>' + esc(T("Class")) + "</span> <b>SSS</b><br><span>" + esc(T("Type")) + "</span> <b>" + esc(T(p0.t)) + "</b>" + (date ? "<br><span>" + esc(T("Added")) + "</span> " + esc(date) : "") + "</div></div>" + photo +
-        '<div class="rpbtns"><a class="rpb gold" href="' + esc(location.pathname) + "?arrival=1&amp;enter=1&amp;addr=" + x.h + "&amp;galaxy=" + x.g + '">' + esc(T("Show on map")) + '</a><a class="rpb" href="' + xl + p0.id + '" target="_blank" rel="noopener">' + esc(T("Open on Xenodex")) + "</a></div></div>" +
+        '<div class="rpbtns"><a class="rpb gold" data-ev="rarepets/show-on-map" href="' + esc(location.pathname) + "?arrival=1&amp;enter=1&amp;addr=" + x.h + "&amp;galaxy=" + x.g + '">' + esc(T("Show on map")) + '</a><a class="rpb" data-ev="xenodex/pet" href="' + xl + p0.id + '" target="_blank" rel="noopener">' + esc(T("Open on Xenodex")) + "</a></div></div>" +
         '<div class="rpgl" translate="no">' + glyphs(x.h) + '</div><div class="rphex" translate="no">' + x.h + "</div>" +
         (n > 1 ? '<button class="rpb sec" type="button" style="margin-top:7px" data-k="' + k + '">' + esc(isOpen ? T("Hide pets") : T("{n} pets here", {n: n})) + (isOpen ? " ▴" : " ▾") + "</button>" + (isOpen ? '<div style="margin-top:6px">' + more + "</div>" : "") : "") + "</div>";
     }).join("");
@@ -134,8 +134,8 @@
       (list || '<div class="rpempty">' + esc(T("No pets match these filters.")) + "</div>") + moreBtn +
       '<div class="rpn">' + esc(T("{n} more pets have no known address yet.", {n: NOADDR})) + "</div>" +
       '<div class="rpcr"><span>' + esc(T("Pets and photos from Xenodex (Belchior and the NMS Coordinate Exchange community).")) + "</span><br>" +
-      "<span>" + esc(T("Pet list last updated: {date}", {date: (function(){ try{ return typeof NMS_DATE === "function" ? NMS_DATE(new Date(DATA.v), {year:"numeric", month:"short", day:"numeric"}) : DATA.v; }catch(e){ return DATA.v; } })()})) + '</span><br><a href="' + XEN + '?tab=pets&ref=nmshub-map" target="_blank" rel="noopener">' + esc(T("Browse all pets on Xenodex")) + "</a>" +
-      (SUBMIT ? ' · <a href="' + XEN + '?ref=nmshub-map" target="_blank" rel="noopener">' + esc(T("Submit a pet to Xenodex")) + "</a>" : "") + "<br><span>" + esc(T("Opens in a new page")) + "</span></div>";
+      "<span>" + esc(T("Pet list last updated: {date}", {date: (function(){ try{ return typeof NMS_DATE === "function" ? NMS_DATE(new Date(DATA.v), {year:"numeric", month:"short", day:"numeric"}) : DATA.v; }catch(e){ return DATA.v; } })()})) + '</span><br><a data-ev="xenodex/browse" href="' + XEN + '?tab=pets&ref=nmshub-map" target="_blank" rel="noopener">' + esc(T("Browse all pets on Xenodex")) + "</a>" +
+      (SUBMIT ? ' · <a data-ev="xenodex/submit" href="' + XEN + '?ref=nmshub-map" target="_blank" rel="noopener">' + esc(T("Submit a pet to Xenodex")) + "</a>" : "") + "<br><span>" + esc(T("Opens in a new page")) + "</span></div>";
     if(typeof clampPopoverTop === "function") clampPopoverTop(pop);
   }
 
@@ -173,7 +173,7 @@
     if(!btn){ btn = document.createElement("button");
     btn.className = "btn beveled"; btn.id = "bRarePets"; btn.type = "button"; btn.style.animationDelay = "-4s";
     btn.title = "Find rare pets by type and galaxy, with photos. Pet list and photos from Xenodex.";
-    btn.innerHTML = '<img class="ci" src="crystal/ci-pet.webp?v=20261211" alt="Paw icon" width="20" height="20"> Rare pets';
+    btn.innerHTML = '<img class="ci" src="crystal/ci-pet.webp?v=20261211" alt="'+T("Rare pets")+'" width="20" height="20"> Rare pets';
     warp.parentNode.insertBefore(btn, warp.nextSibling); }
     btn.addEventListener("click", function(e){ e.stopPropagation(); (pop && pop.classList.contains("show")) ? close() : openPop(); });
     document.addEventListener("click", function(e){
@@ -207,7 +207,7 @@
     return (MEMO[k] = out);
   }
   function byId(id){ var d = data(); if(!d) return null; for(var i = 0; i < d.p.length; i++) if(d.p[i][0] === id) return toPet(d.p[i]); return null; }
-  function icon(){ var i = document.createElement("img"); i.className = "ci stIc"; i.src = "crystal/ci-pet.webp?v=20261211"; i.alt = T("Paw icon"); i.width = 14; i.height = 14; return i; }
+  function icon(){ var i = document.createElement("img"); i.className = "ci stIc"; i.src = "crystal/ci-pet.webp?v=20261211"; i.alt = T("Rare pets here"); i.width = 14; i.height = 14; return i; }
 
   var css = document.createElement("style");
   css.textContent =
@@ -250,7 +250,7 @@
     var photo = p.ph ? '<div class="rppPh"><button type="button" data-pid="' + p.id + '" aria-label="' + esc(T("Enlarge photo of {name}", {name: p.n || T("Unnamed pet")})) + '"><img loading="lazy" src="/pets/' + p.id + '.webp" alt="' + esc((p.n || T("Unnamed pet")) + ", " + T(p.t)) + '" onerror="this.closest(\'.rppCard\').classList.add(\'np\');this.closest(\'.rppPh\').remove()"></button><div class="rppCap">' + esc(T("Photo: Xenodex")) + " · " + esc(T("Tap to enlarge")) + "</div></div>" : "";
     var date = p.a || "";
     return '<div class="rppCard' + (p.ph ? "" : " np") + '"><div><h3 translate="no">' + esc(p.n || T("Unnamed pet")) + '</h3><div class="rppKv"><span>' + esc(T("Class")) + "</span> <b>SSS</b><br><span>" + esc(T("Type")) + "</span> <b>" + esc(T(p.t)) + "</b>" + (date ? "<br><span>" + esc(T("Added")) + "</span> " + esc(date) : "") + "</div></div>" + photo +
-      '<div class="rppBtns"><a class="rppBtn" href="' + XEN + "?tab=pets&amp;ref=nmshub-map&amp;id=" + p.id + '" target="_blank" rel="noopener">' + esc(T("Open on Xenodex")) + "</a></div></div>";
+      '<div class="rppBtns"><a class="rppBtn" data-ev="xenodex/pet" href="' + XEN + "?tab=pets&amp;ref=nmshub-map&amp;id=" + p.id + '" target="_blank" rel="noopener">' + esc(T("Open on Xenodex")) + "</a></div></div>";
   }
   function key(s, idx){ return s.galaxy + "|" + s.address + "|" + idx; }
 
@@ -260,15 +260,15 @@
     if(idx == null){
       var pets = petsAt(s, null); if(!pets.length){ el.hidden = true; el.textContent = ""; return; }
       var per = {}; pets.forEach(function(p){ var i = parseInt(String(p.h).charAt(0), 16); (per[i] = per[i] || []).push(p); });
-      html = '<div class="rppTitle"><img src="crystal/ci-pet.webp?v=20261211" alt="' + esc(T("Paw icon")) + '">' + esc(T("Rare pets in this system")) + '</div><div class="rppChips">' +
+      html = '<div class="rppTitle"><img src="crystal/ci-pet.webp?v=20261211" alt="' + esc(T("Rare pets here")) + '">' + esc(T("Rare pets in this system")) + '</div><div class="rppChips">' +
         Object.keys(per).map(Number).sort(function(a, b){ return a - b; }).map(function(i){
           var b = typeof bodyByIndex === "function" ? bodyByIndex(s, i) : null, nm = (b && b.name) || T("Planet {n}", {n: i}), n = per[i].length;
-          return '<button type="button" class="rppChip" data-i="' + i + '"><img src="crystal/ci-pet.webp?v=20261211" alt="' + esc(T("Paw icon")) + '"><span translate="no">' + esc(nm) + "</span><small>" + esc(n === 1 ? T("1 pet") : T("{n} pets", {n: n})) + "</small></button>";
+          return '<button type="button" class="rppChip" data-i="' + i + '"><img src="crystal/ci-pet.webp?v=20261211" alt="' + esc(T("Rare pets here")) + '"><span translate="no">' + esc(nm) + "</span><small>" + esc(n === 1 ? T("1 pet") : T("{n} pets", {n: n})) + "</small></button>";
         }).join("") + '</div><div class="rppHint">' + esc(T("Tap a name to fly to that planet.")) + "</div>";
     } else {
       var ps = petsAt(s, idx); if(!ps.length){ el.hidden = true; el.textContent = ""; return; }
       var k = key(s, idx), op = !!OPEN[k], one = ps.length === 1;
-      html = '<div class="rppRow"><button type="button" class="rppHead" data-k="' + k + '" aria-expanded="' + op + '"><img src="crystal/ci-pet.webp?v=20261211" alt="' + esc(T("Paw icon")) + '"><b>' + esc(one ? T("Rare pet here") : T("Rare pets here")) + "</b><small>" +
+      html = '<div class="rppRow"><button type="button" class="rppHead" data-k="' + k + '" aria-expanded="' + op + '"><img src="crystal/ci-pet.webp?v=20261211" alt="' + esc(T("Rare pets here")) + '"><b>' + esc(one ? T("Rare pet here") : T("Rare pets here")) + "</b><small>" +
         (one ? '<span translate="no">' + esc(ps[0].n || T("Unnamed pet")) + "</span> · " + esc(T(ps[0].t)) : esc(T("{n} on this planet", {n: ps.length}))) + "</small><i>" + (op ? "▴" : "▾") + "</i></button>";
       if(op){
         html += '<div class="rppBody">' + (one ? card(ps[0]) : ps.map(function(p){
@@ -301,10 +301,10 @@
     if(pets.length){
       html = pets.map(function(p){
         var i = parseInt(String(p.h).charAt(0), 16), b = typeof bodyByIndex === "function" ? bodyByIndex(s, i) : null, pn = (b && b.name) || T("Planet {n}", {n: i});
-        return '<div><span translate="no">' + esc(pn) + '</span> · <a translate="no" style="' + lk + '" href="' + XEN + "?tab=pets&id=" + p.id + '&ref=nmshub-map" target="_blank" rel="noopener">' + esc((p.n || T("Unnamed pet")) + " (#" + p.id + ")") + "</a></div>";
+        return '<div><span translate="no">' + esc(pn) + '</span> · <a translate="no" data-ev="xenodex/pet" style="' + lk + '" href="' + XEN + "?tab=pets&id=" + p.id + '&ref=nmshub-map" target="_blank" rel="noopener">' + esc((p.n || T("Unnamed pet")) + " (#" + p.id + ")") + "</a></div>";
       }).join("");
     } else html = "<div>" + esc(T(EMPTYK)) + "</div>";
-    html += '<div style="opacity:.75;margin-top:4px">' + esc(T(CRED)) + '</div><a style="' + lk + '" href="' + XEN + '?tab=pets&ref=nmshub-map" target="_blank" rel="noopener">' + esc(T("Open on Xenodex")) + "</a>";
+    html += '<div style="opacity:.75;margin-top:4px">' + esc(T("Pets and photos: Xenodex")) + '</div><a data-ev="xenodex/browse" style="' + lk + '" href="' + XEN + '?tab=pets&ref=nmshub-map" target="_blank" rel="noopener">' + esc(T("Open on Xenodex")) + "</a>";
     body.innerHTML = html;
   }
   function panel(s, idx){
@@ -342,7 +342,7 @@
     }
     var nm = p.n || T("Unnamed pet");
     lbBack.setAttribute("aria-label", nm);
-    lbBack.innerHTML = '<div id="rpLb"><h3 translate="no">' + esc(nm) + '</h3><img src="/pets/' + p.id + '.webp" alt="' + esc(nm + ", " + T(p.t)) + '"><p>' + esc(T("Class")) + " SSS · " + esc(T(p.t)) + " · " + esc(T("Photo: Xenodex")) + "<br>" + esc(T(CRED)) + '</p><div class="rppBtns"><a class="rppBtn gold" href="' + XEN + "?tab=pets&amp;ref=nmshub-map&amp;id=" + p.id + '" target="_blank" rel="noopener">' + esc(T("Open on Xenodex")) + '</a><button type="button" class="rppBtn" data-lbx="1">' + esc(T("Close")) + "</button></div></div>";
+    lbBack.innerHTML = '<div id="rpLb"><h3 translate="no">' + esc(nm) + '</h3><img src="/pets/' + p.id + '.webp" alt="' + esc(nm + ", " + T(p.t)) + '"><p>' + esc(T("Class")) + " SSS · " + esc(T(p.t)) + " · " + esc(T("Photo: Xenodex")) + "<br>" + esc(T(CRED)) + '</p><div class="rppBtns"><a class="rppBtn gold" data-ev="xenodex/pet" href="' + XEN + "?tab=pets&amp;ref=nmshub-map&amp;id=" + p.id + '" target="_blank" rel="noopener">' + esc(T("Open on Xenodex")) + '</a><button type="button" class="rppBtn" data-lbx="1">' + esc(T("Close")) + "</button></div></div>";
     lbBack.classList.add("show");
     var c = lbBack.querySelector("[data-lbx]"); if(c) c.focus();
   }

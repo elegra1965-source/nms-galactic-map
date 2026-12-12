@@ -30,12 +30,12 @@
       el.appendChild(document.createTextNode("Pet: "));
       h.slice(0, 3).forEach(function(m, n){
         if(n) el.appendChild(document.createTextNode(" · "));
-        var a = document.createElement("a"); a.textContent = label(m); a.href = XEN + "?tab=pets&id=" + m[0] + "&ref=nmshub-map";
+        var a = document.createElement("a"); a.textContent = label(m); a.href = XEN + "?tab=pets&id=" + m[0] + "&ref=nmshub-map"; a.setAttribute("data-ev", "xenodex/pet");
         a.target = "_blank"; a.rel = "noopener"; a.setAttribute("translate", "no"); a.style.cssText = "color:var(--cyan);display:inline-block;padding:8px 4px;margin:-6px -2px;text-decoration:underline"; el.appendChild(a);
       });
       if(h.length > 3) el.appendChild(document.createTextNode(" +" + (h.length - 3)));
       el.appendChild(document.createTextNode(" · ")); el.appendChild(document.createTextNode("Pet data: "));
-      var x = document.createElement("a"); x.textContent = "Xenodex"; x.href = XEN + "?tab=pets&ref=nmshub-map"; x.target = "_blank"; x.rel = "noopener";
+      var x = document.createElement("a"); x.textContent = "Xenodex"; x.href = XEN + "?tab=pets&ref=nmshub-map"; x.setAttribute("data-ev", "xenodex/browse"); x.target = "_blank"; x.rel = "noopener";
       x.setAttribute("translate", "no"); x.style.cssText = "color:var(--cyan);display:inline-block;padding:8px 4px;margin:-6px -2px;text-decoration:underline"; el.appendChild(x);
       el.appendChild(document.createTextNode(" · ")); var np = document.createElement("span"); np.textContent = "Opens in a new page"; np.style.cssText = "font-size:10px;opacity:.75"; el.appendChild(np);
       el.hidden = false;
@@ -57,7 +57,7 @@
     var main = document.createElement("div"); main.className = "petMain";
     var lab = document.createElement("b"); lab.textContent = T(h.length === 1 ? "Rare pet here" : "Rare pets here"); var head = document.createElement("div"); head.className = "petHead"; head.appendChild(lab); main.appendChild(head);
     var cur = document.createElement("div"); cur.className = "petCur"; var curA = document.createElement("a"); curA.target = "_blank"; curA.rel = "noopener"; cur.appendChild(curA); main.appendChild(cur);
-    var items = []; function show(m){ items.forEach(function(it){ it.r.classList.toggle("on", it.m === m); }); im.alt = nm(m); im.src = "/pets/" + m[0] + ".webp"; curA.textContent = nm(m); curA.href = href(m); }
+    var items = []; function show(m){ items.forEach(function(it){ it.r.classList.toggle("on", it.m === m); }); im.alt = nm(m); im.src = "/pets/" + m[0] + ".webp"; curA.textContent = nm(m); curA.href = href(m); curA.setAttribute("data-ev", "xenodex/pet"); }
     show(h[0]);
     d.appendChild(th); d.appendChild(main);
     if(h.length > 1){
@@ -65,12 +65,12 @@
       var l = document.createElement("div"); l.className = "petList"; l.hidden = true;
       h.forEach(function(m){
         var r = document.createElement("div"); r.className = "petItem";
-        var a = document.createElement("a"); a.href = href(m); a.target = "_blank"; a.rel = "noopener"; a.textContent = nm(m);
+        var a = document.createElement("a"); a.setAttribute("data-ev", "xenodex/pet"); a.href = href(m); a.target = "_blank"; a.rel = "noopener"; a.textContent = nm(m);
         r.addEventListener("mouseenter", function(){ if(!touch) show(m); });
         a.addEventListener("focus", function(){ show(m); });
         if(touch){
           a.addEventListener("click", function(e){ e.preventDefault(); show(m); });
-          var x = document.createElement("a"); x.href = href(m); x.target = "_blank"; x.rel = "noopener"; x.className = "petGo"; x.textContent = "↗"; x.setAttribute("aria-label", T("Open on Xenodex")); r.appendChild(a); r.appendChild(x);
+          var x = document.createElement("a"); x.setAttribute("data-ev", "xenodex/pet"); x.href = href(m); x.target = "_blank"; x.rel = "noopener"; x.className = "petGo"; x.textContent = "↗"; x.setAttribute("aria-label", T("Open on Xenodex")); r.appendChild(a); r.appendChild(x);
         } else r.appendChild(a);
         items.push({r: r, m: m}); l.appendChild(r);
       });

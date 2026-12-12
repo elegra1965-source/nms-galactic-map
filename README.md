@@ -16,6 +16,7 @@ real planet data from NMS Almanac and Voyager's Haven.
 - 🚀 Plan routes for your hyperdrive, checked against the real game
 - ✏️ Chart a system and every visitor sees your edits
 - 📡 Real planet types, colours and stations from NMS Almanac
+- 🐾 Rare pets finder with photos, from Xenodex
 - 🔥 Weekly Trending list and Traveller Discoveries page
 - 📱 Installable app, 8 languages, accessibility options
 
