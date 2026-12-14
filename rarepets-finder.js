@@ -20,6 +20,7 @@
     "#rpPop.show{display:block}" +
     "#rpPop>div:first-child{cursor:grab;touch-action:none}" +
     "#rpPop.docked{left:8px!important;right:8px!important;width:auto!important;top:calc(var(--top-h,60px) + 8px)!important;bottom:auto!important;max-height:calc(100dvh - var(--top-h,60px) - 16px)!important}" +
+    "#rpPop #rpQ{width:100%;box-sizing:border-box;margin-bottom:8px;background:#06111a;color:var(--text);border:1px solid var(--border-soft);border-radius:4px;padding:8px;font:inherit;font-size:16px;min-height:40px}" +
     "#rpPop .rpf{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
     "#rpPop .rpf label{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin-bottom:3px}" +
     "#rpPop .rpf select{width:100%;background:#06111a;color:var(--text);border:1px solid var(--border-soft);border-radius:4px;padding:7px 8px;font:inherit;font-size:13px}" +
@@ -81,6 +82,7 @@
     pop.innerHTML =
       '<div style="display:flex;align-items:center;gap:6px;margin-bottom:8px"><div class="kicker fhead" style="flex:1">Rare pets</div>' +
       '<button class="btn popX" id="rpClose" type="button" title="Close this popup." style="flex:none;padding:2px 9px;font-size:13px;line-height:1.2">&times;</button></div>' +
+      '<input type="search" id="rpQ" autocomplete="off" spellcheck="false" enterkeyhint="search">' +
       '<div id="rpBody"></div>';
     document.body.appendChild(pop);
     body = pop.querySelector("#rpBody");
@@ -88,6 +90,7 @@
     if(typeof makeDraggable === "function") makeDraggable(pop, pop.firstElementChild);
     pop.querySelector("#rpClose").addEventListener("click", function(e){ e.stopPropagation(); close(); });
     pop.addEventListener("click", onClick);
+    pop.querySelector("#rpQ").addEventListener("input", function(){ shown = 3; render(); });
     pop.addEventListener("change", function(e){ if(e.target.closest(".rpf")){ shown = 3; render(); } });
   }
 
@@ -96,13 +99,30 @@
     return {t: t ? t.value : "", g: g ? g.value : ""};
   }
 
+  function low(s){ return String(s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+  /* name search: a planet-name hit keeps every pet there, a pet-name hit keeps only the matching pets */
+  function search(q){
+    if(!q) return ALL;
+    var out = [];
+    ALL.forEach(function(x){
+      if(low(x.planet).indexOf(q) > -1){ out.push(x); return; }
+      var m = x.pets.filter(function(p){ return low(p.n).indexOf(q) > -1; });
+      if(m.length) out.push({g:x.g, h:x.h, planet:x.planet, added:x.added, pets:m});
+    });
+    return out;
+  }
+
   function render(){
+    var qEl = pop.querySelector("#rpQ"), qLabel = T("Pet or planet name");
+    qEl.placeholder = qLabel; qEl.setAttribute("aria-label", qLabel);
     if(!DATA){ body.innerHTML = '<div class="rpempty">' + esc(T("Loading rare pets...")) + "</div>"; return; }
     var cur = selVals(), t = cur.t, g = cur.g;
-    var tc = {}; ALL.forEach(function(x){ if(g === "" || x.g === +g) x.pets.forEach(function(p){ tc[p.t] = 1; }); });
-    var gc = {}; ALL.forEach(function(x){ if(t === "" || x.pets.some(function(p){ return p.t === t; })) gc[x.g] = (gc[x.g] || 0) + 1; });
-    var rows = ALL.filter(function(x){ return (g === "" || x.g === +g) && (t === "" || x.pets.some(function(p){ return p.t === t; })); });
+    var found = search(low(qEl.value));
+    var tc = {}; found.forEach(function(x){ if(g === "" || x.g === +g) x.pets.forEach(function(p){ tc[p.t] = 1; }); });
+    var gc = {}; found.forEach(function(x){ if(t === "" || x.pets.some(function(p){ return p.t === t; })) gc[x.g] = (gc[x.g] || 0) + 1; });
+    var rows = found.filter(function(x){ return (g === "" || x.g === +g) && (t === "" || x.pets.some(function(p){ return p.t === t; })); });
     var np = rows.reduce(function(n, x){ return n + (t === "" ? x.pets.length : x.pets.filter(function(p){ return p.t === t; }).length); }, 0);
+    if(g !== "" && !gc[+g]) gc[+g] = 0;
     var typeOpts = '<option value="">' + esc(T("All types")) + "</option>" + TYPES.filter(function(k){ return tc[k] || k === t; }).map(function(k){ return '<option value="' + k + '"' + (k === t ? " selected" : "") + ">" + esc(T(k)) + "</option>"; }).join("");
     var galOpts = '<option value="">' + esc(T("All galaxies")) + "</option>" + Object.keys(gc).map(Number).sort(function(a, b){ return gc[b] - gc[a] || a - b; }).map(function(i){ return '<option value="' + i + '"' + (String(i) === g ? " selected" : "") + ' translate="no">' + esc(galName(i)) + " (" + gc[i] + ")</option>"; }).join("");
     var xl = XEN + "?tab=pets&ref=nmshub-map&id=";
