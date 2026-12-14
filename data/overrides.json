@@ -89234,13 +89234,126 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "9:108008555D30": {
+      "galaxy": 9,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "[HUB20-80] Tasial-Ennin",
+        "race": "Korvax",
+        "region": "Agputn Nebula",
+        "starClass": "G5p",
+        "stars": [
+          "yellow"
+        ],
+        "water": true,
+        "dissonant": false,
+        "giant": false,
+        "econName": "Mercantile",
+        "sell": "60.0",
+        "buy": "-22.3",
+        "econDesc": "Affluent",
+        "conflict": "Lawless",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": false,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "Atlantid Multi-Tool (A Class) found at the Atlantid Monolith - Ruins of Uftarin-Dimel Planet: Emsworle J39 Coordinates: +70.39, -143.38",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-108008555D30-mxmv1pup-fh4y3k.jpg",
+        "hasStation": true,
+        "stationName": "[HUB20-80] Tasial-Ennin Station Beta",
+        "allianceName": "Galactic Hub",
+        "stationPhoto": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-108008555D30-station-mxmv1r09-c458qy.jpg",
+        "signals": [],
+        "editorName": "OldSaltySak",
+        "editorFriendCode": "H0ZJ-YBTF-C5TRR",
+        "genVersion": "1.9.0",
+        "bodies": [
+          {
+            "name": "Dews",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Lush",
+            "subtype": "Paradise",
+            "descriptor": "Temperate",
+            "water": false,
+            "ring": "tan",
+            "ringSet": true,
+            "resources": [
+              "Silver",
+              "Copper"
+            ],
+            "flora": [
+              "Rich"
+            ],
+            "fauna": [
+              "Numerous"
+            ],
+            "minerals": [
+              "Star Bulb",
+              "Paraffinium"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Irregular Patrols",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Emsworle J39",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Lush",
+            "subtype": "Temperate",
+            "descriptor": "",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Cobalt",
+              "Copper"
+            ],
+            "flora": [],
+            "fauna": [],
+            "minerals": [
+              "Star Bulb",
+              "Paraffinium"
+            ],
+            "salvage": [
+              "Salvageable scrap"
+            ],
+            "fossils": [],
+            "sentinel": "Few",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          }
+        ]
+      },
+      "editedAt": "2026-12-14T05:57:10.684Z",
+      "editedByIp": "ip_e9f71d8fd044d371",
+      "history": [
+        {
+          "at": "2026-12-14T05:57:10.684Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
   "ipLog": {
-    "ip_d6941ee3b1999f00": [
-      1797071316733,
-      1797071384384
+    "ip_e9f71d8fd044d371": [
+      1797227830684
     ]
   },
   "flagLog": {},
@@ -89333,7 +89446,8 @@
       "Displaced",
       "Common",
       "Few",
-      "Low"
+      "Low",
+      "Numerous"
     ],
     "minerals": [
       "Magnatised Ferrite",
@@ -89631,7 +89745,8 @@
       "Fungal",
       "Planetary Anomaly",
       "Quagmire",
-      "Cerulean"
+      "Cerulean",
+      "Temperate"
     ],
     "signalName": [
       "MS Jiokaz XIV",
