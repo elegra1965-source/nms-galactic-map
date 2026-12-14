@@ -6208,6 +6208,7 @@ function updatePanel(s){
   if(store.waypoints[skey(s)]) tags.push(["wp","Waypoint"]);
   if(store.visited[skey(s)]) tags.push(["","Visited"]);
   if(s.override&&!s.privateOnly) tags.push(["hot","Community edited"]);
+  document.getElementById("pMine").textContent=(s.override&&!s.privateOnly)?"Been here too? Add what's missing.":"Been here? Make this system yours.";
   if(s.privateEdit) tags.push(["wp","Private \u00B7 hidden from others"]);
   var html="",i;
   for(i=0;i<tags.length;i++){

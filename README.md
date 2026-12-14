@@ -359,6 +359,12 @@ never costs you whatever route you already had plotted.
 <details>
 <summary><strong>✏️ Charting & editing systems</strong> — Edit system, station photos, signal markers, save-file import</summary>
 
+**Make it yours.** Right under a system's name, one button (*Add names, planets,
+photos and so much more*) opens Edit system. The line above it changes when
+somebody has already added to that system.
+
+<img src="screenshots/40-make-it-yours.jpg" alt="System panel: the line Been here? Make this system yours, above the button Add names, planets, photos and so much more" width="360">
+
 **Edit system.** Every system starts as a plausible procedural guess. Edit
 system lets you overwrite that with what you actually see in-game -- stars,
 race, economy, conflict, per-planet biomes and rings -- and the result is

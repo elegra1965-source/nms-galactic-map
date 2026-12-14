@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="robots" content="max-image-preview:large">
 <script src="calm.js?v=2"></script>
-<script src="/lang.js?v=13"></script>
+<script src="/lang.js?v=14"></script>
 <script src="/nms-update.js?v=5" defer></script>
 <script src="/nms-events.js?v=20261123" defer></script>
 <title>NMS Galactic Map | 3D Galaxy Map &amp; Portal Address Decoder</title>
@@ -369,6 +369,10 @@ input[type=text]:focus{border-color:var(--gold)}
 .addr-lb{font-size:8px;letter-spacing:.14em;color:var(--text-faint);text-transform:uppercase;text-align:center;width:158px}
 .addr-row{display:flex;gap:4px;align-items:center}
 #panel.panel-min>*:not(.phead){display:none}
+#pMineBox{margin:4px 0 8px}
+#pMine{font-size:12px;color:var(--gold);margin-bottom:4px;line-height:1.4}
+#pMineBox .prow{margin-top:0}
+#pMineBox #bEdit{white-space:normal;line-height:1.45;height:auto}
 /* Enlarged 2026-09-12 (Tony's original report: minimize and drag were "too
    close, very little difference" to reliably pick apart) -- the drag handle
    is back to being the whole header (see makeDraggable() call for #panel),
@@ -2106,6 +2110,11 @@ nearby procedural space within a radius.">Search</button>
     </div>
     <button class="btn" id="bPanelMin" title="Collapse or expand this panel." style="margin-right:3px;flex:none">&#9662;</button>
   </div>
+  <!-- 2026-12-14, Tony: Edit system moved up and reworded so it is seen first (above rare pets) -->
+  <div id="pMineBox">
+    <div id="pMine">Been here? Make this system yours.</div>
+    <div class="prow"><button class="btn" id="bEdit" title="Enter your real in-game data for this system -- name, race, economy, conflict, planets/moons and resources. Saved for every visitor to see.">Add names, planets, photos and so much more</button></div>
+  </div>
   <div class="cls" id="pCls">—</div>
   <div id="pCore">—</div>
   <div id="pPet" hidden style="font-size:11px;line-height:1.45;color:var(--text-dim);margin:2px 0 6px"></div>
@@ -2156,10 +2165,6 @@ nearby procedural space within a radius.">Search</button>
   </div>
   <div class="prow">
     <button class="btn" id="bWaypoint" title="Save this as somewhere you want to go, even if your current hyperdrive can't reach it yet -- shows as an amber marker in Galaxy view. Personal to this device only.">Waypoint</button>
-  </div>
-  <div class="prow">
-    <button class="btn" id="bEdit" title="Enter your real in-game data for this system -- name, race, economy, conflict, planets/moons and resources. Saved for every visitor to see.">Edit system</button>
-    <!-- 2026-11-14, Tony: the "Add station photo" shortcut is gone (the photo picker is in Edit system > Special Features), so every system shows the same buttons -->
   </div>
   <div class="prow">
     <button class="btn" id="bReport" title="Flag this system's data as wrong or inappropriate so it can be reviewed.">Report</button>
@@ -3193,7 +3198,7 @@ loadLetterMap('./nms-core/letter-map').then(function(lm){
 });
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="preview.min.js?v=20261211e"></script>
+<script src="preview.min.js?v=20261214b"></script>
 <script src="almanac.js?v=20261211a"></script>
 <script src="rarepets.js?v=20261212a"></script>
 <script src="map-scan.js?v=20261210f"></script>
