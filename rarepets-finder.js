@@ -1,7 +1,8 @@
 /* NMS Galactic Map -- Rare pets finder (built 2026-12-05, ships Fri 2026-12-11).
    Pet list and photos come from Xenodex (xenodexnomanssky.fun, by Belchior and the NMS Coordinate Exchange
    community), used with Belchior's permission. Pictures are our own cleaned copies in /pets/{id}.webp.
-   Data: /rare-pets.json = {v:"date", p:[[id,name,type,hex12 or "",galaxy index,planet name,added,hasPhoto],...]}
+   Data: /rare-pets.json = {v:"date", p:[[id,name,type,hex12 or "",galaxy index,planet name,added,hasPhoto],...],
+   new:[ids added in the last list update; drives the "N new" chip, hidden when empty]}
    Adds a "Rare pets" pill after Warp FX and a popup in the same box style as Favourites.
    All text is English and goes through NMS_T / lang.js, so it is translated from the lang packs. */
 (function(){
@@ -9,7 +10,7 @@
   var XEN = "https://xenodexnomanssky.fun/", SUBMIT = false;
   var TYPES = ["Tropical","Fire","Radioactive","Toxic","Anomalous","Desert","Frost","Mechanical"];
   var DATA = null, LOAD = null, ALL = [], NOADDR = 0, shown = 3, open = {};
-  var btn, pop, body;
+  var btn, pop, body, onlyNew = false;
 
   function T(s, v){ return typeof window.NMS_T === "function" ? window.NMS_T(s, v) : String(s).replace(/\{(\w+)\}/g, function(m, k){ return v && v[k] != null ? v[k] : m; }); }
   function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); }
@@ -25,6 +26,8 @@
     "#rpPop .rpf label{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin-bottom:3px}" +
     "#rpPop .rpf select{width:100%;background:#06111a;color:var(--text);border:1px solid var(--border-soft);border-radius:4px;padding:7px 8px;font:inherit;font-size:13px}" +
     "#rpPop .rpn{color:var(--text-dim);font-size:12px;line-height:1.4;margin:8px 0 2px}" +
+    "#rpPop .rpnew{background:transparent;border:1px solid var(--gold,#ffb300);color:var(--gold,#ffb300);font:600 13px Rajdhani,Arial,sans-serif;letter-spacing:.06em;border-radius:3px;padding:0 10px;min-height:36px;margin-left:6px;cursor:pointer}" +
+    "#rpPop .rpnew.on{background:var(--gold,#ffb300);color:#06111a}" +
     "#rpPop .rpres{border-top:1px solid var(--border-soft);padding:9px 0}" +
     "#rpPop .rppn{color:var(--gold,#ffb300);font:600 14px Orbitron,Arial,sans-serif;letter-spacing:.05em}" +
     "#rpPop .rpmeta{color:var(--text-dim);font-size:12.5px;margin-top:2px}" +
@@ -100,6 +103,17 @@
   }
 
   function low(s){ return String(s || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+  /* "new" = ids added in the last list update (rare-pets.json "new": [id,...]) */
+  function newSet(){ var o = {}; ((DATA && DATA["new"]) || []).forEach(function(id){ o[id] = 1; }); return o; }
+  function onlyNewIn(list, nw){
+    var out = [];
+    list.forEach(function(x){
+      var m = x.pets.filter(function(p){ return nw[p.id]; });
+      if(m.length) out.push({g:x.g, h:x.h, planet:x.planet, added:x.added, pets:m});
+    });
+    return out;
+  }
+
   /* name search: a planet-name hit keeps every pet there, a pet-name hit keeps only the matching pets */
   function search(q){
     if(!q) return ALL;
@@ -118,6 +132,9 @@
     if(!DATA){ body.innerHTML = '<div class="rpempty">' + esc(T("Loading rare pets...")) + "</div>"; return; }
     var cur = selVals(), t = cur.t, g = cur.g;
     var found = search(low(qEl.value));
+    var nw = newSet();
+    var nNew = onlyNewIn(found, nw).reduce(function(n, x){ return g === "" || x.g === +g ? n + x.pets.filter(function(p){ return t === "" || p.t === t; }).length : n; }, 0);
+    if(onlyNew) found = onlyNewIn(found, nw);
     var tc = {}; found.forEach(function(x){ if(g === "" || x.g === +g) x.pets.forEach(function(p){ tc[p.t] = 1; }); });
     var gc = {}; found.forEach(function(x){ if(t === "" || x.pets.some(function(p){ return p.t === t; })) gc[x.g] = (gc[x.g] || 0) + 1; });
     var rows = found.filter(function(x){ return (g === "" || x.g === +g) && (t === "" || x.pets.some(function(p){ return p.t === t; })); });
@@ -149,7 +166,8 @@
     body.innerHTML =
       '<div class="rpf"><div><label for="rpT">' + esc(T("Type")) + '</label><select id="rpT">' + typeOpts + '</select></div>' +
       '<div><label for="rpG">' + esc(T("Galaxy")) + '</label><select id="rpG">' + galOpts + "</select></div></div>" +
-      '<div class="rpn">' + esc(T("{n} places · {m} pets", {n: rows.length, m: np})) + " · " + esc(T("Class")) + " SSS</div>" +
+      '<div class="rpn">' + esc(T("{n} places · {m} pets", {n: rows.length, m: np})) + " · " + esc(T("Class")) + " SSS" +
+      (nNew || onlyNew ? ' <button type="button" class="rpnew' + (onlyNew ? " on" : "") + '" id="rpNew" aria-pressed="' + onlyNew + '">' + esc(T("{n} new", {n: nNew})) + (onlyNew ? " ✕" : "") + "</button>" : "") + "</div>" +
       '<div class="rpn">' + esc(T("Show on map reloads the map at that system. Dial the glyphs in game to land there.")) + "</div>" +
       (list || '<div class="rpempty">' + esc(T("No pets match these filters.")) + "</div>") + moreBtn +
       '<div class="rpn">' + esc(T("{n} more pets have no known address yet.", {n: NOADDR})) + "</div>" +
@@ -162,6 +180,7 @@
   function onClick(e){
     var b = e.target.closest("[data-k]");
     if(b){ open[b.dataset.k] = !open[b.dataset.k]; render(); return; }
+    if(e.target.id === "rpNew"){ e.stopPropagation(); onlyNew = !onlyNew; shown = 3; render(); return; }
     if(e.target.id === "rpMore"){ var tot = +e.target.dataset.all; shown = shown >= tot ? 3 : Math.min(tot, shown + 10); render(); }
   }
 
