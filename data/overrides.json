@@ -89348,12 +89348,61 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "9:104D08556D30": {
+      "galaxy": 9,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "HUB19-4D Azurant",
+        "race": "Vy'keen",
+        "region": "Aptete Instability",
+        "starClass": "G3",
+        "stars": [
+          "yellow"
+        ],
+        "water": true,
+        "dissonant": false,
+        "giant": false,
+        "econName": "Manufacturing",
+        "sell": "55.1",
+        "buy": "-29.6",
+        "econDesc": "★★★ (Wealthy)",
+        "conflict": "1 (Peaceful)",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": false,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "Cross-referenced from the Galactic Hub community wiki (",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "",
+        "hasStation": false,
+        "stationName": "",
+        "allianceName": "",
+        "stationPhoto": "",
+        "signals": [],
+        "editorName": "Galactic Hub Wiki (import)",
+        "editorFriendCode": "",
+        "genVersion": "",
+        "bodies": []
+      },
+      "editedAt": "2026-12-17T22:00:10.340Z",
+      "editedByIp": "ip_3cf66fdeac6b9fec",
+      "history": [
+        {
+          "at": "2026-12-17T22:00:10.340Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
   "ipLog": {
-    "ip_e9f71d8fd044d371": [
-      1797227830684
+    "ip_3cf66fdeac6b9fec": [
+      1797544810340
     ]
   },
   "flagLog": {},
