@@ -220,6 +220,8 @@
     });
     document.addEventListener("nms-lang", function(){ if(pop && pop.classList.contains("show")) render(); });
     window.closeRarePetsPop = close;
+    /* 2026-12-18: the Hub Dialer "Find a pet" link opens the Map with ?pets=1, which opens this finder */
+    try{ if(new URLSearchParams(location.search).get("pets") === "1") setTimeout(function(){ if(!(pop && pop.classList.contains("show"))) openPop(); }, 2500); }catch(e){}
   }
   if(document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
