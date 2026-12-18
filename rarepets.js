@@ -17,9 +17,13 @@
     });
   }
   function label(m){ return (m[1] || "Pet") + " (Xenodex #" + m[0] + ")"; }
+  /* 2026-12-18 (Tony): pets that share a name at one address show once with a count (Name x2), linked to the first card */
+  function rows(a){ var seen = {}, out = []; a.forEach(function(m){ var k = m[1] || ("#" + m[0]); if(seen[k]) seen[k].n++; else { seen[k] = { m: m, n: 1 }; out.push(seen[k]); } }); return out; }
+  function lab2(o){ return label(o.m) + (o.n > 1 ? " \u00d7" + o.n : ""); }
   function strip(s, idx){
     var h = hits(s, idx); if(!h.length) return "";
-    return "Pet: " + h.slice(0, 3).map(label).join(" · ") + (h.length > 3 ? " +" + (h.length - 3) : "") + " · Pet data: Xenodex";
+    var r = rows(h);
+    return "Pet: " + r.slice(0, 3).map(lab2).join(" · ") + (r.length > 3 ? " +" + (r.length - 3) : "") + " · Pet data: Xenodex";
   }
   function panel(s, idx){
     var el = document.getElementById("pPet"); if(!el) return;
@@ -28,12 +32,14 @@
       if(typeof selected === "undefined" || !selected || selected.address !== s.address || selected.galaxy !== s.galaxy) return;
       var h = hits(s, idx); if(!h.length) return;
       el.appendChild(document.createTextNode("Pet: "));
-      h.slice(0, 3).forEach(function(m, n){
+      var hr = rows(h);
+      hr.slice(0, 3).forEach(function(o, n){
+        var m = o.m;
         if(n) el.appendChild(document.createTextNode(" · "));
-        var a = document.createElement("a"); a.textContent = label(m); a.href = XEN + "?tab=pets&id=" + m[0] + "&ref=nmshub-map"; a.setAttribute("data-ev", "xenodex/pet");
+        var a = document.createElement("a"); a.textContent = lab2(o); a.href = XEN + "?tab=pets&id=" + m[0] + "&ref=nmshub-map"; a.setAttribute("data-ev", "xenodex/pet");
         a.target = "_blank"; a.rel = "noopener"; a.setAttribute("translate", "no"); a.style.cssText = "color:var(--cyan);display:inline-block;padding:8px 4px;margin:-6px -2px;text-decoration:underline"; el.appendChild(a);
       });
-      if(h.length > 3) el.appendChild(document.createTextNode(" +" + (h.length - 3)));
+      if(hr.length > 3) el.appendChild(document.createTextNode(" +" + (hr.length - 3)));
       el.appendChild(document.createTextNode(" · ")); el.appendChild(document.createTextNode("Pet data: "));
       var x = document.createElement("a"); x.textContent = "Xenodex"; x.href = XEN + "?tab=pets&ref=nmshub-map"; x.setAttribute("data-ev", "xenodex/browse"); x.target = "_blank"; x.rel = "noopener";
       x.setAttribute("translate", "no"); x.style.cssText = "color:var(--cyan);display:inline-block;padding:8px 4px;margin:-6px -2px;text-decoration:underline"; el.appendChild(x);
