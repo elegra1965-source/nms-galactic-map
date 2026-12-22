@@ -12,7 +12,7 @@
 
    - ALMANAC_API_KEY: Netlify env var (secret). Never in page code.
    - One system costs 1 + number-of-bodies key lookups, so answers are cached
-     in Netlify Blobs for 30 days (misses 1 day). Nothing goes in the repo.
+     in Netlify Blobs for 14 days (misses 1 day). Nothing goes in the repo.
    - Busy (Almanac 429 / key hour used up) -> { ok:false, busy:true } so the
      page can say "try again later". Not cached.
    - 2026-11-13: after an Almanac 429 every call (visitors, Check route, the
@@ -30,10 +30,11 @@ const BASE = "https://nmsalmanac.com/api/";
 const STORE = "nms-galmap-almanac";
 const TTL_HIT_MS  = 30 * 24 * 3600 * 1000;
 const TTL_MISS_MS = 24 * 3600 * 1000;
+const TTL_SYS_MS  = 14 * 24 * 3600 * 1000;   // 2026-12-22: system answers hold card picture links, which change when the Almanac redraws a card
 const PER_IP_HOUR = 40;
 const PER_IP_HOUR_EXISTS = 80;   // 2026-10-26: Navigator's "Check route" (1 key lookup each, see exists=1)
 const TIMEOUT_MS = 8000;
-const CACHE_V = 9;   // 2026-10-24 v2: colours/ringed. 2026-10-26 v3: player-given names + station picture. 2026-11-14 v5: discoverer (read from system.discovery); older cached answers are refetched
+const CACHE_V = 10;   // 2026-10-24 v2: colours/ringed. 2026-10-26 v3: player-given names + station picture. 2026-11-14 v5: discoverer (read from system.discovery); older cached answers are refetched
 
 class Busy extends Error { constructor(ra){ super("busy"); this.retryAfter = ra; } }
 
@@ -191,7 +192,9 @@ function mapSystem(s, w, st){
     stationCard: isNew && sp.card ? BASE + sp.card : null,
     // 2026-12-10 (Almanac 1.3.0 station page): the station's colours and lights, as on the Almanac's own station page
     stationName: isNew && st && st.names ? (st.names.almanac || st.names.given || st.names.game || null) : null,
-    look: stationLook(isNew ? st : null)
+    look: stationLook(isNew ? st : null),
+    // 2026-12-22: the station's alliance (Almanac station answer). Kept in the cache; the page does not show it yet
+    alliance: isNew && st && st.alliance && st.alliance.name ? { name: String(st.alliance.name).slice(0, 60), tag: st.alliance.tag ? String(st.alliance.tag).slice(0, 12) : null } : null
   };
 }
 
@@ -226,7 +229,7 @@ export async function lookupAndCache(store, addr, g){
     body = { ok:true, found:true, v:CACHE_V, galaxy:g, system: mapSystem(s, w, st), bodies: bodies,
              attribution: "Data: NMS Almanac, https://nmsalmanac.com", link: "https://nmsalmanac.com" };
   }
-  await store.setJSON(ck, { until: Date.now() + (body.found ? TTL_HIT_MS : TTL_MISS_MS), body: body }).catch(function(){});
+  await store.setJSON(ck, { until: Date.now() + (body.found ? TTL_SYS_MS : TTL_MISS_MS), body: body }).catch(function(){});
   return { body: body, cost: cost };
 }
 export { Busy, STORE, CACHE_V };

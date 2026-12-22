@@ -13,7 +13,7 @@
      GitHub like check-data-growth.mjs) and is rebuilt once a week, so new
      systems join the queue. Systems whose cached answer still has 3+ days
      left are skipped at no cost; the rest are looked up again, so the cache
-     keeps itself fresh (answers last 30 days).
+     keeps itself fresh (answers last 14 days).
    - Only the cache is written: no git commit, so no Netlify deploy, ever.
    - Travellers' edits are never touched; the pages already show an edit
      over Almanac data.
