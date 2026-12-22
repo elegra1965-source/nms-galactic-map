@@ -1618,7 +1618,7 @@ function applyOverride(s){
   if(d.conflict){ s.conflict=d.conflict; var ct=tierFromWord(d.conflict,CONFLICT); if(ct!==null) s.conTier=ct; s.conflictVerified=true; }
   if(d.blackHole!==undefined) s.blackHole=!!d.blackHole;
   if(d.atlas!==undefined) s.atlas=!!d.atlas;
-  if(d.phantom!==undefined) s.phantom=(d.phantom==="phantom"||d.phantom==="shadow")?d.phantom:"";
+  if(d.phantom!==undefined) s.phantom=(d.phantom==="phantom"||d.phantom==="shadow"||d.phantom==="glass")?d.phantom:"";
   if(d.region) s.region=d.region;
   if(d.starClass) s.spectral=d.starClass;
   // Number of stars + each star's own colour -- wiki-confirmed real game
@@ -3671,7 +3671,7 @@ function applyFilter(){
   for(i=0;i<n;i++){
     var s=shown[i];
     pos[i*3]=s.px; pos[i*3+1]=s.py; pos[i*3+2]=s.pz;
-    var hx=s.blackHole?0xffffff:(s.atlas?0xf0a500:(s.phantom==="shadow"?0x6a4fa0:(s.phantom==="phantom"?0x777788:s.color)));
+    var hx=s.blackHole?0xffffff:(s.atlas?0xf0a500:(s.phantom==="shadow"?0x6a4fa0:(s.phantom==="glass"?0x7fb8c9:(s.phantom==="phantom"?0x777788:s.color))));
     if(store.waypoints[skey(s)]) hx=0xffb454;
     if(store.marks[skey(s)]) hx=0x00e5ff;
     c.setHex(hx);
@@ -5075,7 +5075,7 @@ function buildStationCard(s,pos){
   // known fact, not the procedural guess, so the tag drops off rather than
   // sitting there looking like it contradicts the name right next to it.
   spr.userData={feature:true,stationCard:true,
-    name:(s.stationName?("Station: "+s.stationName):("Space station"+(s.race==="Uninhabited"?" (Uninhabited)":"")))+(s.allianceName?(" (Alliance: "+s.allianceName+")"):""),sys:s};
+    name:(s.stationName?("Station: "+s.stationName):("Space station"+(s.race==="Uninhabited"?" (Uninhabited)":"")))+(almAl(s)?(" (Alliance: "+almAl(s)+")"):""),sys:s};
   featureMeshes.push(spr);
   var img=new Image();
   img.crossOrigin="anonymous";
@@ -5689,7 +5689,7 @@ function buildDefaultStationIcon(s){
   // identical between the two so the tag reads the same whether or not a
   // real station photo exists.
   spr.userData={feature:true,stationCard:true,sys:s,
-    name:(s.stationName?("Station: "+s.stationName):("Space station"+(s.race==="Uninhabited"?" (Uninhabited)":"")))+(s.allianceName?(" (Alliance: "+s.allianceName+")"):"")};
+    name:(s.stationName?("Station: "+s.stationName):("Space station"+(s.race==="Uninhabited"?" (Uninhabited)":"")))+(almAl(s)?(" (Alliance: "+almAl(s)+")"):"")};
   featureMeshes.push(spr);
   return spr;
 }
@@ -6193,14 +6193,16 @@ function updatePanel(s){
   if(s.ruins) tags.push(["ruin","Ruins"]);
   if(s.blackHole) tags.push(["bh","Black hole","blackHole"]);
   if(s.atlas) tags.push(["hot","Atlas interface","atlas"]);
-  if(!s.hasStation&&s.allianceName) tags.push(["hot","Alliance: "+s.allianceName+allianceBadgeTagHtml(s.allianceName),"station"]);
-  if(s.hasStation) tags.push(["hot",((s.stationName||s.almanacStationName)?("Station: "+(s.stationName||s.almanacStationName)):"Space station")+(s.allianceName?(" (Alliance: "+s.allianceName+")"+allianceBadgeTagHtml(s.allianceName)):""),"station"]);
+  if(!s.hasStation&&almAl(s)) tags.push(["hot","Alliance: "+acEsc(almAl(s))+allianceBadgeTagHtml(almAl(s)),"station"]);
+  if(s.hasStation) tags.push(["hot",((s.stationName||s.almanacStationName)?("Station: "+acEsc(s.stationName||s.almanacStationName)):"Space station")+(almAl(s)?(" (Alliance: "+acEsc(almAl(s))+")"+allianceBadgeTagHtml(almAl(s))):""),"station"]);
   if(s.signals&&s.signals.length) tags.push(["hot",s.signals.length+(s.signals.length===1?" signal marker":" signal markers"),"signals"]);
   if(!canReachColor(s.type)) tags.push(["noreach",driveNeededMsg(s.type)]);
   if(s.phantom==="phantom") tags.push(["ghost","Phantom Star","phantom",
     "An unreachable NMS oddity: most regions contain thousands of \"phantom\" system indices that never appear on the real in-game map or Galactic Map. Normally only reached via a save/portal-index edit -- opening the map while inside one snaps your position to the nearest normal star instead."]);
   if(s.phantom==="shadow") tags.push(["ghost","Shadow Star","phantom",
     "A distinct, related anomaly: the first invalid system index right after the portal network's valid range. Unlike an ordinary phantom, a Shadow Star CAN be reached by hyperjump."]);
+  if(s.phantom==="glass") tags.push(["ghost","Glass Star","phantom",
+    "A portal leads to this system, but the in-game Galactic Map does not show it."]);
   if(s.outlaw) tags.push(["hot","Outlaw"]);
   if(s.uncharted) tags.push(["","Uncharted"]);
   if(s.abandoned) tags.push(["hot","Abandoned"]);
@@ -6887,6 +6889,7 @@ function tradeTxt(s){
   function sg(v){ var n=parseFloat(v); return isNaN(n)?String(v):((n>0?"+":"")+n.toFixed(1)); }
   return "Buy: "+sg(s.buy)+"% // Sell: "+sg(s.sell)+"%";
 }
+function almAl(s){return s.allianceName||s.almanacAllianceName||""}
 function acCard(kind,title,sub,rows){
   return '<div class="acHead ac-'+kind+'"><div class="acTitle">'+acEsc(title).toUpperCase()+'</div>'+
     (sub?'<div class="acSub">'+acEsc(sub)+'</div>':'')+'</div>'+
@@ -6990,7 +6993,7 @@ function showSystemHoverPop(ud,cx,cy){
     // Space station -- gold card (picture 2).
     var sy=ud.sys||{};
     var title=sy.stationName||sy.almanacStationName||"Space station";
-    var sub="Space Station"+(sy.allianceName?" · Alliance: "+sy.allianceName:"");
+    var sub="Space Station"+(almAl(sy)?" · Alliance: "+almAl(sy):"");
     html=acCard("station",title,sub,acSystemRows(sy));
     /* 2026-10-26, Tony: the station's picture on its card -- a traveller's own
        station photo wins (wide, across the top), else the real one from NMS Almanac. */
@@ -7421,7 +7424,7 @@ function updateLabels(){
       if(_onRoute[s.address]) continue;
       var dx=s.px-camera.position.x, dy=s.py-camera.position.y, dz=s.pz-camera.position.z;
       cands.push({x:s.px,y:s.py,z:s.pz,d:dx*dx+dy*dy+dz*dz,
-        t:(s.blackHole?"◉ ":(s.atlas?"◈ ":(s.phantom==="shadow"?"◇ ":(s.phantom==="phantom"?"◌ ":""))))+(s.havenName||s.name)});
+        t:(s.blackHole?"◉ ":(s.atlas?"◈ ":(s.phantom==="shadow"||s.phantom==="glass"?"◇ ":(s.phantom==="phantom"?"◌ ":""))))+(s.havenName||s.name)});
     }
   } else {
     for(i=0;i<starMeshes.length;i++){
@@ -7589,7 +7592,7 @@ function updateSystemLabels(){
         cands.push({wp:_w.clone(),r:0,rx:hw,ry:hh,kind:"st",pri:0,
           top:"⛶ Space station"+(!sy.stationName&&sy.race==="Uninhabited"?" (Uninhabited)":""),
           title:sy.stationName||sy.almanacStationName||"Unnamed station",
-          sub:sy.allianceName?("Alliance: "+sy.allianceName):""});
+          sub:almAl(sy)?("Alliance: "+almAl(sy)):""});
       }
     } else {
       cands.push({wp:_w.clone(),r:lblScreenR(_w,0.8,w,h),kind:"poi",pri:1,
@@ -10417,7 +10420,7 @@ function openEditModal(){
   document.getElementById("edConflict").value=s.conflict||"";
   document.getElementById("edBH").checked=!!s.blackHole;
   document.getElementById("edAtlas").checked=!!s.atlas;
-  document.getElementById("edPhantom").value=(s.phantom==="phantom"||s.phantom==="shadow")?s.phantom:"";
+  document.getElementById("edPhantom").value=(s.phantom==="phantom"||s.phantom==="shadow"||s.phantom==="glass")?s.phantom:"";
   document.getElementById("edRegion").value=s.region||"";
   document.getElementById("edStarClass").value=s.spectral||"";
   editStars=(s.starTypes&&s.starTypes.length?s.starTypes:[s.type]).slice(0,3).map(function(k){

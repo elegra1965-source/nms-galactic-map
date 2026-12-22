@@ -29,7 +29,7 @@
   function get(s){
     var hit = cached(s); if(hit) return Promise.resolve(hit);
     var k = key(s); if(inflight[k]) return inflight[k];
-    inflight[k] = fetch("/.netlify/functions/almanac?addr=" + encodeURIComponent(s.address) + "&galaxy=" + encodeURIComponent(s.galaxy) + "&v=9") // &v=9: busts answers the phone/CDN kept for an hour from before the station name was added
+    inflight[k] = fetch("/.netlify/functions/almanac?addr=" + encodeURIComponent(s.address) + "&galaxy=" + encodeURIComponent(s.galaxy) + "&v=11") // &v=11: busts answers the phone/CDN kept for an hour from before the station name was added
       .then(function(r){ return r.json(); })
       .catch(function(){ return { ok:false }; })
       .then(function(d){
@@ -73,6 +73,9 @@
     s.almanacCard = d.system && d.system.card || null; // 2026-10-24: star hover card (preview.js)
     s.almanacStationCard = d.system && d.system.stationCard || null; // 2026-12-10: station tile picture (preview.js almHoverCard)
     var _sn = d.system && d.system.stationName || null; if((s.almanacStationName||null)!==_sn){ s.almanacStationName=_sn; changed=true; } // 2026-12-10: the station's name from NMS Almanac, used only when no traveller saved one
+    // 2026-12-22: the station's alliance and the system's reach (shadow / glass / phantom). A traveller's own entry wins.
+    var _al = d.system && d.system.alliance && d.system.alliance.name || null; if((s.almanacAllianceName||null)!==_al){ s.almanacAllianceName=_al; changed=true; }
+    var _rc = d.system && d.system.reach || ""; if(_rc && !s.phantom){ s.phantom=_rc; changed=true; }
     s.almanacLook = d.system && d.system.look || null; // 2026-12-10: station colours + lights (preview.js almLookStrip)
     s.almanacStation = d.system && d.system.station || null; // 2026-10-26: real station picture (preview.js almLook), a traveller's own photo wins
     // 2026-10-26: name a player gave the system in game (else its game name), unless a traveller saved one
@@ -144,7 +147,7 @@
     get(s).then(function(d){
       var ch = apply(s, d);
       if(ch && typeof selected !== "undefined" && selected === s && typeof setSysBanner === "function"){ try { setSysBanner(s); } catch(e){} } // 2026-10-26: player-given system name on the banner
-      if(ch && typeof selected !== "undefined" && selected === s && !anyFoldOpen() && typeof updatePanel === "function") updatePanel(s);
+      if(typeof selected !== "undefined" && selected === s && !anyFoldOpen() && typeof updatePanel === "function") updatePanel(s); // 2026-12-22: also when an arrival link applied the data first
       if(typeof window.almLook === "function") window.almLook(s); // 2026-10-24: real colours + rings on the 3D planets
       arrivalPlanet(s);
     });
@@ -226,7 +229,7 @@
     if(y.station){ var st3 = el("div", null, "white-space:nowrap"); var s3 = el("a", "Station in 3D ↗", "color:var(--cyan)"); s3.href = sysUrl(s.galaxy, s.address); s3.target = "_blank"; s3.rel = "noopener";
       var si = el("a", "Interior colours ↗", "color:var(--cyan)"); si.href = sysUrl(s.galaxy, s.address); si.target = "_blank"; si.rel = "noopener";
       st3.appendChild(s3); st3.appendChild(document.createTextNode(" · ")); st3.appendChild(si); foot.appendChild(st3); }
-    var fb = el("button", "Copy Almanac data into Edit system"); fb.type = "button"; fb.className = "btn beveled"; fb.style.cssText = "font-size:10px;padding:5px 8px";
+    var fb = el("button", "Copy Almanac data into Edit system"); fb.type = "button"; fb.className = "btn beveled"; fb.style.cssText = "font-size:10px;padding:5px 8px;white-space:normal;max-width:100%";
     fb.addEventListener("click", function(){ fillBlanks(s, d); });
     foot.appendChild(fb);
     foot.appendChild(el("span", "Links open in a new tab."));
@@ -240,7 +243,7 @@
     var k = key(s); if(almFor === k) return; almFor = k;
     body.textContent = "Checking NMS Almanac…";
     get(s).then(function(d){ return petsLoad().then(function(){ return d; }); }).then(function(d){
-      if(selected && key(selected) === k){ if(apply(s, d)) {} render(body, s, d); }
+      if(selected && key(selected) === k){ if(apply(s, d) && typeof updatePanel === "function"){ updatePanel(s); almFor = k; if(body.style.display === "none") togglePanelFold("pAlmHead","pAlmBody"); } render(body, s, d); } // 2026-12-22: redraw the tags when the Almanac adds something
     });
   }
 

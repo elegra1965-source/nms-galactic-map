@@ -377,7 +377,7 @@ export function filterSystemEdit(payload){
   // after confirming one in-game -- so this is a plain enum allowlist, same
   // pattern as every other field here, not derived from anything else in
   // the payload.
-  var PHANTOM_KEYS = ["", "phantom", "shadow"];
+  var PHANTOM_KEYS = ["", "phantom", "shadow", "glass"];
   out.phantom = PHANTOM_KEYS.indexOf(payload.phantom) >= 0 ? payload.phantom : "";
 
   var notesR = filterText(payload.notes, {maxLen:800, allowNewlines:true, fieldName:"Notes"});

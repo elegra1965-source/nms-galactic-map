@@ -34,7 +34,7 @@ const TTL_SYS_MS  = 14 * 24 * 3600 * 1000;   // 2026-12-22: system answers hold 
 const PER_IP_HOUR = 40;
 const PER_IP_HOUR_EXISTS = 80;   // 2026-10-26: Navigator's "Check route" (1 key lookup each, see exists=1)
 const TIMEOUT_MS = 8000;
-const CACHE_V = 10;   // 2026-10-24 v2: colours/ringed. 2026-10-26 v3: player-given names + station picture. 2026-11-14 v5: discoverer (read from system.discovery); older cached answers are refetched
+const CACHE_V = 11;   // 2026-10-24 v2: colours/ringed. 2026-10-26 v3: player-given names + station picture. 2026-11-14 v5: discoverer (read from system.discovery); older cached answers are refetched
 
 class Busy extends Error { constructor(ra){ super("busy"); this.retryAfter = ra; } }
 
@@ -165,6 +165,8 @@ function mapSystem(s, w, st){
   }
   return {
     portal: s.portal,
+    // 2026-12-22: "shadow" (galaxy map only), "glass" (portal only), "phantom" (neither); "standard" is left out
+    reach: /^(shadow|glass|phantom)$/.test(s.reach || "") ? s.reach : null,
     name: s.names && (s.names.given || s.names.game) ? String(s.names.given || s.names.game).slice(0, 80) : null,
     gameName: s.names && s.names.game ? String(s.names.game).slice(0, 80) : null,
     region: s.region || null,
