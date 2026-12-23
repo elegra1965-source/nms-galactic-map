@@ -2,8 +2,8 @@
 // voxelAttributes() replaces the "black hole = index 079, Atlas = 07A"
 // assumption with the real distance-from-galaxy-centre model.
 
-import { PRNG } from './prng.js?v=20261013';
-import { generateName } from './generator.js?v=20261013';
+import { PRNG } from './prng.js?v=20261223';
+import { generateName } from './generator.js?v=20261223';
 
 const MASK64 = 0xFFFFFFFFFFFFFFFFn;
 const CONST_A = 0x64DD81482CBD31D7n;

@@ -8,7 +8,8 @@
 // the `name.slice(0, 64)` cap) that are kept for output fidelity with the
 // original rather than "cleaned up."
 
-import { ALPHASETS } from './alphasets.js?v=20261013';
+import { ALPHASETS } from './alphasets.js?v=20261223';
+import { filterName } from './namefilter.js?v=20261223';
 
 const TINY_DOUBLE = 2.3283064370807974e-10; // 1 / 2^32
 const VOWELS = 'aeiou';
@@ -61,19 +62,11 @@ function insertVowel(name, rng, index) {
 function getConsecutiveConsonants(name) {
   let consonance = 0;
   for (let i = 0; i < name.length; i++) {
-    if (consonance < 3) {
-      if (!isVowel(name[i])) {
-        consonance += 1;
-      } else {
-        consonance = 0;
-      }
-    } else {
-      if (!('aeiouy'.includes(name[i]))) {
-        return i - 3;
-      } else {
-        consonance = 0;
-      }
+    if (consonance === 3) {
+      if (!('aeiouy'.includes(name[i]))) return i - 3;
+      consonance = 0; // a 'y' here still counts as a consonant below
     }
+    consonance = isVowel(name[i]) ? 0 : consonance + 1;
   }
   return -1;
 }
@@ -105,7 +98,7 @@ function generateName(letterMap, rng, alphasetIndexIn, minLength, maxLength) {
     let i = 0;
 
     while (i < register) {
-      const charWeights = getStringWeights(letterMap, name.slice(i, i + 3), alphasetIndex);
+      const charWeights = getStringWeights(letterMap, name.slice(-3), alphasetIndex);
       const target = Number(rng.randi()) * TINY_DOUBLE;
 
       if (charWeights === null || charWeights === undefined) {
@@ -118,14 +111,14 @@ function generateName(letterMap, rng, alphasetIndexIn, minLength, maxLength) {
           if (add < 3) break;
           const temp = getCharactersFromAlphaset(rng, alphasetIndex);
 
-          if (isVowel(name[i + 2]) && isVowel(temp[0])) {
+          if (isVowel(name[i + 3]) && isVowel(temp[0])) {
             name += "'";
-          } else if (!isVowel(temp[0])) {
+          } else if (!isVowel(name[i + 3]) && !isVowel(temp[0])) {
             name += VOWELS[rng.random(5) & 0xff];
           }
           name += temp;
           tries = 1;
-          i += 2;
+          i += 3;
           add -= 3;
         }
       } else {
@@ -199,7 +192,7 @@ function generateName(letterMap, rng, alphasetIndexIn, minLength, maxLength) {
     name = insertVowel(name, rng, idx);
   }
 
-  return name;
+  return filterName(name, rng);
 }
 
 export { generateName };

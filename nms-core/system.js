@@ -27,11 +27,11 @@
 // tracked in TODO.md and deliberately NOT done in this file -- that's a
 // separate, reviewable change.
 
-import { PRNG, MULTIPLIER } from './prng.js?v=20261013';
-import { indexPrimedPRNG } from './iprng.js?v=20261013';
-import { voxelAttributes } from './region.js?v=20261013';
-import { generateName } from './generator.js?v=20261013';
-import { toRoman } from './roman.js?v=20261013';
+import { PRNG, MULTIPLIER } from './prng.js?v=20261223';
+import { indexPrimedPRNG } from './iprng.js?v=20261223';
+import { voxelAttributes } from './region.js?v=20261223';
+import { generateName } from './generator.js?v=20261223';
+import { toRoman } from './roman.js?v=20261223';
 
 const MASK64 = 0xFFFFFFFFFFFFFFFFn;
 const CONST_A = 0x64DD81482CBD31D7n;

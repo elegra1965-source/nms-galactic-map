@@ -1,10 +1,10 @@
 // Ported from hadsh/nms_namegen (fork of stuart/nms_namegen), MIT licensed.
 // https://github.com/hadsh/nms_namegen
 
-import { PRNG, MULTIPLIER } from './prng.js?v=20261013';
-import { generateName } from './generator.js?v=20261013';
-import { toRoman } from './roman.js?v=20261013';
-import { planetSeeds } from './system.js?v=20261013';
+import { PRNG, MULTIPLIER } from './prng.js?v=20261223';
+import { generateName } from './generator.js?v=20261223';
+import { toRoman } from './roman.js?v=20261223';
+import { planetSeeds } from './system.js?v=20261223';
 
 const TINY_DOUBLE = 2.3283064370807974e-10;
 
