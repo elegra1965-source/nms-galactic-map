@@ -89501,10 +89501,10 @@
       "flaggedFields": [],
       "disputedFields": [],
       "data": {
-        "name": "Enoeck-Nutv VI",
+        "name": "[HUB26-1D2] Enoeck-Nutv VI",
         "race": "Gek",
         "region": "The Arm of Esneyr",
-        "starClass": "F0f",
+        "starClass": "F8",
         "stars": [
           "yellow"
         ],
@@ -89562,7 +89562,7 @@
               "Salvageable scrap"
             ],
             "fossils": [],
-            "sentinel": "Sparse",
+            "sentinel": "Isolated",
             "autophage": false,
             "reliquary": false,
             "ruins": false,
@@ -89596,7 +89596,7 @@
             "fossils": [
               "Vile Brood"
             ],
-            "sentinel": "Sparse",
+            "sentinel": "Frequent",
             "autophage": false,
             "reliquary": false,
             "ruins": false,
@@ -89605,11 +89605,15 @@
           }
         ]
       },
-      "editedAt": "2026-12-24T04:51:17.850Z",
-      "editedByIp": "ip_3946173a644c8f5e",
+      "editedAt": "2026-12-25T21:35:38.861Z",
+      "editedByIp": "ip_b998f358384ab124",
       "history": [
         {
           "at": "2026-12-24T04:51:17.850Z",
+          "text": "edited by a traveller"
+        },
+        {
+          "at": "2026-12-25T21:35:38.861Z",
           "text": "edited by a traveller"
         }
       ]
@@ -89932,7 +89936,8 @@
   "reports": [],
   "ipLog": {
     "ip_b998f358384ab124": [
-      1798233777877
+      1798233777877,
+      1798234538861
     ]
   },
   "flagLog": {},
