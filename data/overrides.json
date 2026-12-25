@@ -89770,7 +89770,7 @@
       "flaggedFields": [],
       "disputedFields": [],
       "data": {
-        "name": "HUB26-192 Johanicol V",
+        "name": "[HUB26-192] Johanicol V",
         "race": "Korvax",
         "region": "The Arm of Esneyr",
         "starClass": "M3p",
@@ -89906,7 +89906,7 @@
           }
         ]
       },
-      "editedAt": "2026-12-25T23:04:03.506Z",
+      "editedAt": "2026-12-25T23:06:07.303Z",
       "editedByIp": "ip_b998f358384ab124",
       "history": [
         {
@@ -89919,6 +89919,10 @@
         },
         {
           "at": "2026-12-25T23:04:03.506Z",
+          "text": "edited by a traveller"
+        },
+        {
+          "at": "2026-12-25T23:06:07.303Z",
           "text": "edited by a traveller"
         }
       ]
@@ -90056,7 +90060,8 @@
       1798237400192,
       1798237444130,
       1798239632442,
-      1798239843506
+      1798239843506,
+      1798239967303
     ]
   },
   "flagLog": {},
