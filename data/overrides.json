@@ -89760,6 +89760,55 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "9:119208556D2F": {
+      "galaxy": 9,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "HUB26-192 Johanicol V",
+        "race": "Korvax",
+        "region": "The Arm of Esneyr",
+        "starClass": "M3p",
+        "stars": [
+          "yellow"
+        ],
+        "water": true,
+        "dissonant": false,
+        "giant": false,
+        "econName": "Mining",
+        "sell": "52.1",
+        "buy": "-10.7",
+        "econDesc": "💀 (Black Market)",
+        "conflict": "💀 (Pirate Controlled)",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": false,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "Cross-referenced from the Galactic Hub community wiki (",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "",
+        "hasStation": false,
+        "stationName": "",
+        "allianceName": "",
+        "stationPhoto": "",
+        "signals": [],
+        "editorName": "Galactic Hub Wiki (import)",
+        "editorFriendCode": "",
+        "genVersion": "",
+        "bodies": []
+      },
+      "editedAt": "2026-12-25T00:00:43.978Z",
+      "editedByIp": "ip_3cf66fdeac6b9fec",
+      "history": [
+        {
+          "at": "2026-12-25T00:00:43.978Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
@@ -89767,7 +89816,8 @@
     "ip_3cf66fdeac6b9fec": [
       1798156810669,
       1798156821773,
-      1798156833077
+      1798156833077,
+      1798156843978
     ]
   },
   "flagLog": {},
