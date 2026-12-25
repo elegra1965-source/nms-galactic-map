@@ -89784,8 +89784,8 @@
         "econName": "Prospecting",
         "sell": "52.1",
         "buy": "-10.7",
-        "econDesc": "",
-        "conflict": "",
+        "econDesc": "Satisfactory",
+        "conflict": "Pirate Controlled",
         "blackHole": false,
         "atlas": false,
         "ruins": false,
@@ -89831,7 +89831,7 @@
             ],
             "salvage": [],
             "fossils": [],
-            "sentinel": "Low",
+            "sentinel": "Spread Thin",
             "autophage": false,
             "reliquary": false,
             "ruins": false,
@@ -89864,7 +89864,7 @@
             ],
             "salvage": [],
             "fossils": [],
-            "sentinel": "Remote",
+            "sentinel": "Ever-present",
             "autophage": false,
             "reliquary": false,
             "ruins": false,
@@ -89897,7 +89897,7 @@
             ],
             "salvage": [],
             "fossils": [],
-            "sentinel": "Few",
+            "sentinel": "Require Orthodoxy",
             "autophage": false,
             "reliquary": false,
             "ruins": false,
@@ -89906,7 +89906,7 @@
           }
         ]
       },
-      "editedAt": "2026-12-25T23:00:32.442Z",
+      "editedAt": "2026-12-25T23:04:03.506Z",
       "editedByIp": "ip_b998f358384ab124",
       "history": [
         {
@@ -89915,6 +89915,10 @@
         },
         {
           "at": "2026-12-25T23:00:32.442Z",
+          "text": "edited by a traveller"
+        },
+        {
+          "at": "2026-12-25T23:04:03.506Z",
           "text": "edited by a traveller"
         }
       ]
@@ -90051,7 +90055,8 @@
     "ip_b998f358384ab124": [
       1798237400192,
       1798237444130,
-      1798239632442
+      1798239632442,
+      1798239843506
     ]
   },
   "flagLog": {},
