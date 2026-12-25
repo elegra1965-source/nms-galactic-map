@@ -89775,41 +89775,146 @@
         "region": "The Arm of Esneyr",
         "starClass": "M3p",
         "stars": [
-          "yellow"
+          "red",
+          "purple"
         ],
         "water": true,
         "dissonant": false,
         "giant": false,
-        "econName": "Mining",
+        "econName": "Prospecting",
         "sell": "52.1",
         "buy": "-10.7",
-        "econDesc": "💀 (Black Market)",
-        "conflict": "💀 (Pirate Controlled)",
+        "econDesc": "",
+        "conflict": "",
         "blackHole": false,
         "atlas": false,
         "ruins": false,
-        "outlaw": false,
+        "outlaw": true,
         "abandoned": false,
         "phantom": "",
         "notes": "Cross-referenced from the Galactic Hub community wiki (",
         "colliding": false,
         "collidingSet": [],
-        "screenshot": "",
-        "hasStation": false,
-        "stationName": "",
-        "allianceName": "",
-        "stationPhoto": "",
+        "screenshot": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-119208556D2F-my3lg559-iml463.jpg",
+        "hasStation": true,
+        "stationName": "HUB26-192 Johanico V Rendezvous",
+        "allianceName": "Galactic Hub",
+        "stationPhoto": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-119208556D2F-station-my3lg64i-bbp5cc.jpg",
         "signals": [],
-        "editorName": "Galactic Hub Wiki (import)",
-        "editorFriendCode": "",
-        "genVersion": "",
-        "bodies": []
+        "editorName": "OldSaltySak",
+        "editorFriendCode": "H0ZJ-YBTF-C5TRR",
+        "genVersion": "1.9.0",
+        "bodies": [
+          {
+            "name": "Lusieber M36",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Frozen",
+            "subtype": "Sub-zero",
+            "descriptor": "Wandering Frosts",
+            "water": true,
+            "ring": "icy",
+            "ringSet": false,
+            "resources": [
+              "Silver"
+            ],
+            "flora": [
+              "Full"
+            ],
+            "fauna": [
+              "Abundant"
+            ],
+            "minerals": [
+              "Frost Crystal",
+              "Dioxite",
+              "Cadmium"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Low",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Toxic",
+            "subtype": "Acrid",
+            "descriptor": "Acidic Dust Pockets",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Silver"
+            ],
+            "flora": [
+              "Full"
+            ],
+            "fauna": [
+              "Rich"
+            ],
+            "minerals": [
+              "Fungal Mould",
+              "Ammonia",
+              "Cadmium"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Remote",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Ruce U48",
+            "moon": true,
+            "orbits": 2,
+            "biome": "Barren",
+            "subtype": "Desolate",
+            "descriptor": "Unclouded Skies",
+            "water": false,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Salt"
+            ],
+            "flora": [
+              "Copious"
+            ],
+            "fauna": [
+              "Full"
+            ],
+            "minerals": [
+              "Cactus Flesh",
+              "Pyrite",
+              "Cadmium"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Few",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          }
+        ]
       },
-      "editedAt": "2026-12-25T00:00:43.978Z",
-      "editedByIp": "ip_3cf66fdeac6b9fec",
+      "editedAt": "2026-12-25T23:00:32.442Z",
+      "editedByIp": "ip_b998f358384ab124",
       "history": [
         {
           "at": "2026-12-25T00:00:43.978Z",
+          "text": "edited by a traveller"
+        },
+        {
+          "at": "2026-12-25T23:00:32.442Z",
           "text": "edited by a traveller"
         }
       ]
@@ -89944,9 +90049,9 @@
   "reports": [],
   "ipLog": {
     "ip_b998f358384ab124": [
-      1798234538861,
       1798237400192,
-      1798237444130
+      1798237444130,
+      1798239632442
     ]
   },
   "flagLog": {},
@@ -90245,7 +90350,8 @@
       "Crisp",
       "Azure Storms",
       "Muggy Haze",
-      "Superheated Mists"
+      "Superheated Mists",
+      "Wandering Frosts"
     ],
     "biome": [
       "Radioactive",
