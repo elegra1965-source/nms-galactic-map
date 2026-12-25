@@ -89662,12 +89662,62 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "9:103708557D2F": {
+      "galaxy": 9,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "HUB25-37 Efeilodi",
+        "race": "Vy'keen",
+        "region": "Zodonib Void",
+        "starClass": "F0",
+        "stars": [
+          "yellow"
+        ],
+        "water": true,
+        "dissonant": false,
+        "giant": false,
+        "econName": "Mercantile",
+        "sell": "42.8",
+        "buy": "-24.5",
+        "econDesc": "★★★ (Advanced)",
+        "conflict": "2 (Sporadic)",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": false,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "Cross-referenced from the Galactic Hub community wiki (",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "",
+        "hasStation": false,
+        "stationName": "",
+        "allianceName": "",
+        "stationPhoto": "",
+        "signals": [],
+        "editorName": "Galactic Hub Wiki (import)",
+        "editorFriendCode": "",
+        "genVersion": "",
+        "bodies": []
+      },
+      "editedAt": "2026-12-25T00:00:21.773Z",
+      "editedByIp": "ip_3cf66fdeac6b9fec",
+      "history": [
+        {
+          "at": "2026-12-25T00:00:21.773Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
   "ipLog": {
     "ip_3cf66fdeac6b9fec": [
-      1798156810669
+      1798156810669,
+      1798156821773
     ]
   },
   "flagLog": {},
