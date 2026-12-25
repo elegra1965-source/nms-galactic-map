@@ -89809,15 +89809,130 @@
           "text": "edited by a traveller"
         }
       ]
+    },
+    "9:10EE08556D2F": {
+      "galaxy": 9,
+      "flaggedFields": [],
+      "disputedFields": [],
+      "data": {
+        "name": "[HUB26-EE] Hytuhryn XVII",
+        "race": "Vy'keen",
+        "region": "The Arm of Esneyr",
+        "starClass": "F8p",
+        "stars": [
+          "yellow",
+          "green"
+        ],
+        "water": true,
+        "dissonant": false,
+        "giant": false,
+        "econName": "High Tech",
+        "sell": "75.6",
+        "buy": "-18.6",
+        "econDesc": "Wealthy",
+        "conflict": "Pirate Controlled",
+        "blackHole": false,
+        "atlas": false,
+        "ruins": false,
+        "outlaw": true,
+        "abandoned": false,
+        "phantom": "",
+        "notes": "",
+        "colliding": false,
+        "collidingSet": [],
+        "screenshot": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-10EE08556D2F-my3hynqd-kc9e7i.jpg",
+        "hasStation": true,
+        "stationName": "HUB26-EE Hytuhryn XVII Rendezvous",
+        "allianceName": "Galactic Hub",
+        "stationPhoto": "https://raw.githubusercontent.com/elegra1965-source/nms-galactic-map/main/user-screenshots/9-10EE08556D2F-station-my3hyorb-ldkjbn.jpg",
+        "signals": [],
+        "editorName": "OldSaltySak",
+        "editorFriendCode": "H0ZJ-YBTF-C5TRR",
+        "genVersion": "1.9.0",
+        "bodies": [
+          {
+            "name": "Kekinitak III",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Scorched",
+            "subtype": "Scalding",
+            "descriptor": "Self-Igniting Storms",
+            "water": true,
+            "ring": "gold",
+            "ringSet": true,
+            "resources": [
+              "Silver",
+              "Activated Copper"
+            ],
+            "flora": [
+              "Full"
+            ],
+            "fauna": [
+              "Bountiful"
+            ],
+            "minerals": [
+              "Solanium",
+              "Phosphorus"
+            ],
+            "salvage": [],
+            "fossils": [],
+            "sentinel": "Few",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          },
+          {
+            "name": "Exandow J34",
+            "moon": false,
+            "orbits": 0,
+            "biome": "Toxic",
+            "subtype": "Boggy",
+            "descriptor": "",
+            "water": true,
+            "ring": false,
+            "ringSet": false,
+            "resources": [
+              "Magnetised Ferrite",
+              "Copper"
+            ],
+            "flora": [
+              "Copious"
+            ],
+            "fauna": [
+              "Generous"
+            ],
+            "minerals": [
+              "Faecium"
+            ],
+            "salvage": [],
+            "fossils": [
+              "Vile Brood"
+            ],
+            "sentinel": "Few",
+            "autophage": false,
+            "reliquary": false,
+            "ruins": false,
+            "base": false,
+            "baseName": ""
+          }
+        ]
+      },
+      "editedAt": "2026-12-25T21:22:57.877Z",
+      "editedByIp": "ip_b998f358384ab124",
+      "history": [
+        {
+          "at": "2026-12-25T21:22:57.877Z",
+          "text": "edited by a traveller"
+        }
+      ]
     }
   },
   "reports": [],
   "ipLog": {
-    "ip_3cf66fdeac6b9fec": [
-      1798156810669,
-      1798156821773,
-      1798156833077,
-      1798156843978
+    "ip_b998f358384ab124": [
+      1798233777877
     ]
   },
   "flagLog": {},
@@ -90213,7 +90328,8 @@
       "Planetary Anomaly",
       "Quagmire",
       "Cerulean",
-      "Temperate"
+      "Temperate",
+      "Boggy"
     ],
     "signalName": [
       "MS Jiokaz XIV",
