@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="robots" content="max-image-preview:large">
 <script src="calm.js?v=2"></script>
-<script src="/lang.js?v=18"></script>
+<script src="/lang.js?v=19"></script>
 <script src="/nms-update.js?v=5" defer></script>
 <script src="/nms-events.js?v=20261123" defer></script>
 <title>NMS Galactic Map | 3D Galaxy Map &amp; Portal Address Decoder</title>
@@ -1331,7 +1331,7 @@ html.calm #hlRing{animation:none}
 /* icon beside a label that wraps onto two lines: centre the icon against the text instead of sitting on the first line */
 #bPrivCode{display:flex;align-items:center;justify-content:center;gap:6px;text-align:left}
 #bPrivCode .ci{margin:0}
-.bodyEdit .brow2>div{flex:1}
+.bodyEdit .brow2>div{flex:1;min-width:0}
 /* Icon-type picker for signal markers (2026-09-09, Tony: "add the icons in
    front of names" -- a native <select><option> can't reliably show an image
    next to its text across browsers, so this is a small custom dropdown
@@ -2595,7 +2595,7 @@ nearby procedural space within a radius.">Search</button>
         <option value="Korvax">Korvax</option>
         <option value="Uninhabited">Uninhabited</option>
       </select>
-      <label class="chk" style="margin-top:6px" title="Tony's own in-game screenshot (2026-09-02) showed a system's Race reading &quot;Vy'keen (Abandoned)&quot; -- a real race AND abandoned status shown together. The generator used to force Race to Uninhabited for every abandoned/uncharted system, losing the real race entirely; this checkbox lets you document the real combination. Tick if the info panel shows &quot;(Abandoned)&quot; next to the race."><input type="checkbox" id="edAbandoned"> Abandoned system</label>
+      <label class="chk" style="margin-top:6px" title="Tick if the in-game panel shows (Abandoned) next to the race."><input type="checkbox" id="edAbandoned"> Abandoned system</label>
     </div>
     <div class="mfld"><div class="lb">Economy</div>
       <div class="icombo" id="edEconCombo">
@@ -2629,7 +2629,7 @@ nearby procedural space within a radius.">Search</button>
     <div class="mfld"><div class="lb">Special features</div>
       <label class="chk"><input type="checkbox" id="edBH"> Black hole present</label>
       <label class="chk"><input type="checkbox" id="edAtlas"> Atlas station present</label>
-      <label class="chk" title="Added 2026-09-09 for the real &quot;Cosmos&quot; 10th-anniversary update (Update 7.0): players can now become director of a system's space station and personalise it. Manual-only, same as the other special features here -- only you can know this from actually seeing it in-game. This is a foundation pass, more station detail may be added later."><input type="checkbox" id="edStation"> Space station directorship</label>
+      <label class="chk" title="Players can direct a space station. Tick only if you have seen it in game."><input type="checkbox" id="edStation"> Space station directorship</label>
 <div class="mfld" id="edAllianceFld" style="margin:4px 0 8px 19px"><div class="lb">Alliance <span style="color:var(--text-faint)">(optional, as shown under the system name in game)</span></div><input type="text" id="edAllianceName" maxlength="60" placeholder="e.g. Planet Services Alliance" autocomplete="off"></div>
 <div style="font-size:10.5px;color:var(--text-faint);margin:-4px 0 8px 19px">Photos and names may be reviewed and removed if they break the rules.</div>
       <div id="edStationNameWrap" style="display:none;margin:4px 0 8px 19px">
@@ -2706,16 +2706,16 @@ nearby procedural space within a radius.">Search</button>
         </div>
       </div>
       <label class="chk"><input type="checkbox" id="edGiant"> Gas giant (purple systems only -- limits to 1 planet + up to 5 moons; renamed from "Giant planet" to match the real in-game term)</label>
-      <label class="chk" title="Ancient Ruins are a real surface point of interest (Knowledge Stones + a memoir device, sometimes a buried Artifact Ruin) -- not tied to any procedural rule this project could find, so this is manual-only, same as black hole/Atlas."><input type="checkbox" id="edRuins"> Ruins present</label>
-      <label class="chk" title="Tony caught (2026-08-17): choosing the &quot;Pirate Controlled&quot; conflict word alone doesn't flag a system as Outlaw -- that's a separate flag (drives the skull icon on the Conflict badge and the Outlaw tag), procedural-only until now, same manual-only pattern as the others here."><input type="checkbox" id="edOutlaw"> Outlaw system present</label>
-      <label class="chk" title="Tick if two or more of this system's planets visually overlap/collide in-game -- a close binary pair, or a bigger cluster (some real systems have more than two touching). Only YOU can know this from actually seeing it in-game -- pick which planets below, and use + Add planet for a cluster bigger than two. Display-only -- pulls the picked planets into a touching cluster so they no longer intersect, but each keeps its own separate name, biome, and resources. No planet is merged or removed."><input type="checkbox" id="edColliding"> Colliding planets present</label>
+      <label class="chk" title="Ancient Ruins are a surface point of interest. Tick only if you have found them in game."><input type="checkbox" id="edRuins"> Ruins present</label>
+      <label class="chk" title="Tick for an outlaw system (the skull icon). The conflict word alone does not set this."><input type="checkbox" id="edOutlaw"> Outlaw system present</label>
+      <label class="chk" title="Tick if two or more planets overlap in game, then pick which ones."><input type="checkbox" id="edColliding"> Colliding planets present</label>
       <div id="edCollidingPair" style="display:none;margin:4px 0 8px 19px">
         <div id="collidingEditList"></div>
         <button class="btn" id="edAddColliding" type="button" style="padding:3px 8px">+ Add planet</button>
       </div>
     </div>
     <div class="mfld"><div class="lb">Phantom / Shadow Star status</div>
-      <select id="edPhantom" aria-label="Phantom star" title="An obscure NMS oddity, researched from the wiki (nomanssky.fandom.com/wiki/Phantom_Star): most regions contain thousands of unreachable 'phantom' system indices that never show on the real in-game map, normally only reached via a save/portal-index edit. A Shadow Star is a distinct, related anomaly -- the first invalid index right after the portal network's valid range -- that CAN be reached by hyperjump, unlike ordinary phantoms. Leave as None unless you've actually confirmed one of these in-game.">
+      <select id="edPhantom" aria-label="Phantom star" title="Leave as None unless you have confirmed a Phantom or Shadow Star in game.">
         <option value="">None</option>
         <option value="phantom">Phantom Star (unreachable)</option>
         <option value="shadow">Shadow Star (reachable by hyperjump)</option>
@@ -2784,7 +2784,7 @@ nearby procedural space within a radius.">Search</button>
       </label>
     </div>
     <div class="mfld" style="margin-top:-4px">
-      <button class="btn" id="edOpenSaveImport" type="button" style="padding:4px 10px;font-size:11px" title="Reads a real .hg save file entirely in your own browser -- nothing is uploaded unless you choose to import your bases. Can auto-fill your name above, and/or bulk-add your real base names to the shared map.">&#8963; Import from my save file</button>
+      <button class="btn" id="edOpenSaveImport" type="button" style="padding:4px 10px;font-size:11px" title="Reads your .hg save file in your browser. Nothing is uploaded unless you choose to import your bases.">&#8963; Import from my save file</button>
     </div>
     <div class="mfld">
       <div class="lb" style="display:flex;justify-content:space-between;align-items:center">
@@ -2798,7 +2798,7 @@ nearby procedural space within a radius.">Search</button>
         <span>Resource / signal markers (Cosmos-era, max 10)</span>
         <button class="btn" id="edAddSignal" type="button" style="padding:3px 8px">+ Add</button>
       </div>
-      <div class="fldHint" style="margin-top:-4px;margin-bottom:6px">The floating diamond-shaped signals you see near objects in-game -- type what your own \u201cStarmap Analysis Report\u201d popup actually said, and optionally pick which planet/moon it floats near (or leave it as a free-floating marker).</div>
+      <div class="fldHint" style="margin-top:-4px;margin-bottom:6px">The floating diamond signals you see near objects in game. Type what your Starmap Analysis Report said, then pick the planet or moon it floats near, or leave it floating.</div>
       <div id="signalEditList"></div>
     </div>
     <div class="edWizNav" id="edWizNav" style="display:none">
@@ -3183,6 +3183,8 @@ window.nmsCoreReady=new Promise(function(res){ window.__nmsCoreResolve=res; });
 import * as NMSCore from './nms-core/index.js?v=20261223';
 import { loadLetterMap } from './nms-core/loadLetterMap.js?v=20261013';
 import * as NMSEconomy from './nms-core/economy.js?v=20261014';
+import { poiNameList } from './nms-core/poi.js?v=20261226';
+window.NMSPoi = poiNameList;
 window.NMSCore = NMSCore;
 /* Standalone, shareable economy/conflict/race/outlaw/ring module -- see
    nms-core/economy.js's own header for the full sourcing story. Unlike
@@ -3205,6 +3207,7 @@ loadLetterMap('./nms-core/letter-map').then(function(lm){
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="preview.min.js?v=20261222a"></script>
+<script src="poi-suggest.js?v=20261226"></script>
 <script src="almanac.js?v=20261222a"></script>
 <script src="rarepets.js?v=20261218b"></script>
 <script src="map-scan.js?v=20261218b"></script>
